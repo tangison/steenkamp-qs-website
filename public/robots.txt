@@ -1,0 +1,5 @@
+# Steenkamp Quantity Surveyors — Locked Client Demo
+User-agent: *
+Disallow: /
+
+Sitemap: https://steenkampqs.com/sitemap.xml
