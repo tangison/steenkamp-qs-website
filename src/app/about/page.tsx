@@ -2,6 +2,17 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
 import { SITE, IMAGES } from '@/lib/site-data';
+import { ValuesIndex } from '@/components/about/values-index';
+import { ProgressRail } from '@/components/about/progress-rail';
+
+/* ── About Page — Steenkamp Quantity Surveyors ────────
+   Portrait editorial composition. Principles as vertical
+   index with image treatments that shift beside them.
+   Slow vertical measurement marker (progress rail).
+   Premium motion: masked reveals, datum-line animation,
+   stagger delays. Measurement artifacts throughout.
+   SQS green as environmental colour.
+*/
 
 export const metadata: Metadata = {
   title: 'About — Principled oversight. Clear decisions.',
@@ -16,208 +27,336 @@ export const metadata: Metadata = {
   },
 };
 
+const orgSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: SITE.legalName,
+  alternateName: SITE.shortName,
+  description: SITE.description,
+  foundingDate: String(SITE.founded),
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: SITE.location.city,
+    addressRegion: SITE.location.region,
+    addressCountry: SITE.location.country,
+  },
+  telephone: SITE.contact.phone,
+  email: SITE.contact.email,
+  url: SITE.contact.website,
+};
+
+/* ── Scale ticks helper ── */
+function ScaleTicks() {
+  return (
+    <div className="scale-ticks" aria-hidden="true">
+      <div className="tick tick-major" />
+      <div className="tick tick-minor" />
+      <div className="tick tick-minor" />
+      <div className="tick tick-mid" />
+      <div className="tick tick-minor" />
+      <div className="tick tick-minor" />
+      <div className="tick tick-major" />
+      <div className="tick tick-minor" />
+      <div className="tick tick-minor" />
+      <div className="tick tick-mid" />
+      <div className="tick tick-minor" />
+      <div className="tick tick-minor" />
+      <div className="tick tick-major" />
+    </div>
+  );
+}
+
 export default function AboutPage() {
   return (
     <article className="min-h-[100dvh]">
-      {/* ── Hero ────────────────────────────────────────── */}
-      <section className="section-space">
-        <div className="max-w-full max-w-[90rem] mx-auto px-5 md:px-8 lg:px-12 xl:px-20">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(orgSchema) }}
+      />
+
+      {/* ── Slow vertical measurement marker ── */}
+      <ProgressRail />
+
+      {/* ═══════════════════════════════════════════════════
+          S-01 — About  ·  Hero / Editorial Portrait
+          Portrait composition: text left, image right.
+          Left-aligned headings. Concise visible copy.
+      ═══════════════════════════════════════════════════ */}
+      <section className="section-space" aria-labelledby="about-heading">
+        <div
+          className="mx-auto px-5 md:px-8 lg:px-12 xl:px-20"
+          style={{ maxWidth: 'var(--content-max)' }}
+        >
+          {/* ── Section coordinate ── */}
+          <div className="flex items-center gap-3 mb-8 motion-safe:animate-masked-reveal-up stagger-1">
+            <span className="sqs-coordinate">S-01 — About</span>
+            <ScaleTicks />
+          </div>
+
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-            {/* Text column */}
-            <div className="lg:col-span-7">
+            {/* ── Text column ── */}
+            <div className="lg:col-span-5 motion-safe:animate-masked-reveal-up stagger-2">
               <p className="sqs-label text-sqs-green mb-4">
                 {SITE.positioning.eyebrow}
               </p>
-              <h1 className="text-sqs-ink mb-6">
-                Principled oversight. Clear decisions.
+              <h1
+                id="about-heading"
+                className="text-sqs-ink mb-5"
+              >
+                {SITE.positioning.headline}
               </h1>
-              <p className="text-sqs-ink-soft leading-relaxed mb-6">
-                Steenkamp Quantity Surveyors is a registered quantity surveying
-                practice located in Windhoek, Namibia. Founded in{' '}
-                {SITE.founded}, the practice exists to give building projects the
-                financial clarity and contractual structure they need to succeed.
-                That work is built on four principles that shape every estimate,
-                valuation and recommendation: independent judgement, integrity,
-                stewardship and trust.
-              </p>
-              <p className="text-sqs-ink-soft leading-relaxed mb-8">
-                Construction projects carry real financial risk. Costs shift,
-                scopes change and the contractual framework must hold under
-                pressure. SQS provides calm, systematic oversight so that
-                clients, contractors and stakeholders can make decisions on the
-                basis of verified information, not assumption. The practice does
-                not claim scale it does not have. It claims precision,
-                independence and the discipline that comes from professional
-                registration and regulatory accountability.
+              <p className="text-sqs-ink-soft leading-snug mb-6" style={{ maxWidth: 'var(--measure)' }}>
+                {SITE.legalName} is a registered quantity surveying
+                practice located in {SITE.location.city}, {SITE.location.country}.
+                Founded in {SITE.founded}, the practice exists to give
+                building projects the financial clarity and contractual
+                structure they need to succeed.
               </p>
               <Link
                 href="/contact"
-                className="bg-sqs-green text-sqs-ink font-semibold text-sm px-5 py-2.5 rounded-sqs-pill hover:bg-sqs-green/90 transition-all duration-200 whitespace-nowrap inline-block"
+                className="bg-sqs-green text-sqs-ink font-semibold text-sm px-5 py-3 rounded-[var(--radius-sqs-pill)] hover:bg-sqs-green-dark sqs-btn-press sqs-green-glow whitespace-nowrap inline-flex items-center min-h-[44px]"
               >
                 Book a consultation
               </Link>
             </div>
 
-            {/* Image column */}
-            <div className="lg:col-span-5 lg:mt-8">
-              <div className="datum-line pl-6">
+            {/* ── Portrait image column ── */}
+            <div className="lg:col-span-7 lg:mt-8 motion-safe:animate-masked-reveal-down stagger-3">
+              <div className="relative overflow-hidden rounded-[var(--radius-sqs-content)]">
+                {/* Datum line on left edge */}
+                <div
+                  className="absolute left-0 top-0 bottom-0 w-[3px] bg-sqs-green/80 z-10 motion-safe:animate-datum-travel"
+                  style={{ animationDuration: 'var(--dur-slow)' }}
+                />
+
                 <Image
                   src={IMAGES.about.src}
                   alt={IMAGES.about.alt}
                   width={IMAGES.about.width}
                   height={IMAGES.about.height}
-                  loading="lazy"
-                  className="w-full h-auto rounded-sqs-md object-cover"
+                  priority
+                  className="w-full h-auto object-cover rounded-[var(--radius-sqs-content)]"
+                  sizes="(max-width: 768px) 100vw, 58vw"
                 />
+
+                {/* Scale ticks overlay — bottom-left */}
+                <div className="absolute bottom-3 left-6 z-10 opacity-60">
+                  <ScaleTicks />
+                </div>
+
+                {/* Coordinate label overlay — bottom-right */}
+                <div className="absolute bottom-3 right-3 z-10">
+                  <span className="sqs-coordinate text-sqs-white/70 bg-sqs-ink/50 px-2 py-1 rounded-sm backdrop-blur-sm">
+                    {SITE.shortName} — {SITE.location.city}
+                  </span>
+                </div>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ── Measurement line ───────────────────────────── */}
-      <div className="measurement-line max-w-full max-w-[90rem] mx-auto" />
+      {/* ── Datum measurement line ── */}
+      <div
+        className="measurement-line mx-auto"
+        style={{ maxWidth: 'var(--content-max)' }}
+      />
 
-      {/* ── Values ─────────────────────────────────────── */}
-      <section className="section-space">
-        <div className="max-w-full max-w-[90rem] mx-auto px-5 md:px-8 lg:px-12 xl:px-20">
-          <h2 className="text-sqs-ink mb-12">What guides the practice</h2>
+      {/* ═══════════════════════════════════════════════════
+          S-02 — Principles  ·  Vertical Index
+          Integrity · Trust · Stewardship as interactive
+          vertical index. Image treatment shifts beside
+          active value. Accordions hide secondary detail.
+      ═══════════════════════════════════════════════════ */}
+      <section className="section-space" aria-labelledby="principles-heading">
+        <div
+          className="mx-auto px-5 md:px-8 lg:px-12 xl:px-20"
+          style={{ maxWidth: 'var(--content-max)' }}
+        >
+          {/* ── Section coordinate ── */}
+          <div className="flex items-center gap-3 mb-6 motion-safe:animate-masked-reveal-up stagger-1">
+            <span className="sqs-coordinate">S-02 — Principles</span>
+            <ScaleTicks />
+          </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12">
-            {/* Integrity */}
-            <div className="datum-line pl-6">
-              <h3 className="text-sqs-green sqs-label mb-3">Integrity</h3>
-              <p className="text-sqs-ink-soft leading-relaxed">
-                Integrity means that cost advice, valuations and contractual
-                recommendations reflect the facts as they are, not as any party
-                might prefer them. SQS does not adjust a measurement to suit a
-                client or dilute a finding to avoid friction. The practice
-                reports what the numbers show and what the contract requires.
-                That independence is the foundation on which every other
-                professional relationship is built. When a quantity surveyor
-                can be relied upon to present accurate information without
-                favour, the project gains a shared reference point that reduces
-                suspicion and shortens dispute.
-              </p>
+          <h2
+            id="principles-heading"
+            className="text-sqs-ink mb-10 motion-safe:animate-masked-reveal-up stagger-2"
+          >
+            What guides the practice
+          </h2>
+
+          <ValuesIndex />
+        </div>
+      </section>
+
+      {/* ── Datum measurement line ── */}
+      <div
+        className="measurement-line mx-auto"
+        style={{ maxWidth: 'var(--content-max)' }}
+      />
+
+      {/* ═══════════════════════════════════════════════════
+          S-03 — Registration  ·  Full green surface
+          Registration claim on SQS green environmental
+          surface. Authentic logo mark. Datum accents.
+      ═══════════════════════════════════════════════════ */}
+      <section
+        className="sqs-surface-green section-space"
+        aria-labelledby="registration-heading"
+      >
+        <div
+          className="mx-auto px-5 md:px-8 lg:px-12 xl:px-20"
+          style={{ maxWidth: 'var(--content-max)' }}
+        >
+          {/* ── Section coordinate ── */}
+          <div className="flex items-center gap-3 mb-8">
+            <span className="sqs-coordinate !text-sqs-charcoal/60">S-03 — Registration</span>
+            <div className="scale-ticks" aria-hidden="true">
+              <div className="tick tick-major !bg-sqs-charcoal/40" />
+              <div className="tick tick-minor !bg-sqs-charcoal/20" />
+              <div className="tick tick-minor !bg-sqs-charcoal/20" />
+              <div className="tick tick-mid !bg-sqs-charcoal/30" />
+              <div className="tick tick-minor !bg-sqs-charcoal/20" />
+              <div className="tick tick-minor !bg-sqs-charcoal/20" />
+              <div className="tick tick-major !bg-sqs-charcoal/40" />
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            {/* ── Registration text ── */}
+            <div className="lg:col-span-7">
+              {/* Datum line — charcoal variant on green surface */}
+              <div className="relative pl-6">
+                <div
+                  className="absolute left-0 top-0 bottom-0 w-[3px] bg-sqs-charcoal/40 z-10 motion-safe:animate-datum-travel"
+                  style={{ animationDuration: 'var(--dur-slow)' }}
+                />
+                <p className="sqs-label !text-sqs-charcoal/70 mb-4">
+                  Registration
+                </p>
+                <h2
+                  id="registration-heading"
+                  className="text-sqs-charcoal mb-4 motion-safe:animate-masked-reveal-up stagger-1"
+                >
+                  Registered and accountable
+                </h2>
+                <p className="text-sqs-charcoal/80 leading-snug" style={{ maxWidth: 'var(--measure)' }}>
+                  {SITE.registrationClaim}
+                </p>
+              </div>
             </div>
 
-            {/* Trust */}
-            <div className="datum-line pl-6">
-              <h3 className="text-sqs-green sqs-label mb-3">Trust</h3>
-              <p className="text-sqs-ink-soft leading-relaxed">
-                Trust in construction is earned through consistent, transparent
-                conduct over the course of a project. It is not claimed in a
-                proposal or assumed at the start. SQS builds trust by setting
-                clear expectations, communicating progress honestly and ensuring
-                that every financial milestone is verified before it is
-                reported. Clients and contractors who work with SQS know that
-                cost information will be accurate, timelines will be tracked
-                and contractual obligations will be administered with
-                impartiality. Trust is the practical result of doing the work
-                correctly, not a marketing statement appended to it.
-              </p>
-            </div>
+            {/* ── Authentic SQS logo mark ── */}
+            <div className="lg:col-span-5 flex justify-center motion-safe:animate-masked-reveal-up stagger-3">
+              <div className="relative">
+                {/* Datum accent */}
+                <div className="absolute -left-4 top-0 bottom-0 w-[3px] bg-sqs-charcoal/20" />
 
-            {/* Stewardship */}
-            <div className="datum-line pl-6">
-              <h3 className="text-sqs-green sqs-label mb-3">Stewardship</h3>
-              <p className="text-sqs-ink-soft leading-relaxed">
-                Stewardship is the principle that acknowledges a quantity
-                surveyor does not simply manage numbers but safeguards a
-                client&apos;s investment. Construction budgets represent real
-                commitments of capital and the professional responsible for cost
-                control must treat that responsibility with the same care the
-                client would apply directly. SQS approaches cost planning,
-                measurement and final account agreement as acts of stewardship
-                on behalf of the project and its stakeholders. The practice
-                takes seriously the obligation to prevent unnecessary waste,
-                contain financial risk and deliver project outcomes that meet
-                the budget commitments made at inception.
-              </p>
+                {/* Authentic SVG mark from /brand/ — dark variant for green surface */}
+                <img
+                  src="/brand/mark-dark.svg"
+                  alt={`${SITE.shortName} mark`}
+                  width={120}
+                  height={120}
+                  className="w-24 h-24 md:w-28 md:h-28 lg:w-32 lg:h-32 opacity-80"
+                  loading="lazy"
+                />
+
+                {/* Scale ticks beside mark */}
+                <div className="absolute -right-6 top-0 bottom-0 flex flex-col justify-end">
+                  <div className="scale-ticks flex-col !h-auto" aria-hidden="true">
+                    <div className="tick tick-major !bg-sqs-charcoal/40 w-auto h-[1px] !w-[8px]" />
+                    <div className="tick tick-minor !bg-sqs-charcoal/20 w-auto h-[1px] !w-[4px]" />
+                    <div className="tick tick-major !bg-sqs-charcoal/40 w-auto h-[1px] !w-[8px]" />
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ── Measurement line ───────────────────────────── */}
-      <div className="measurement-line max-w-full max-w-[90rem] mx-auto" />
+      {/* ── Datum measurement line ── */}
+      <div
+        className="measurement-line mx-auto"
+        style={{ maxWidth: 'var(--content-max)' }}
+      />
 
-      {/* ── Practice and people ────────────────────────── */}
-      <section className="section-space">
-        <div className="max-w-full max-w-[90rem] mx-auto px-5 md:px-8 lg:px-12 xl:px-20">
+      {/* ═══════════════════════════════════════════════════
+          S-04 — Contact  ·  Closing CTA
+          Charcoal surface. Left-aligned heading.
+          Concise copy. Green accent CTA.
+      ═══════════════════════════════════════════════════ */}
+      <section
+        className="sqs-surface-charcoal section-space"
+        aria-labelledby="cta-heading"
+      >
+        <div
+          className="mx-auto px-5 md:px-8 lg:px-12 xl:px-20"
+          style={{ maxWidth: 'var(--content-max)' }}
+        >
+          {/* ── Section coordinate ── */}
+          <div className="flex items-center gap-3 mb-8">
+            <span className="sqs-coordinate !text-sqs-concrete/40">S-04 — Contact</span>
+            <div className="scale-ticks" aria-hidden="true">
+              <div className="tick tick-major !bg-sqs-concrete/30" />
+              <div className="tick tick-minor !bg-sqs-concrete/15" />
+              <div className="tick tick-minor !bg-sqs-concrete/15" />
+              <div className="tick tick-mid !bg-sqs-concrete/20" />
+              <div className="tick tick-minor !bg-sqs-concrete/15" />
+              <div className="tick tick-minor !bg-sqs-concrete/15" />
+              <div className="tick tick-major !bg-sqs-concrete/30" />
+            </div>
+          </div>
+
+          {/* ── Green datum accent at top ── */}
+          <div className="h-[3px] bg-sqs-green/60 mb-12 motion-safe:animate-datum-travel" style={{ animationDuration: 'var(--dur-slow)' }} />
+
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
-            {/* Practice details */}
-            <div className="lg:col-span-7 datum-line pl-6">
-              <p className="sqs-label text-sqs-green mb-4">The practice</p>
-              <h2 className="text-sqs-ink mb-6">Registered and accountable</h2>
-              <p className="text-sqs-ink-soft leading-relaxed mb-6">
-                Steenkamp Quantity Surveyors is {SITE.registrationClaim} This
-                registration means the practice operates under professional
-                standards set by the regulatory bodies governing quantity
-                surveying in Namibia. It also means that every cost estimate,
-                bill of quantities, tender evaluation and final account prepared
-                by the practice meets the measurement and reporting standards
-                those bodies require.
+            {/* ── CTA text ── */}
+            <div className="lg:col-span-7 motion-safe:animate-masked-reveal-up stagger-1">
+              <h2
+                id="cta-heading"
+                className="text-sqs-mineral mb-4"
+              >
+                Need principled cost oversight?
+              </h2>
+              <p className="text-sqs-concrete/80 leading-snug mb-8" style={{ maxWidth: 'var(--measure)' }}>
+                Whether your project is at feasibility, mid-construction or facing
+                a contractual dispute, SQS provides the independent analysis that
+                protects your position and clarifies your next step.
               </p>
-              <p className="text-sqs-ink-soft leading-relaxed mb-6">
-                Registration is not a ceremonial detail. It is the mechanism by
-                which clients, contractors and the wider construction industry
-                can verify that the professional advice they receive has been
-                prepared by someone subject to regulatory oversight and
-                disciplinary standards. For SQS, that accountability is part of
-                the value delivered. The practice was established in{' '}
-                {SITE.founded} in {SITE.location.city}, {SITE.location.country}
-                , and has operated from Windhoek since that time, providing
-                quantity surveying, project management, contractor assistance
-                and dispute resolution services to clients in the building
-                construction sector.
-              </p>
+              <Link
+                href="/contact"
+                className="bg-sqs-green text-sqs-ink font-semibold text-sm px-6 py-3 rounded-[var(--radius-sqs-pill)] hover:bg-sqs-green-dark sqs-btn-press sqs-green-glow whitespace-nowrap inline-flex items-center min-h-[44px]"
+              >
+                Book a consultation
+              </Link>
             </div>
 
-            {/* People column */}
-            <div className="lg:col-span-5 bg-sqs-ink rounded-sqs-md p-6 lg:p-8 flex flex-col justify-center">
-              <p className="sqs-label text-sqs-green mb-4">People</p>
-              <h3 className="text-sqs-white mb-3">Ewald Steenkamp</h3>
-              <p className="text-sqs-concrete leading-relaxed text-xs mb-4">
-                Quantity Surveyor + Project Manager
-              </p>
-              <p className="text-sqs-concrete/80 leading-relaxed">
-                Ewald Steenkamp provides the quantity surveying and project
-                management services that SQS delivers. His professional role
-                and the practice&apos;s registration are the verified facts
-                available for publication. Additional biographical detail,
-                formal qualifications and professional registrations will be
-                included after client approval and verification.
-              </p>
+            {/* ── Authentic logo lockup ── */}
+            <div className="lg:col-span-5 flex justify-center items-center motion-safe:animate-masked-reveal-up stagger-3">
+              <Link
+                href="/"
+                aria-label={`${SITE.legalName} — Home`}
+                className="block opacity-40 hover:opacity-70 transition-opacity duration-420"
+              >
+                {/* Authentic full logo lockup — light variant for charcoal surface */}
+                <img
+                  src="/brand/logo-lockup-light.svg"
+                  alt={SITE.legalName}
+                  width={200}
+                  height={58}
+                  className="w-[160px] md:w-[180px] lg:w-[200px] h-auto"
+                  loading="lazy"
+                />
+              </Link>
             </div>
           </div>
-        </div>
-      </section>
 
-      {/* ── Measurement line ───────────────────────────── */}
-      <div className="measurement-line max-w-full max-w-[90rem] mx-auto" />
-
-      {/* ── Closing CTA ───────────────────────────────── */}
-      <section className="section-space">
-        <div className="max-w-full max-w-[90rem] mx-auto px-5 md:px-8 lg:px-12 xl:px-20">
-          <div className="bg-sqs-ink rounded-sqs-md p-8 lg:p-12 text-center">
-            <h2 className="text-sqs-white mb-4">
-              Need principled cost oversight?
-            </h2>
-            <p className="text-sqs-concrete leading-relaxed max-max-w-[43rem] mx-auto mb-8">
-              Whether your project is at feasibility, mid-construction or facing
-              a contractual dispute, SQS provides the independent financial and
-              contractual analysis that protects your position and clarifies
-              your next step. Contact the practice to discuss your project
-              requirements.
-            </p>
-            <Link
-              href="/contact"
-              className="bg-sqs-green text-sqs-ink font-semibold text-sm px-5 py-2.5 rounded-sqs-pill hover:bg-sqs-green/90 transition-all duration-200 whitespace-nowrap inline-block"
-            >
-              Book a consultation
-            </Link>
-          </div>
+          {/* ── Bottom datum line ── */}
+          <div className="measurement-line mt-12" style={{ opacity: 0.3 }} />
         </div>
       </section>
     </article>

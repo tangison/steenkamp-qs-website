@@ -1,729 +1,561 @@
-import { SITE, SERVICES, IMAGES } from '@/lib/site-data';
+'use client';
+
+import { useState, useEffect, useRef, useCallback } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
+import { SITE, SERVICES, IMAGES } from '@/lib/site-data';
 
-/* ─── Phosphor-style inline SVG icons (server-compatible) ─── */
+/* ── Homepage: Premium Visual Reset ─────────────────────────────
+   8 sections: hero carousel, values marquee, problem statement,
+   services scroll story, project-stage widget, visual gallery,
+   process, contact transition.
+   Measurement artifacts. Green as environmental colour.
+*/
 
-function IconRuler({ className }: { className?: string }) {
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 256 256"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="16"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className={className}
-      aria-hidden="true"
-    >
-      <rect x="32" y="88" width="192" height="80" rx="8" />
-      <line x1="80" y1="88" x2="80" y2="128" />
-      <line x1="120" y1="88" x2="120" y2="108" />
-      <line x1="152" y1="88" x2="152" y2="128" />
-      <line x1="192" y1="88" x2="192" y2="108" />
-    </svg>
-  );
-}
+export default function HomePage() {
+  const [heroSlide, setHeroSlide] = useState(0);
+  const [projectStage, setProjectStage] = useState(0);
+  const [galleryOffset, setGalleryOffset] = useState(0);
+  const [accordionOpen, setAccordionOpen] = useState<number | null>(0);
+  const [activeService, setActiveService] = useState(0);
+  const [processStep, setProcessStep] = useState(0);
 
-function IconClipboard({ className }: { className?: string }) {
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 256 256"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="16"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className={className}
-      aria-hidden="true"
-    >
-      <rect x="40" y="56" width="176" height="168" rx="8" />
-      <path d="M96 56V40a16 16 0 0116-16h32a16 16 0 0116 16v16" />
-      <line x1="80" y1="120" x2="176" y2="120" />
-      <line x1="80" y1="152" x2="176" y2="152" />
-      <line x1="80" y1="184" x2="128" y2="184" />
-    </svg>
-  );
-}
+  const heroSlides = [
+    { image: IMAGES.hero.src, alt: IMAGES.hero.alt, w: IMAGES.hero.width, h: IMAGES.hero.height, crop: 'landscape', headline: SITE.positioning.headline, sub: SITE.positioning.lead },
+    { image: SERVICES[0].heroImage, alt: SERVICES[0].heroImageAlt, w: SERVICES[0].heroImageWidth, h: SERVICES[0].heroImageHeight, crop: 'detail', headline: 'Cost control', sub: 'Independent measurement that protects your investment from first estimate to final account.' },
+    { image: IMAGES.contactCta.src, alt: IMAGES.contactCta.alt, w: IMAGES.contactCta.width, h: IMAGES.contactCta.height, crop: 'portrait', headline: 'Project oversight', sub: 'Structured coordination that keeps complex projects accountable.' },
+  ];
 
-function IconHardHat({ className }: { className?: string }) {
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 256 256"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="16"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className={className}
-      aria-hidden="true"
-    >
-      <path d="M96 88v-8L128 32l32 48v8a32 32 0 01-64 0z" />
-      <rect x="80" y="88" width="96" height="8" rx="2" />
-      <path d="M80 96v120a16 16 0 0016 16h80a16 16 0 0016-16V96" />
-      <circle cx="128" cy="132" r="4" fill="currentColor" />
-      <circle cx="128" cy="164" r="4" fill="currentColor" />
-    </svg>
-  );
-}
+  // Hero auto-advance
+  useEffect(() => {
+    const timer = setInterval(() => setHeroSlide((s) => (s + 1) % heroSlides.length), 5000);
+    return () => clearInterval(timer);
+  }, []);
 
-function IconScale({ className }: { className?: string }) {
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 256 256"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="16"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className={className}
-      aria-hidden="true"
-    >
-      <line x1="128" y1="24" x2="128" y2="200" />
-      <line x1="48" y1="80" x2="208" y2="80" />
-      <path d="M24 80L48 144L72 80" />
-      <path d="M184 80L208 144L232 80" />
-      <line x1="96" y1="200" x2="160" y2="200" />
-      <line x1="64" y1="232" x2="192" y2="232" />
-    </svg>
-  );
-}
+  const stages = ['Feasibility', 'Measurement', 'Tender', 'Construction', 'Close-out'];
+  const stageDescriptions = [
+    'Early cost feasibility and planning determines whether a project is viable before significant resources are committed.',
+    'Systematic measurement and bills of quantities establish the precise scope and cost framework for tender.',
+    'Tender documentation, evaluation and negotiation ensures competitive and transparent contractor selection.',
+    'Progress valuation, cost reporting and contract administration maintain financial control during construction.',
+    'Final account agreement and project close-out deliver transparent settlement and complete documentation.',
+  ];
 
-const ICON_MAP: Record<string, ({ className }: { className?: string }) => React.JSX.Element> = {
-  'quantity-surveying': IconRuler,
-  'project-management': IconClipboard,
-  'contractor-assistance': IconHardHat,
-  'dispute-resolution': IconScale,
-};
+  const processSteps = [
+    { label: '01', title: 'Initial consultation', desc: 'Discuss project scope, requirements and cost expectations.' },
+    { label: '02', title: 'Cost feasibility', desc: 'Prepare early cost estimates and viability assessment.' },
+    { label: '03', title: 'Measurement', desc: 'Systematic measurement and bills of quantities.' },
+    { label: '04', title: 'Tender process', desc: 'Tender documentation, evaluation and negotiation.' },
+    { label: '05', title: 'Construction oversight', desc: 'Progress valuation, cost reporting and contract administration.' },
+    { label: '06', title: 'Final account', desc: 'Agreement, settlement and complete project documentation.' },
+  ];
 
-/* ─── Process step data ─── */
+  const galleryItems = [
+    { src: IMAGES.hero.src, alt: IMAGES.hero.alt, w: IMAGES.hero.width, h: IMAGES.hero.height, widthClass: 'w-[60%]', caption: 'Construction clarity' },
+    { src: SERVICES[0].heroImage, alt: SERVICES[0].heroImageAlt, w: SERVICES[0].heroImageWidth, h: SERVICES[0].heroImageHeight, widthClass: 'w-[40%]', caption: 'Quantity surveying' },
+    { src: IMAGES.about.src, alt: IMAGES.about.alt, w: IMAGES.about.width, h: IMAGES.about.height, widthClass: 'w-[50%]', caption: 'Cost planning' },
+    { src: SERVICES[2].heroImage, alt: SERVICES[2].heroImageAlt, w: SERVICES[2].heroImageWidth, h: SERVICES[2].heroImageHeight, widthClass: 'w-[35%]', caption: 'Project management' },
+    { src: SERVICES[3].heroImage, alt: SERVICES[3].heroImageAlt, w: SERVICES[3].heroImageWidth, h: SERVICES[3].heroImageHeight, widthClass: 'w-[45%]', caption: 'Dispute resolution' },
+    { src: IMAGES.contactCta.src, alt: IMAGES.contactCta.alt, w: IMAGES.contactCta.width, h: IMAGES.contactCta.height, widthClass: 'w-[55%]', caption: 'Windhoek dusk' },
+  ];
 
-const PROCESS_STEPS = [
-  {
-    number: '01',
-    title: 'Consultation',
-    description:
-      'Every engagement begins with a direct conversation about your project, its scope, its risks and what you need from independent professional oversight. We listen before we measure, so our advice is grounded in your actual circumstances rather than assumptions.',
-  },
-  {
-    number: '02',
-    title: 'Cost clarity',
-    description:
-      'From feasibility estimates through detailed bills of quantities, we build a transparent cost picture that gives you decision-making confidence. Every figure is traced to a source, every assumption is documented and every variation is tracked as it occurs.',
-  },
-  {
-    number: '03',
-    title: 'Oversight',
-    description:
-      'Through the construction phase, we monitor progress against budget, evaluate payment claims against completed work and verify that contractual obligations are met on both sides. Our oversight is systematic, independent and ongoing.',
-  },
-  {
-    number: '04',
-    title: 'Confidence',
-    description:
-      'The result is a project where costs are controlled, payments are verified and the final account reflects agreed fact rather than contested opinion. You complete the project with financial clarity and the confidence that your investment was properly protected.',
-  },
-] as const;
-
-/* ═══════════════════════════════════════════════════════════════
-   HOME PAGE — Server Component
-   ═══════════════════════════════════════════════════════════════ */
-
-export default function Home() {
-  const featuredService = SERVICES[0]; // Quantity Surveying
-  const supportingServices = SERVICES.slice(1);
+  const problemAccordion = [
+    { title: 'Cost uncertainty', desc: 'Construction costs are inherently uncertain. Without rigorous cost management, projects face budget overruns, payment disputes and financial risk that erode trust between stakeholders.' },
+    { title: 'Project complexity', desc: 'Complex construction projects involve multiple contractors, shifting scopes, regulatory requirements and time pressures. Without coordinated oversight, delays compound and costs escalate unpredictably.' },
+    { title: 'Independent oversight', desc: 'Construction disputes are costly, time-consuming and can damage professional relationships permanently. When payment claims or scope disagreements escalate without independent analysis, resolution becomes protracted and expensive.' },
+  ];
 
   return (
     <>
-      {/* ───────────────────────────────────────────────────────
-          SECTION 1: HERO — Asymmetric split
-          Dark (sqs-ink) background, white text, green datum line
-         ─────────────────────────────────────────────────────── */}
-      <section aria-labelledby="hero-heading" className="relative bg-sqs-ink overflow-hidden">
-
-        <div className="max-w-[90rem] mx-auto px-5 md:px-8 lg:px-12 xl:px-20">
-          <div className="grid lg:grid-cols-[58fr_42fr] min-h-[100dvh] lg:min-h-0 items-center">
-            {/* Left: Text with vertical datum line */}
-            <div className="relative datum-line pl-6 lg:pl-8 py-8 lg:py-0 order-2 lg:order-1">
-              <p className="sqs-label mb-5">{SITE.positioning.eyebrow}</p>
-              <h1
-                id="hero-heading"
-                className="text-sqs-white font-bold leading-[1.08] mb-6"
-              >
-                {SITE.positioning.headline}
-              </h1>
-              <p className="text-sqs-concrete leading-[1.6] mb-8 max-max-w-[43rem]">
-                {SITE.positioning.lead}
-              </p>
-              <div className="flex flex-wrap gap-4">
-                <Link
-                  href="/contact"
-                  className="bg-sqs-green text-sqs-ink font-semibold px-6 py-3 rounded-sqs-pill hover:bg-[#7BB52A] transition-all duration-200 whitespace-nowrap inline-flex items-center min-h-[44px]"
-                >
-                  Book a consultation
-                </Link>
-                <Link
-                  href="/services"
-                  className="border border-sqs-green/40 text-sqs-green font-semibold px-6 py-3 rounded-sqs-pill hover:bg-sqs-green/15 transition-all duration-200 whitespace-nowrap inline-flex items-center min-h-[44px]"
-                >
-                  Explore services
-                </Link>
-              </div>
-            </div>
-
-            {/* Right: Hero image (LCP, preloaded via priority) */}
-            <div className="relative h-[50vh] lg:h-[min(100dvh,820px)] order-1 lg:order-2">
-              <Image
-                src={IMAGES.hero.src}
-                alt={IMAGES.hero.alt}
-                width={IMAGES.hero.width}
-                height={IMAGES.hero.height}
-                priority
-                className="object-cover w-full h-full"
-                sizes="(max-width: 1024px) 100vw, 42vw"
+      {/* ═══════════════════════════════════════════════════════
+          SECTION 01: HERO CAROUSEL
+          Full-viewport cinematic carousel. 3 slides.
+          Horizontal transition. Counter-moving labels.
+          Floating nav sits clearly above.
+      ═══════════════════════════════════════════════════════ */}
+      <section
+        className="relative overflow-hidden"
+        style={{ minHeight: '100dvh' }}
+        aria-label="Hero carousel"
+        aria-roledescription="carousel"
+      >
+        {/* Slides */}
+        {heroSlides.map((slide, i) => (
+          <div
+            key={i}
+            className={`absolute inset-0 transition-all duration-[700ms] ease-[var(--ease-decelerate)] ${
+              i === heroSlide ? 'opacity-100 translate-x-0' : (i < heroSlide ? 'opacity-0 -translate-x-full' : 'opacity-0 translate-x-full')
+            }`}
+            role="group"
+            aria-roledescription="slide"
+            aria-label={`Slide ${i + 1} of ${heroSlides.length}`}
+            aria-hidden={i !== heroSlide}
+          >
+            {/* Image — full-bleed */}
+            <div className="absolute inset-0">
+              <img
+                src={slide.image}
+                alt={slide.alt}
+                width={slide.w}
+                height={slide.h}
+                className="w-full h-full object-cover"
               />
+              {/* Charcoal overlay with green tint */}
+              <div className="absolute inset-0 bg-gradient-to-r from-sqs-charcoal/70 via-sqs-ink/50 to-sqs-charcoal/40" />
+              <div className="absolute inset-0 bg-sqs-green/5" />
+            </div>
 
+            {/* Content — left-aligned, not centred */}
+            <div className="absolute inset-0 flex items-end pb-[12vh] md:pb-[10vh]">
+              <div className="max-w-[var(--content-max)] mx-auto w-full px-[var(--gutter)]">
+                <div className="max-w-[var(--measure)]">
+                  {/* Coordinate label */}
+                  <span className="sqs-coordinate block mb-4">Section 01 — Slide {i + 1}</span>
+                  {/* Headline — masked reveal */}
+                  <h1 className="text-sqs-mineral mb-4 motion-safe:animate-masked-reveal-up">
+                    {slide.headline}
+                  </h1>
+                  {/* Supporting text */}
+                  <p className="text-sqs-concrete text-[var(--step-0)] leading-relaxed mb-6 max-w-md motion-safe:animate-masked-reveal-up stagger-2">
+                    {slide.sub}
+                  </p>
+                  {/* CTA */}
+                  <Link
+                    href="/contact"
+                    className="bg-sqs-green text-sqs-charcoal font-semibold px-6 py-3 rounded-sqs-pill inline-flex items-center gap-2 sqs-btn-press sqs-green-glow motion-safe:animate-masked-reveal-up stagger-3"
+                  >
+                    Book a consultation
+                    <svg className="w-4 h-4" viewBox="0 0 256 256" fill="currentColor"><path d="M221.66 133.66l-80 80a8 8 0 01-11.32-11.32L196.69 136H40a8 8 0 010-16h156.69l-66.35-66.34a8 8 0 0111.32-11.32l80 80a8 8 0 010 11.32z"/></svg>
+                  </Link>
+                </div>
+              </div>
             </div>
           </div>
-        </div>
-        {/* Horizontal measurement line */}
-        <div className="measurement-line max-w-[90rem] mx-auto" aria-hidden="true" />
-      </section>
+        ))}
 
-
-      {/* ───────────────────────────────────────────────────────
-          SECTION 2: PROBLEM FRAMING
-          Editorial statements about cost uncertainty, complexity
-          and lack of oversight. NOT three equal cards.
-         ─────────────────────────────────────────────────────── */}
-      <section aria-labelledby="problem-heading" className="bg-sqs-paper section-space">
-        <div className="max-w-[90rem] mx-auto px-5 md:px-8 lg:px-12 xl:px-20">
-          <div className="measurement-line mb-12" aria-hidden="true" />
-
-          <h2
-            id="problem-heading"
-            className="text-sqs-ink font-bold leading-[1.1] mb-16"
-          >
-            What goes wrong without proper oversight
-          </h2>
-
-          <div className="space-y-12 lg:space-y-16">
-            {/* Cost uncertainty */}
-            <article className="relative pl-8 lg:pl-10 datum-line">
-              <h3 className="text-sqs-ink-soft font-semibold mb-4" style={{ fontSize: 'var(--step-1)' }}>
-                Cost uncertainty
-              </h3>
-              <p className="text-sqs-ink-soft leading-[1.6] max-max-w-[43rem]">
-                Construction projects carry inherent financial uncertainty. Without systematic
-                cost management, budgets become estimates that drift rather than targets that
-                hold. Material prices shift, scopes evolve and site conditions reveal surprises
-                that compound into overspend. The absence of independent measurement and
-                valuation leaves stakeholders relying on contractor-reported figures with no
-                verification mechanism. When financial control is reactive rather than
-                preventive, overspend is discovered after it has already occurred, and the
-                options for correction are limited and expensive. Budget confidence requires
-                proactive, independent measurement from the earliest planning stages through
-                to final account agreement.
-              </p>
-            </article>
-
-            {/* Project complexity */}
-            <article className="relative pl-8 lg:pl-10 datum-line">
-              <h3 className="text-sqs-ink-soft font-semibold mb-4" style={{ fontSize: 'var(--step-1)' }}>
-                Project complexity
-              </h3>
-              <p className="text-sqs-ink-soft leading-[1.6] max-max-w-[43rem]">
-                Complexity grows with every participant on a project. Architects, engineers,
-                multiple contractors, regulatory requirements and financing conditions all
-                create interdependencies that demand coordination. Without a single point of
-                financial oversight, decisions fragment across parties with different priorities
-                and different information. Scope changes, contractual ambiguities and
-                communication gaps compound into delays, disputed costs and eroded trust
-                between stakeholders who should be working toward the same outcome. The larger
-                the project, the greater the cost of fragmentation. Coordinated, independent
-                oversight provides the connective structure that keeps a complex project on
-                track and accountable.
-              </p>
-            </article>
-
-            {/* Lack of oversight */}
-            <article className="relative pl-8 lg:pl-10 datum-line">
-              <h3 className="text-sqs-ink-soft font-semibold mb-4" style={{ fontSize: 'var(--step-1)' }}>
-                Lack of oversight
-              </h3>
-              <p className="text-sqs-ink-soft leading-[1.6] max-max-w-[43rem]">
-                When no independent professional holds the financial and contractual thread
-                through a project, accountability diffuses. Payment claims go unchecked,
-                variations accumulate without proper assessment and final accounts become
-                contested territory rather than agreed fact. This gap in oversight is where
-                budgets erode, timelines extend and professional relationships deteriorate.
-                The damage is not only financial: it delays completion, undermines confidence
-                in the project and creates disputes that can take months or years to resolve.
-                Independent oversight from a registered quantity surveyor provides the
-                measurement discipline, contractual clarity and financial structure that
-                prevents these compounding failures.
-              </p>
-            </article>
+        {/* Carousel controls */}
+        <div className="absolute bottom-[5vh] left-[var(--gutter)] right-[var(--gutter)] max-w-[var(--content-max)] mx-auto flex items-center justify-between z-10">
+          {/* Previous / Next */}
+          <div className="flex items-center gap-3">
+            <button
+              onClick={() => setHeroSlide((s) => (s - 1 + heroSlides.length) % heroSlides.length)}
+              aria-label="Previous slide"
+              className="text-sqs-mineral/50 hover:text-sqs-green p-2 min-w-[44px] min-h-[44px] flex items-center justify-center transition-colors duration-200"
+            >
+              <svg className="w-5 h-5" viewBox="0 0 256 256" fill="currentColor"><path d="M165.66 202.34a8 8 0 01-11.32 11.32l-80-80a8 8 0 010-11.32l80-80a8 8 0 0111.32 11.32L99.31 128l66.35 66.34z"/></svg>
+            </button>
+            <button
+              onClick={() => setHeroSlide((s) => (s + 1) % heroSlides.length)}
+              aria-label="Next slide"
+              className="text-sqs-mineral/50 hover:text-sqs-green p-2 min-w-[44px] min-h-[44px] flex items-center justify-center transition-colors duration-200"
+            >
+              <svg className="w-5 h-5" viewBox="0 0 256 256" fill="currentColor"><path d="M221.66 133.66l-80 80a8 8 0 01-11.32-11.32L196.69 136H40a8 8 0 010-16h156.69l-66.35-66.34a8 8 0 0111.32-11.32l80 80a8 8 0 010 11.32z"/></svg>
+            </button>
           </div>
 
-          <div className="measurement-line mt-12" aria-hidden="true" />
+          {/* Numbered pagination + progress */}
+          <div className="flex items-center gap-2">
+            {heroSlides.map((_, i) => (
+              <button
+                key={i}
+                onClick={() => setHeroSlide(i)}
+                aria-label={`Go to slide ${i + 1}`}
+                aria-current={i === heroSlide ? 'true' : undefined}
+                className={`w-8 h-8 flex items-center justify-center text-[0.7rem] font-mono rounded-full transition-all duration-300 ${
+                  i === heroSlide ? 'bg-sqs-green text-sqs-charcoal' : 'bg-white/10 text-sqs-concrete hover:bg-white/20'
+                }`}
+              >
+                {i + 1}
+              </button>
+            ))}
+          </div>
         </div>
       </section>
 
+      {/* ═══════════════════════════════════════════════════════
+          SECTION 02: VALUES MARQUEE
+          Controlled horizontal typography rail.
+          Integrity · Trust · Stewardship.
+          Paired with vertical datum line.
+      ═══════════════════════════════════════════════════════ */}
+      <section className="relative bg-sqs-charcoal overflow-hidden" style={{ paddingBlock: 'clamp(3rem, 8vw, 6rem)' }} aria-label="Values">
+        {/* Vertical datum line */}
+        <div className="absolute left-[var(--gutter)] top-0 bottom-0 w-[3px] bg-sqs-green/40 motion-safe:animate-datum-travel" />
 
-      {/* ───────────────────────────────────────────────────────
-          SECTION 3: FOUR SERVICE PATHWAYS
-          Varied hierarchy: featured QS + three supporting services.
-          NOT four identical cards.
-         ─────────────────────────────────────────────────────── */}
-      <section aria-labelledby="services-heading" className="bg-sqs-ink section-space">
-        <div className="max-w-[90rem] mx-auto px-5 md:px-8 lg:px-12 xl:px-20">
-          <div className="measurement-line mb-12" aria-hidden="true" />
+        {/* Horizontal marquee — controlled, not infinite filler */}
+        <div className="flex items-center gap-16 motion-safe:animate-marquee-scroll whitespace-nowrap" style={{ animationDuration: '30s' }}>
+          {SITE.values.map((value, i) => (
+            <span key={i} className="text-sqs-green font-bold tracking-tight" style={{ fontSize: 'var(--step-2)' }}>
+              {value}
+            </span>
+          ))}
+          {/* Repeat once for seamless scroll */}
+          {SITE.values.map((value, i) => (
+            <span key={`r-${i}`} className="text-sqs-green font-bold tracking-tight" style={{ fontSize: 'var(--step-2)' }}>
+              {value}
+            </span>
+          ))}
+        </div>
 
-          <h2
-            id="services-heading"
-            className="text-sqs-white font-bold leading-[1.1] mb-4"
-          >
-            Services
-          </h2>
-          <p className="text-sqs-concrete leading-[1.6] mb-16 max-max-w-[43rem]">
-            SQS provides four complementary service pathways, each grounded in independent
-            professional judgement and systematic measurement discipline. Whether you need
-            end-to-end cost management, structured project coordination, commercial support
-            as a contractor, or independent guidance through a dispute, the approach is the
-            same: rigorous, transparent and accountable.
-          </p>
+        {/* Scale ruler ticks */}
+        <div className="scale-ticks mt-8 justify-center">
+          {[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20].map(i => (
+            <span key={i} className={`tick ${i % 5 === 0 ? 'tick-major' : (i % 2 === 0 ? 'tick-mid' : 'tick-minor')}`} style={{ marginRight: i < 20 ? 'clamp(1rem, 3vw, 3rem)' : '0' }} />
+          ))}
+        </div>
+      </section>
 
-          {/* Featured service: Quantity Surveying */}
-          <article className="relative datum-line pl-8 lg:pl-10 mb-16 lg:mb-24">
-            <div className="grid lg:grid-cols-[1fr_1fr] gap-8 lg:gap-12 items-start">
-              <div>
-                <p className="sqs-label text-sqs-green mb-3">Core service</p>
-                <h3 className="text-sqs-white font-bold leading-[1.1] mb-4" style={{ fontSize: 'var(--step-2)' }}>
-                  {featuredService.name}
-                </h3>
-                <p className="text-sqs-concrete leading-[1.6] max-max-w-[43rem] mb-6">
-                  {featuredService.detail.lead}
-                </p>
-                <p className="text-sqs-concrete/80 leading-[1.6] max-max-w-[43rem] mb-8">
-                  {featuredService.detail.role}
-                </p>
-                <Link
-                  href={`/services/${featuredService.slug}`}
-                  className="bg-sqs-green text-sqs-ink font-semibold px-6 py-3 rounded-sqs-pill hover:bg-[#7BB52A] transition-all duration-200 whitespace-nowrap inline-flex items-center min-h-[44px]"
-                >
-                  View quantity surveying
-                </Link>
-              </div>
-              <div className="relative aspect-[16/10] rounded-sqs-content overflow-hidden">
-                <Image
-                  src={featuredService.heroImage}
-                  alt={featuredService.heroImageAlt}
-                  width={featuredService.heroImageWidth}
-                  height={featuredService.heroImageHeight}
-                  className="object-cover w-full h-full"
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                />
+      {/* ═══════════════════════════════════════════════════════
+          SECTION 03: PROBLEM STATEMENT
+          One large statement. One supporting image crop.
+          Accordion for details. One panel open at a time.
+      ═══════════════════════════════════════════════════════ */}
+      <section className="section-space" aria-label="Problem statement">
+        <div className="max-w-[var(--content-max)] mx-auto px-[var(--gutter)]">
+          {/* Coordinate */}
+          <span className="sqs-coordinate block mb-6">Section 03 — The challenge</span>
+
+          {/* Asymmetric grid: 7-col text / 5-col image */}
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12">
+            {/* Left: large statement + accordion */}
+            <div className="md:col-span-7 datum-line pl-6">
+              <h2 className="text-sqs-charcoal mb-6">
+                Construction projects face cost uncertainty, complexity and disputed outcomes.
+              </h2>
+              <p className="text-sqs-charcoal/70 text-[var(--step-0)] leading-relaxed mb-8 max-w-md">
+                Without rigorous independent oversight, projects risk overruns, delays and financial disputes that erode trust between stakeholders.
+              </p>
+
+              {/* Accordion */}
+              <div className="space-y-3">
+                {problemAccordion.map((item, i) => (
+                  <div key={i} className="border-l-[3px] border-sqs-green/60 pl-4">
+                    <button
+                      onClick={() => setAccordionOpen(accordionOpen === i ? null : i)}
+                      aria-expanded={accordionOpen === i}
+                      className="text-sqs-charcoal font-semibold text-[0.95rem] w-full text-left min-h-[44px] flex items-center justify-between hover:text-sqs-green transition-colors duration-200"
+                    >
+                      {item.title}
+                      <svg className={`w-4 h-4 text-sqs-green/70 transition-transform duration-200 ${accordionOpen === i ? 'rotate-180' : ''}`} viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+                        <path d="M3 7L6 4L9 7" />
+                      </svg>
+                    </button>
+                    {accordionOpen === i && (
+                      <p className="text-sqs-charcoal/60 text-sm leading-relaxed mt-2 mb-2 animate-masked-reveal-down" style={{ animationDuration: '280ms' }}>
+                        {item.desc}
+                      </p>
+                    )}
+                  </div>
+                ))}
               </div>
             </div>
-          </article>
 
-          {/* Supporting services: varied treatments */}
-          <div className="grid md:grid-cols-3 gap-8 lg:gap-12">
-            {supportingServices.map((service, index) => {
-              const IconComponent = ICON_MAP[service.slug];
-              return (
-                <article
+            {/* Right: image crop */}
+            <div className="md:col-span-5">
+              <div className="relative aspect-[4/3] rounded-sqs-content overflow-hidden">
+                <img src={IMAGES.about.src} alt={IMAGES.about.alt} width={IMAGES.about.width} height={IMAGES.about.height} className="w-full h-full object-cover" />
+                {/* Crop annotation */}
+                <div className="absolute top-3 right-3 bg-sqs-green/80 text-sqs-charcoal px-2 py-1 rounded text-[var(--step--2)] font-mono uppercase tracking-wider">
+                  Cost planning
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ═══════════════════════════════════════════════════════
+          SECTION 04: SERVICES SCROLL STORY
+          Desktop: vertical service progression, horizontal image.
+          Mobile: swipeable snap carousel.
+          All four authentic service icons + real route links.
+      ═══════════════════════════════════════════════════════ */}
+      <section className="section-space sqs-surface-green" aria-label="Services">
+        <div className="max-w-[var(--content-max)] mx-auto px-[var(--gutter)]">
+          {/* Coordinate */}
+          <span className="sqs-coordinate block mb-8" style={{ color: 'var(--sqs-charcoal)' }}>Section 04 — Services</span>
+
+          <h2 className="text-sqs-charcoal mb-12">
+            Where quantity surveying creates clarity.
+          </h2>
+
+          {/* Service index */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+            {/* Left: service names + icons */}
+            <div className="lg:col-span-5">
+              {SERVICES.map((service, i) => (
+                <div
                   key={service.slug}
-                  className={`relative datum-line pl-8 lg:pl-10 ${
-                    index === 0 ? 'md:col-span-1' : ''
+                  onClick={() => setActiveService(i)}
+                  className={`flex items-center gap-4 py-5 border-b border-sqs-charcoal/10 cursor-pointer transition-all duration-300 min-h-[44px] ${
+                    i === activeService ? 'opacity-100' : 'opacity-60'
                   }`}
                 >
-                  {IconComponent && (
-                    <IconComponent className="w-10 h-10 text-sqs-green mb-4" />
-                  )}
-                  <h3 className="text-sqs-white font-semibold leading-[1.1] mb-3" style={{ fontSize: 'var(--step-1)' }}>
-                    {service.name}
-                  </h3>
-                  <p className="text-sqs-concrete leading-[1.6] mb-6">
-                    {service.description}
-                  </p>
-                  <p className="text-sqs-concrete/70 leading-[1.6] mb-6">
-                    {service.detail.problem}
-                  </p>
-                  <Link
-                    href={`/services/${service.slug}`}
-                    className="text-sqs-green font-semibold hover:text-sqs-green/80 transition-colors duration-200 inline-flex items-center gap-2 min-h-[44px]"
-                  >
-                    View {service.name.toLowerCase()}
-                    <svg
-                      className="w-4 h-4"
-                      viewBox="0 0 256 256"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="24"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      aria-hidden="true"
-                    >
-                      <path d="M96 48l64 64-64 64" />
-                    </svg>
-                  </Link>
-                </article>
-              );
-            })}
-          </div>
-
-          <div className="measurement-line mt-16" aria-hidden="true" />
-        </div>
-      </section>
-
-
-      {/* ───────────────────────────────────────────────────────
-          SECTION 4: WHY SQS
-          Integrity, stewardship and trust. Editorial, not three cards.
-         ─────────────────────────────────────────────────────── */}
-      <section aria-labelledby="why-heading" className="bg-sqs-paper section-space">
-
-        <div className="max-w-[90rem] mx-auto px-5 md:px-8 lg:px-12 xl:px-20">
-          <div className="measurement-line mb-12" aria-hidden="true" />
-
-          <h2
-            id="why-heading"
-            className="text-sqs-ink font-bold leading-[1.1] mb-6"
-          >
-            Why SQS
-          </h2>
-          <p className="text-sqs-ink-soft leading-[1.6] max-max-w-[43rem] mb-16">
-            The construction industry depends on trust between parties who often have
-            competing financial interests. A quantity surveyor stands between those
-            interests not as an advocate for either side, but as an independent
-            professional whose obligation is to measurement, fairness and factual clarity.
-            SQS was established to provide exactly that kind of principled oversight in
-            Namibia.
-          </p>
-
-          <div className="grid lg:grid-cols-3 gap-8 lg:gap-16">
-            {/* Integrity */}
-            <article className="relative datum-line pl-8 lg:pl-10">
-              <h3 className="text-sqs-green font-bold mb-4" style={{ fontSize: 'var(--step-1)' }}>
-                Integrity
-              </h3>
-              <p className="text-sqs-ink-soft leading-[1.6]">
-                Integrity means reporting what the measurements show, even when the result
-                is inconvenient. It means refusing to adjust a valuation to favour one party
-                over another. It means presenting cost data honestly, with assumptions
-                documented and limitations acknowledged, so that decisions are made on
-                reliable information rather than optimistic projections. In a profession
-                where financial interests are complex and sometimes conflicting, integrity
-                is the foundation that makes independent advice credible. SQS holds this
-                standard as non-negotiable in every engagement.
-              </p>
-            </article>
-
-            {/* Stewardship */}
-            <article className="relative datum-line pl-8 lg:pl-10">
-              <h3 className="text-sqs-green font-bold mb-4" style={{ fontSize: 'var(--step-1)' }}>
-                Stewardship
-              </h3>
-              <p className="text-sqs-ink-soft leading-[1.6]">
-                Construction investment represents significant financial commitment, often
-                sustained over years. Stewardship means treating that investment as a
-                responsibility, not merely a project to be administered. It means proactive
-                cost control that anticipates risk rather than reacting to overspend. It
-                means systematic monitoring that catches deviations early, when correction
-                is still affordable. It means ensuring that every payment is earned, every
-                variation is justified and every claim is assessed against the contract and
-                the completed work. SQS practices stewardship by maintaining disciplined
-                financial oversight from first estimate through final account.
-              </p>
-            </article>
-
-            {/* Trust */}
-            <article className="relative datum-line pl-8 lg:pl-10">
-              <h3 className="text-sqs-green font-bold mb-4" style={{ fontSize: 'var(--step-1)' }}>
-                Trust
-              </h3>
-              <p className="text-sqs-ink-soft leading-[1.6]">
-                Trust in construction is earned through consistent, transparent behaviour
-                over the duration of a project. When cost reports are delivered on schedule,
-                when valuations reflect actual progress, when contractual interpretation is
-                grounded in the document rather than preference and when disputes are
-                addressed with evidence-based analysis, trust builds between all parties.
-                Trust reduces the friction that slows decisions, the suspicion that
-                escalates disputes and the cost of managing conflict. SQS builds trust by
-                doing the work correctly, communicating clearly and remaining independent
-                throughout.
-              </p>
-            </article>
-          </div>
-
-          <div className="measurement-line mt-12" aria-hidden="true" />
-        </div>
-      </section>
-
-
-      {/* ───────────────────────────────────────────────────────
-          SECTION 5: FOUR-STEP PROCESS
-          Consultation → Cost clarity → Oversight → Confidence
-          Process flow, not numbered cards.
-         ─────────────────────────────────────────────────────── */}
-      <section aria-labelledby="process-heading" className="bg-sqs-ink-soft section-space">
-
-        <div className="max-w-[90rem] mx-auto px-5 md:px-8 lg:px-12 xl:px-20">
-          <div className="measurement-line mb-12" aria-hidden="true" />
-
-          <h2
-            id="process-heading"
-            className="text-sqs-white font-bold leading-[1.1] mb-4"
-          >
-            How we work
-          </h2>
-          <p className="text-sqs-concrete leading-[1.6] max-max-w-[43rem] mb-16">
-            Every SQS engagement follows a structured progression from initial
-            consultation through to completed confidence. This is not a rigid formula
-            applied regardless of context, but a proven sequence that adapts to the scale,
-            complexity and stage of each project. The discipline of this process is what
-            transforms uncertain budgets into controlled outcomes.
-          </p>
-
-          {/* Process flow: connected steps with datum lines */}
-          <div className="relative">
-            {/* Vertical connecting datum line (desktop) */}
-            <div
-              className="hidden lg:block absolute left-[calc(2rem+1px)] top-0 bottom-0 w-[2px] bg-sqs-green/40"
-              aria-hidden="true"
-            />
-
-            <div className="space-y-12 lg:space-y-16">
-              {PROCESS_STEPS.map((step, index) => (
-                <article
-                  key={step.number}
-                  className="relative datum-line pl-8 lg:pl-10"
-                >
-                  {/* Step number badge — green circle */}
-                  <div className="flex items-center gap-4 mb-4">
-                    <span className="sqs-label text-sqs-green font-bold">
-                      {step.number}
+                  <img src={service.icon} alt="" width={32} height={32} className={`w-8 h-8 transition-opacity duration-300 ${i === activeService ? 'opacity-100' : 'opacity-40'}`} aria-hidden="true" />
+                  <div>
+                    <span className={`block font-bold tracking-tight transition-colors duration-300 ${i === activeService ? 'text-sqs-charcoal' : 'text-sqs-charcoal/50'}`} style={{ fontSize: 'var(--step-1)' }}>
+                      {service.name}
                     </span>
-                    <div
-                      className="hidden lg:block flex-1 h-[1px] bg-sqs-green/20"
-                      aria-hidden="true"
-                    />
+                    {i === activeService && (
+                      <span className="block text-sqs-charcoal/70 text-sm mt-1 animate-masked-reveal-down" style={{ animationDuration: '280ms' }}>
+                        {service.description}
+                      </span>
+                    )}
                   </div>
-
-                  <h3 className="text-sqs-white font-semibold leading-[1.1] mb-4" style={{ fontSize: 'var(--step-1)' }}>
-                    {step.title}
-                  </h3>
-                  <p className="text-sqs-concrete leading-[1.6] max-max-w-[43rem]">
-                    {step.description}
-                  </p>
-
-                  {/* Arrow connector between steps (desktop) */}
-                  {index < PROCESS_STEPS.length - 1 && (
-                    <div
-                      className="hidden lg:flex items-center justify-center mt-8"
-                      aria-hidden="true"
-                    >
-                      <svg
-                        className="w-5 h-5 text-sqs-green/60"
-                        viewBox="0 0 256 256"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="24"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      >
-                        <path d="M96 48l64 64-64 64" />
-                      </svg>
-                    </div>
+                  {/* Datum indicator */}
+                  {i === activeService && (
+                    <span className="w-[3px] h-full bg-sqs-charcoal rounded-full ml-auto" />
                   )}
-                </article>
+                </div>
               ))}
             </div>
-          </div>
 
-          {/* CTA to close the process section */}
-          <div className="mt-16 flex items-center gap-6">
-            <Link
-              href="/contact"
-              className="bg-sqs-green text-sqs-ink font-semibold px-6 py-3 rounded-sqs-pill hover:bg-[#7BB52A] transition-all duration-200 whitespace-nowrap inline-flex items-center min-h-[44px]"
-            >
-              Start with a consultation
-            </Link>
-            <Link
-              href="/services"
-              className="text-sqs-white font-semibold hover:text-sqs-green transition-colors duration-200 inline-flex items-center min-h-[44px]"
-            >
-              Explore all services
-            </Link>
+            {/* Right: corresponding image field */}
+            <div className="lg:col-span-7">
+              <div className="relative aspect-[16/10] rounded-sqs-content overflow-hidden bg-sqs-charcoal/10">
+                <img
+                  src={SERVICES[activeService].heroImage}
+                  alt={SERVICES[activeService].heroImageAlt}
+                  width={SERVICES[activeService].heroImageWidth}
+                  height={SERVICES[activeService].heroImageHeight}
+                  className="w-full h-full object-cover animate-slide-from-right"
+                  style={{ animationDuration: '420ms' }}
+                />
+                {/* Image crop annotation */}
+                <div className="absolute bottom-4 left-4 bg-sqs-green text-sqs-charcoal px-3 py-1.5 rounded-sqs-content text-[var(--step--2)] font-mono uppercase tracking-wider">
+                  {SERVICES[activeService].slug}
+                </div>
+              </div>
+              {/* Route link */}
+              <Link
+                href={`/services/${SERVICES[activeService].slug}`}
+                className="mt-4 text-sqs-charcoal font-semibold text-sm inline-flex items-center gap-2 hover:underline transition-colors duration-200"
+              >
+                View {SERVICES[activeService].name}
+                <svg className="w-4 h-4" viewBox="0 0 256 256" fill="currentColor"><path d="M221.66 133.66l-80 80a8 8 0 01-11.32-11.32L196.69 136H40a8 8 0 010-16h156.69l-66.35-66.34a8 8 0 0111.32-11.32l80 80a8 8 0 010 11.32z"/></svg>
+              </Link>
+            </div>
           </div>
-
-          <div className="measurement-line mt-12" aria-hidden="true" />
         </div>
       </section>
 
+      {/* ═══════════════════════════════════════════════════════
+          SECTION 05: PROJECT-STAGE WIDGET
+          Interactive tabs. Animated ruler/datum marker.
+          Educational, not calculator. No invented figures.
+      ═══════════════════════════════════════════════════════ */}
+      <section className="section-space" aria-label="Project stages">
+        <div className="max-w-[var(--content-max)] mx-auto px-[var(--gutter)]">
+          {/* Coordinate */}
+          <span className="sqs-coordinate block mb-6">Section 05 — Project lifecycle</span>
 
-      {/* ───────────────────────────────────────────────────────
-          SECTION 6: WORK PREVIEW
-          Honest empty state. No fake projects.
-         ─────────────────────────────────────────────────────── */}
-      <section aria-labelledby="work-heading" className="bg-sqs-paper section-space">
-
-        <div className="max-w-[90rem] mx-auto px-5 md:px-8 lg:px-12 xl:px-20">
-          <div className="measurement-line mb-12" aria-hidden="true" />
-
-          <h2
-            id="work-heading"
-            className="text-sqs-ink font-bold leading-[1.1] mb-6"
-          >
-            Selected work
+          <h2 className="text-sqs-charcoal mb-3">
+            Where clarity enters the project.
           </h2>
-          <p className="text-sqs-ink-soft leading-[1.6] max-max-w-[43rem] mb-12">
-            SQS has contributed quantity surveying and project management expertise to
-            construction projects across Windhoek and Namibia. Case studies and project
-            details will be published here once client approval is received. The absence
-            of published projects reflects a deliberate editorial standard: SQS will not
-            display unverified project claims, placeholder entries or information that
-            has not been confirmed by the project client.
+          <p className="text-sqs-charcoal/60 text-[var(--step-0)] leading-relaxed mb-8 max-w-lg">
+            Quantity surveying creates measurable clarity at every stage of a construction project.
           </p>
 
-          {/* Empty state panel */}
-          <div className="relative border border-sqs-ink/10 rounded-sqs-content p-8 lg:p-12 bg-sqs-white datum-line pl-8 lg:pl-10">
-            <div className="flex flex-col items-start">
-              <IconRuler className="w-12 h-12 text-sqs-concrete mb-6" />
-              <p className="text-sqs-ink-soft font-semibold mb-2" style={{ fontSize: 'var(--step-1)' }}>
-                Work awaiting publication
-              </p>
-              <p className="text-sqs-concrete leading-[1.6] max-max-w-[43rem]">
-                Selected work will be published after client approval. Each project entry
-                will include the verified project name, SQS scope of services, location,
-                year, building type and the client&apos;s permission to publish. This
-                approach ensures that every published case study is accurate, authorised
-                and genuinely representative of SQS capability.
-              </p>
-            </div>
-          </div>
-
-          <div className="measurement-line mt-12" aria-hidden="true" />
-        </div>
-      </section>
-
-
-      {/* ───────────────────────────────────────────────────────
-          SECTION 7: REGULATORY TRUST STRIP
-          Registration claim with regulatory body images.
-         ─────────────────────────────────────────────────────── */}
-      <section aria-labelledby="regulatory-heading" className="bg-sqs-ink py-16 lg:py-24">
-
-        <div className="max-w-[90rem] mx-auto px-5 md:px-8 lg:px-12 xl:px-20">
-          <div className="measurement-line mb-8" aria-hidden="true" />
-
-          <div className="grid lg:grid-cols-[1fr_auto] gap-8 lg:gap-16 items-center">
-            {/* Registration claim text */}
-            <div className="relative datum-line pl-8 lg:pl-10">
-              <p className="sqs-label text-sqs-green mb-4" id="regulatory-heading">
-                Registered practice
-              </p>
-              <p className="text-sqs-concrete leading-[1.6] max-max-w-[43rem]">
-                {SITE.registrationClaim}
-              </p>
-              <p className="text-sqs-concrete/60 leading-[1.6] mt-4 text-sm">
-                Regulatory body logos displayed below are sourced from publicly available
-                materials and require verification with each organisation before final
-                publication.
-              </p>
+          {/* Tab navigation with ruler */}
+          <div className="relative" role="tablist" aria-label="Project stages">
+            {/* Animated ruler datum marker */}
+            <div className="h-[3px] bg-sqs-concrete/30 mb-6 rounded-full overflow-hidden">
+              <div
+                className="h-full bg-sqs-green rounded-full transition-all duration-500 ease-[var(--ease-premium)]"
+                style={{ width: `${((projectStage + 1) / stages.length) * 100}%` }}
+              />
             </div>
 
-            {/* Regulatory body images */}
-            <div className="flex flex-col sm:flex-row lg:flex-col gap-6 items-center lg:items-end">
-              <div className="relative w-40 h-20 flex items-center justify-center bg-sqs-ink-soft rounded-sqs-content p-4">
-                <img
-                  src="/images/regulatory/ncaqs-source.webp"
-                  alt="Namibia Council of Architects and Quantity Surveyors"
-                  width={160}
-                  height={80}
-                  loading="lazy"
-                  className="max-w-full max-h-full object-contain"
-                />
-              </div>
-              <div className="relative w-40 h-20 flex items-center justify-center bg-sqs-ink-soft rounded-sqs-content p-4">
-                <img
-                  src="/images/regulatory/inqs-source.webp"
-                  alt="Institute of Namibian Quantity Surveyors"
-                  width={160}
-                  height={80}
-                  loading="lazy"
-                  className="max-w-full max-h-full object-contain"
-                />
-              </div>
+            {/* Tab buttons */}
+            <div className="flex flex-wrap gap-2 mb-6">
+              {stages.map((stage, i) => (
+                <button
+                  key={i}
+                  onClick={() => setProjectStage(i)}
+                  role="tab"
+                  aria-selected={i === projectStage}
+                  aria-controls={`stage-panel-${i}`}
+                  className={`font-semibold text-[0.8rem] px-4 py-2.5 rounded-sqs-pill transition-all duration-300 min-h-[44px] ${
+                    i === projectStage
+                      ? 'bg-sqs-green text-sqs-charcoal sqs-green-glow'
+                      : 'bg-sqs-concrete/20 text-sqs-charcoal/60 hover:bg-sqs-concrete/30 hover:text-sqs-charcoal'
+                  }`}
+                >
+                  {stage}
+                </button>
+              ))}
             </div>
-          </div>
 
-          <div className="measurement-line mt-8" aria-hidden="true" />
-        </div>
-      </section>
-
-
-      {/* ───────────────────────────────────────────────────────
-          SECTION 8: CLOSING CTA
-          Using contact-cta-dusk.webp with overlay.
-         ─────────────────────────────────────────────────────── */}
-      <section aria-labelledby="cta-heading" className="relative bg-sqs-ink overflow-hidden">
-        {/* Background image */}
-        <div className="absolute inset-0" aria-hidden="true">
-          <Image
-            src={IMAGES.contactCta.src}
-            alt=""
-            fill
-            className="object-cover"
-            sizes="100vw"
-            aria-hidden="true"
-          />
-          {/* Dark overlay with green tint */}
-          <div className="absolute inset-0 bg-sqs-ink/70" />
-        </div>
-
-        {/* Content overlay */}
-        <div className="relative z-10 max-w-[90rem] mx-auto px-5 md:px-8 lg:px-12 xl:px-20 py-18 md:py-24 lg:py-36">
-
-          <div className="relative datum-line pl-8 lg:pl-10 max-max-w-[43rem]">
-            <p className="sqs-label mb-5">
-              {SITE.positioning.eyebrow}
-            </p>
-            <h2
-              id="cta-heading"
-              className="text-sqs-white font-bold leading-[1.08] mb-6"
-              style={{ fontSize: 'var(--step-2)' }}
+            {/* Stage content */}
+            <div
+              id={`stage-panel-${projectStage}`}
+              role="tabpanel"
+              className="datum-line pl-6 animate-masked-reveal-down"
+              style={{ animationDuration: '280ms' }}
             >
-              Ready for clarity in your next project?
-            </h2>
-            <p className="text-sqs-concrete leading-[1.6] mb-8">
-              Whether you are planning a new development, managing an active construction
-              project, resolving a contractual dispute or seeking commercial support as a
-              contractor, SQS provides the independent professional oversight that protects
-              your investment and brings structure to complexity. Start with a direct
-              conversation about your project and its requirements.
-            </p>
-            <div className="flex flex-wrap gap-4">
-              <Link
-                href="/contact"
-                className="bg-sqs-green text-sqs-ink font-semibold px-6 py-3 rounded-sqs-pill hover:bg-[#7BB52A] transition-all duration-200 whitespace-nowrap inline-flex items-center min-h-[44px]"
-              >
-                Book a consultation
-              </Link>
-              <Link
-                href="/services"
-                className="border border-sqs-white/20 text-sqs-white font-semibold px-6 py-3 rounded-sqs-pill hover:bg-sqs-white/8 transition-all duration-200 whitespace-nowrap inline-flex items-center min-h-[44px]"
-              >
-                Explore services
-              </Link>
+              <h3 className="text-sqs-green font-bold mb-2" style={{ fontSize: 'var(--step-1)' }}>
+                {stages[projectStage]}
+              </h3>
+              <p className="text-sqs-charcoal/70 text-[var(--step-0)] leading-relaxed max-w-lg">
+                {stageDescriptions[projectStage]}
+              </p>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* ═══════════════════════════════════════════════════════
+          SECTION 06: VISUAL GALLERY
+          Large editorial gallery. Varied frame widths.
+          Horizontal drag on desktop. Controls + captions.
+      ═══════════════════════════════════════════════════════ */}
+      <section className="section-space sqs-surface-ink" aria-label="Gallery">
+        <div className="max-w-[var(--content-max)] mx-auto px-[var(--gutter)]">
+          {/* Coordinate */}
+          <span className="sqs-coordinate block mb-6" style={{ color: 'var(--sqs-concrete)' }}>Section 06 — Visual archive</span>
+
+          <h2 className="text-sqs-mineral mb-3">
+            Work and context.
+          </h2>
+          <p className="text-sqs-concrete text-[var(--step-0)] mb-8 max-w-md">
+            Documentary imagery from Namibian construction contexts. Stock and contextual material is labelled honestly.
+          </p>
+
+          {/* Horizontal gallery */}
+          <div
+            className="flex gap-4 overflow-x-auto snap-x snap-mandatory pb-4"
+            style={{ scrollbarWidth: 'thin', scrollbarColor: 'var(--sqs-green) transparent' }}
+          >
+            {galleryItems.map((item, i) => (
+              <div
+                key={i}
+                className={`flex-shrink-0 ${item.widthClass} min-w-[280px] md:min-w-[360px] snap-center`}
+              >
+                <div className="relative aspect-[16/10] rounded-sqs-content overflow-hidden group">
+                  <img src={item.src} alt={item.alt} width={item.w} height={item.h} className="w-full h-full object-cover transition-transform duration-500 ease-[var(--ease-premium)] group-hover:scale-[1.02]" />
+                  {/* Caption */}
+                  <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-sqs-ink/80 to-transparent p-4">
+                    <span className="sqs-coordinate">{item.caption}</span>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Gallery controls */}
+          <div className="flex items-center justify-between mt-4">
+            <div className="flex gap-2">
+              <button
+                onClick={() => setGalleryOffset(Math.max(0, galleryOffset - 1))}
+                aria-label="Previous gallery item"
+                className="text-sqs-concrete/60 hover:text-sqs-green p-2 min-w-[44px] min-h-[44px] transition-colors duration-200"
+              >
+                <svg className="w-5 h-5" viewBox="0 0 256 256" fill="currentColor"><path d="M165.66 202.34a8 8 0 01-11.32 11.32l-80-80a8 8 0 010-11.32l80-80a8 8 0 0111.32 11.32L99.31 128l66.35 66.34z"/></svg>
+              </button>
+              <button
+                onClick={() => setGalleryOffset(Math.min(galleryItems.length - 1, galleryOffset + 1))}
+                aria-label="Next gallery item"
+                className="text-sqs-concrete/60 hover:text-sqs-green p-2 min-w-[44px] min-h-[44px] transition-colors duration-200"
+              >
+                <svg className="w-5 h-5" viewBox="0 0 256 256" fill="currentColor"><path d="M221.66 133.66l-80 80a8 8 0 01-11.32-11.32L196.69 136H40a8 8 0 010-16h156.69l-66.35-66.34a8 8 0 0111.32-11.32l80 80a8 8 0 010 11.32z"/></svg>
+              </button>
+            </div>
+            <span className="text-sqs-concrete/40 text-[var(--step--2)] font-mono">{galleryOffset + 1}/{galleryItems.length}</span>
+          </div>
+        </div>
+      </section>
+
+      {/* ═══════════════════════════════════════════════════════
+          SECTION 07: PROCESS
+          Vertical animated sequence. Measurement line progressing.
+          Reveal one step at a time.
+      ═══════════════════════════════════════════════════════ */}
+      <section className="section-space" aria-label="Process">
+        <div className="max-w-[var(--content-max)] mx-auto px-[var(--gutter)]">
+          {/* Coordinate */}
+          <span className="sqs-coordinate block mb-6">Section 07 — Process</span>
+
+          <h2 className="text-sqs-charcoal mb-10">
+            From consultation to close-out.
+          </h2>
+
+          {/* Vertical measurement line progressing through steps */}
+          <div className="relative ml-4">
+            {/* Measurement line background */}
+            <div className="absolute left-0 top-0 bottom-0 w-[3px] bg-sqs-concrete/20 rounded-full" />
+            {/* Active progress line */}
+            <div
+              className="absolute left-0 top-0 w-[3px] bg-sqs-green rounded-full transition-all duration-500 ease-[var(--ease-premium)]"
+              style={{ height: `${((processStep + 1) / processSteps.length) * 100}%` }}
+            />
+
+            {/* Steps */}
+            {processSteps.map((step, i) => (
+              <div
+                key={i}
+                onClick={() => setProcessStep(i)}
+                className={`relative pl-8 py-4 cursor-pointer transition-opacity duration-300 min-h-[44px] ${
+                  i <= processStep ? 'opacity-100' : 'opacity-40'
+                }`}
+              >
+                {/* Step marker — green circle */}
+                <div className={`absolute left-[-6px] top-[18px] w-[12px] h-[12px] rounded-full border-[2px] transition-all duration-300 ${
+                  i === processStep ? 'bg-sqs-green border-sqs-green' : (i < processStep ? 'bg-sqs-green/60 border-sqs-green/60' : 'bg-sqs-concrete/30 border-sqs-concrete/30')
+                }`} />
+
+                {/* Step content */}
+                <div>
+                  <span className="sqs-coordinate block mb-1">{step.label}</span>
+                  <span className={`block font-semibold tracking-tight transition-colors duration-300 ${
+                    i === processStep ? 'text-sqs-charcoal' : 'text-sqs-charcoal/50'
+                  }`} style={{ fontSize: i === processStep ? 'var(--step-1)' : 'var(--step-0)' }}>
+                    {step.title}
+                  </span>
+                  {i === processStep && (
+                    <p className="text-sqs-charcoal/60 text-sm leading-relaxed mt-1 animate-masked-reveal-down" style={{ animationDuration: '280ms' }}>
+                      {step.desc}
+                    </p>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ═══════════════════════════════════════════════════════
+          SECTION 08: CONTACT TRANSITION
+          Immersive image → SQS-green contact field.
+          Measured image-to-colour transition.
+          One CTA intent. Concise copy.
+      ═══════════════════════════════════════════════════════ */}
+      <section className="relative overflow-hidden" aria-label="Contact">
+        {/* Image layer */}
+        <div className="absolute inset-0">
+          <img src={IMAGES.contactCta.src} alt={IMAGES.contactCta.alt} width={IMAGES.contactCta.width} height={IMAGES.contactCta.height} className="w-full h-full object-cover" />
+        </div>
+
+        {/* Green gradient overlay — measured image-to-colour transition */}
+        <div className="absolute inset-0 bg-gradient-to-r from-sqs-green/85 via-sqs-green/70 to-transparent" />
+
+        {/* Content */}
+        <div className="relative max-w-[var(--content-max)] mx-auto px-[var(--gutter)] py-[clamp(6rem,12vw,14rem)]">
+          <span className="sqs-coordinate block mb-6" style={{ color: 'var(--sqs-charcoal)' }}>Section 08 — Contact</span>
+
+          <h2 className="text-sqs-charcoal mb-4" style={{ fontSize: 'var(--step-3)' }}>
+            Start with clarity.
+          </h2>
+          <p className="text-sqs-charcoal/70 text-[var(--step-0)] leading-relaxed mb-8 max-w-md">
+            Independent quantity surveying that protects your investment and brings structure to complex projects.
+          </p>
+
+          <Link
+            href="/contact"
+            className="bg-sqs-charcoal text-sqs-green font-semibold px-8 py-4 rounded-sqs-pill inline-flex items-center gap-3 sqs-btn-press hover:bg-sqs-ink transition-colors duration-200"
+          >
+            Book a consultation
+            <svg className="w-5 h-5" viewBox="0 0 256 256" fill="currentColor"><path d="M221.66 133.66l-80 80a8 8 0 01-11.32-11.32L196.69 136H40a8 8 0 010-16h156.69l-66.35-66.34a8 8 0 0111.32-11.32l80 80a8 8 0 010 11.32z"/></svg>
+          </Link>
         </div>
       </section>
     </>

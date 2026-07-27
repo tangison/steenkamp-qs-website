@@ -51,4 +51,6 @@ prompt
 
 server.log
 # Skills directory
-/skills/
+/skills/steenkamp-qs-website/
+tool-results/
+agent-ctx/
