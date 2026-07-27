@@ -143,12 +143,18 @@ export default function Home() {
           SECTION 1: HERO — Asymmetric split
           Dark (sqs-ink) background, white text, green datum line
          ─────────────────────────────────────────────────────── */}
+      {/* ── Green accent strip above hero ── */}
+      <div className="h-2 bg-sqs-green" />
+
       <section aria-labelledby="hero-heading" className="relative bg-sqs-ink overflow-hidden">
-        <div className="max-w-full max-w-[90rem] mx-auto px-5 md:px-8 lg:px-12 xl:px-20">
+        {/* Green gradient overlay for premium depth */}
+        <div className="absolute inset-0 bg-gradient-to-br from-sqs-green/5 via-transparent to-sqs-ink-soft/80" aria-hidden="true" />
+
+        <div className="max-w-[90rem] mx-auto px-5 md:px-8 lg:px-12 xl:px-20">
           <div className="grid lg:grid-cols-[58fr_42fr] min-h-[100dvh] lg:min-h-0 items-center">
             {/* Left: Text with vertical datum line */}
             <div className="relative datum-line pl-6 lg:pl-8 py-8 lg:py-0 order-2 lg:order-1">
-              <p className="sqs-label text-sqs-green mb-4">{SITE.positioning.eyebrow}</p>
+              <p className="sqs-label mb-5">{SITE.positioning.eyebrow}</p>
               <h1
                 id="hero-heading"
                 className="text-sqs-white font-bold leading-[1.08] mb-6"
@@ -161,13 +167,13 @@ export default function Home() {
               <div className="flex flex-wrap gap-4">
                 <Link
                   href="/contact"
-                  className="bg-sqs-green text-sqs-ink font-semibold px-6 py-3 rounded-sqs-pill hover:bg-sqs-green/90 transition-all duration-200 whitespace-nowrap inline-flex items-center min-h-[44px]"
+                  className="bg-sqs-green text-sqs-ink font-bold px-6 py-3 rounded-sqs-pill hover:bg-sqs-green-vivid transition-all duration-200 whitespace-nowrap inline-flex items-center min-h-[44px] sqs-green-glow"
                 >
                   Book a consultation
                 </Link>
                 <Link
                   href="/services"
-                  className="border border-sqs-white/20 text-sqs-white font-semibold px-6 py-3 rounded-sqs-pill hover:bg-sqs-white/10 transition-all duration-200 whitespace-nowrap inline-flex items-center min-h-[44px]"
+                  className="border border-sqs-green/40 text-sqs-green font-semibold px-6 py-3 rounded-sqs-pill hover:bg-sqs-green/15 transition-all duration-200 whitespace-nowrap inline-flex items-center min-h-[44px]"
                 >
                   Explore services
                 </Link>
@@ -185,11 +191,13 @@ export default function Home() {
                 className="object-cover w-full h-full"
                 sizes="(max-width: 1024px) 100vw, 42vw"
               />
+              {/* Green accent corner */}
+              <div className="absolute bottom-0 left-0 right-0 h-2 bg-sqs-green/60" aria-hidden="true" />
             </div>
           </div>
         </div>
         {/* Horizontal measurement line */}
-        <div className="measurement-line max-w-full max-w-[90rem] mx-auto" aria-hidden="true" />
+        <div className="measurement-line max-w-[90rem] mx-auto" aria-hidden="true" />
       </section>
 
 
@@ -199,8 +207,11 @@ export default function Home() {
           and lack of oversight. NOT three equal cards.
          ─────────────────────────────────────────────────────── */}
       <section aria-labelledby="problem-heading" className="bg-sqs-paper section-space">
-        <div className="max-w-full max-w-[90rem] mx-auto px-5 md:px-8 lg:px-12 xl:px-20">
-          <div className="measurement-line mb-12" aria-hidden="true" />
+        {/* Green accent strip */}
+        <div className="h-1 bg-sqs-green" />
+
+        <div className="max-w-[90rem] mx-auto px-5 md:px-8 lg:px-12 xl:px-20">
+          <div className="sqs-divider mb-12" aria-hidden="true" />
 
           <h2
             id="problem-heading"
@@ -212,7 +223,7 @@ export default function Home() {
           <div className="space-y-12 lg:space-y-16">
             {/* Cost uncertainty */}
             <article className="relative pl-8 lg:pl-10 datum-line">
-              <h3 className="text-sqs-ink-soft font-semibold mb-4" style={{ fontSize: 'var(--step-1)' }}>
+              <h3 className="text-sqs-green font-bold mb-4" style={{ fontSize: 'var(--step-1)' }}>
                 Cost uncertainty
               </h3>
               <p className="text-sqs-ink-soft leading-[1.6] max-max-w-[43rem]">
@@ -231,7 +242,7 @@ export default function Home() {
 
             {/* Project complexity */}
             <article className="relative pl-8 lg:pl-10 datum-line">
-              <h3 className="text-sqs-ink-soft font-semibold mb-4" style={{ fontSize: 'var(--step-1)' }}>
+              <h3 className="text-sqs-green font-bold mb-4" style={{ fontSize: 'var(--step-1)' }}>
                 Project complexity
               </h3>
               <p className="text-sqs-ink-soft leading-[1.6] max-max-w-[43rem]">
@@ -250,7 +261,7 @@ export default function Home() {
 
             {/* Lack of oversight */}
             <article className="relative pl-8 lg:pl-10 datum-line">
-              <h3 className="text-sqs-ink-soft font-semibold mb-4" style={{ fontSize: 'var(--step-1)' }}>
+              <h3 className="text-sqs-green font-bold mb-4" style={{ fontSize: 'var(--step-1)' }}>
                 Lack of oversight
               </h3>
               <p className="text-sqs-ink-soft leading-[1.6] max-max-w-[43rem]">
@@ -279,8 +290,11 @@ export default function Home() {
           NOT four identical cards.
          ─────────────────────────────────────────────────────── */}
       <section aria-labelledby="services-heading" className="bg-sqs-ink section-space">
-        <div className="max-w-full max-w-[90rem] mx-auto px-5 md:px-8 lg:px-12 xl:px-20">
-          <div className="measurement-line mb-12" aria-hidden="true" />
+        {/* Green accent strip */}
+        <div className="h-1 bg-sqs-green" />
+
+        <div className="max-w-[90rem] mx-auto px-5 md:px-8 lg:px-12 xl:px-20">
+          <div className="sqs-divider mb-12" aria-hidden="true" />
 
           <h2
             id="services-heading"
@@ -312,7 +326,7 @@ export default function Home() {
                 </p>
                 <Link
                   href={`/services/${featuredService.slug}`}
-                  className="bg-sqs-green text-sqs-ink font-semibold px-6 py-3 rounded-sqs-pill hover:bg-sqs-green/90 transition-all duration-200 whitespace-nowrap inline-flex items-center min-h-[44px]"
+                  className="bg-sqs-green text-sqs-ink font-bold px-6 py-3 rounded-sqs-pill hover:bg-sqs-green-vivid transition-all duration-200 whitespace-nowrap inline-flex items-center min-h-[44px] sqs-green-glow"
                 >
                   View quantity surveying
                 </Link>
@@ -386,8 +400,11 @@ export default function Home() {
           Integrity, stewardship and trust. Editorial, not three cards.
          ─────────────────────────────────────────────────────── */}
       <section aria-labelledby="why-heading" className="bg-sqs-paper section-space">
-        <div className="max-w-full max-w-[90rem] mx-auto px-5 md:px-8 lg:px-12 xl:px-20">
-          <div className="measurement-line mb-12" aria-hidden="true" />
+        {/* Green accent strip */}
+        <div className="h-1 bg-sqs-green" />
+
+        <div className="max-w-[90rem] mx-auto px-5 md:px-8 lg:px-12 xl:px-20">
+          <div className="sqs-divider mb-12" aria-hidden="true" />
 
           <h2
             id="why-heading"
@@ -407,7 +424,7 @@ export default function Home() {
           <div className="grid lg:grid-cols-3 gap-8 lg:gap-16">
             {/* Integrity */}
             <article className="relative datum-line pl-8 lg:pl-10">
-              <h3 className="text-sqs-ink font-semibold mb-4" style={{ fontSize: 'var(--step-1)' }}>
+              <h3 className="text-sqs-green font-bold mb-4" style={{ fontSize: 'var(--step-1)' }}>
                 Integrity
               </h3>
               <p className="text-sqs-ink-soft leading-[1.6]">
@@ -424,7 +441,7 @@ export default function Home() {
 
             {/* Stewardship */}
             <article className="relative datum-line pl-8 lg:pl-10">
-              <h3 className="text-sqs-ink font-semibold mb-4" style={{ fontSize: 'var(--step-1)' }}>
+              <h3 className="text-sqs-green font-bold mb-4" style={{ fontSize: 'var(--step-1)' }}>
                 Stewardship
               </h3>
               <p className="text-sqs-ink-soft leading-[1.6]">
@@ -442,7 +459,7 @@ export default function Home() {
 
             {/* Trust */}
             <article className="relative datum-line pl-8 lg:pl-10">
-              <h3 className="text-sqs-ink font-semibold mb-4" style={{ fontSize: 'var(--step-1)' }}>
+              <h3 className="text-sqs-green font-bold mb-4" style={{ fontSize: 'var(--step-1)' }}>
                 Trust
               </h3>
               <p className="text-sqs-ink-soft leading-[1.6]">
@@ -470,8 +487,11 @@ export default function Home() {
           Process flow, not numbered cards.
          ─────────────────────────────────────────────────────── */}
       <section aria-labelledby="process-heading" className="bg-sqs-ink-soft section-space">
-        <div className="max-w-full max-w-[90rem] mx-auto px-5 md:px-8 lg:px-12 xl:px-20">
-          <div className="measurement-line mb-12" aria-hidden="true" />
+        {/* Green accent strip */}
+        <div className="h-1 bg-sqs-green" />
+
+        <div className="max-w-[90rem] mx-auto px-5 md:px-8 lg:px-12 xl:px-20">
+          <div className="sqs-divider mb-12" aria-hidden="true" />
 
           <h2
             id="process-heading"
@@ -501,12 +521,9 @@ export default function Home() {
                   key={step.number}
                   className="relative datum-line pl-8 lg:pl-10"
                 >
-                  {/* Step number badge */}
+                  {/* Step number badge — green circle */}
                   <div className="flex items-center gap-4 mb-4">
-                    <span
-                      className="sqs-label text-sqs-green font-bold"
-                      style={{ fontSize: 'var(--step--1)' }}
-                    >
+                    <span className="sqs-number-badge">
                       {step.number}
                     </span>
                     <div
@@ -550,7 +567,7 @@ export default function Home() {
           <div className="mt-16 flex items-center gap-6">
             <Link
               href="/contact"
-              className="bg-sqs-green text-sqs-ink font-semibold px-6 py-3 rounded-sqs-pill hover:bg-sqs-green/90 transition-all duration-200 whitespace-nowrap inline-flex items-center min-h-[44px]"
+              className="bg-sqs-green text-sqs-ink font-bold px-6 py-3 rounded-sqs-pill hover:bg-sqs-green-vivid transition-all duration-200 whitespace-nowrap inline-flex items-center min-h-[44px] sqs-green-glow"
             >
               Start with a consultation
             </Link>
@@ -572,8 +589,11 @@ export default function Home() {
           Honest empty state. No fake projects.
          ─────────────────────────────────────────────────────── */}
       <section aria-labelledby="work-heading" className="bg-sqs-paper section-space">
-        <div className="max-w-full max-w-[90rem] mx-auto px-5 md:px-8 lg:px-12 xl:px-20">
-          <div className="measurement-line mb-12" aria-hidden="true" />
+        {/* Green accent strip */}
+        <div className="h-1 bg-sqs-green" />
+
+        <div className="max-w-[90rem] mx-auto px-5 md:px-8 lg:px-12 xl:px-20">
+          <div className="sqs-divider mb-12" aria-hidden="true" />
 
           <h2
             id="work-heading"
@@ -617,8 +637,11 @@ export default function Home() {
           Registration claim with regulatory body images.
          ─────────────────────────────────────────────────────── */}
       <section aria-labelledby="regulatory-heading" className="bg-sqs-ink py-16 lg:py-24">
-        <div className="max-w-full max-w-[90rem] mx-auto px-5 md:px-8 lg:px-12 xl:px-20">
-          <div className="measurement-line mb-8" aria-hidden="true" />
+        {/* Green accent strip */}
+        <div className="h-1 bg-sqs-green" />
+
+        <div className="max-w-[90rem] mx-auto px-5 md:px-8 lg:px-12 xl:px-20">
+          <div className="sqs-divider mb-8" aria-hidden="true" />
 
           <div className="grid lg:grid-cols-[1fr_auto] gap-8 lg:gap-16 items-center">
             {/* Registration claim text */}
@@ -681,16 +704,17 @@ export default function Home() {
             sizes="100vw"
             aria-hidden="true"
           />
-          {/* Dark overlay for text legibility */}
-          <div className="absolute inset-0 bg-sqs-ink/70" />
+          {/* Dark overlay with green tint */}
+          <div className="absolute inset-0 bg-gradient-to-t from-sqs-ink/90 via-sqs-ink/70 to-sqs-green/5" />
         </div>
 
         {/* Content overlay */}
-        <div className="relative z-10 max-w-full max-w-[90rem] mx-auto px-5 md:px-8 lg:px-12 xl:px-20 py-18 md:py-24 lg:py-36">
-          <div className="measurement-line mb-12" aria-hidden="true" />
+        <div className="relative z-10 max-w-[90rem] mx-auto px-5 md:px-8 lg:px-12 xl:px-20 py-18 md:py-24 lg:py-36">
+          {/* Green accent strip */}
+          <div className="h-1 bg-sqs-green mb-12" />
 
           <div className="relative datum-line pl-8 lg:pl-10 max-max-w-[43rem]">
-            <p className="sqs-label text-sqs-green mb-4">
+            <p className="sqs-label mb-5">
               {SITE.positioning.eyebrow}
             </p>
             <h2
@@ -710,19 +734,22 @@ export default function Home() {
             <div className="flex flex-wrap gap-4">
               <Link
                 href="/contact"
-                className="bg-sqs-green text-sqs-ink font-semibold px-6 py-3 rounded-sqs-pill hover:bg-sqs-green/90 transition-all duration-200 whitespace-nowrap inline-flex items-center min-h-[44px]"
+                className="bg-sqs-green text-sqs-ink font-bold px-6 py-3 rounded-sqs-pill hover:bg-sqs-green-vivid transition-all duration-200 whitespace-nowrap inline-flex items-center min-h-[44px] sqs-green-glow"
               >
                 Book a consultation
               </Link>
               <Link
                 href="/services"
-                className="border border-sqs-white/20 text-sqs-white font-semibold px-6 py-3 rounded-sqs-pill hover:bg-sqs-white/10 transition-all duration-200 whitespace-nowrap inline-flex items-center min-h-[44px]"
+                className="border border-sqs-green/40 text-sqs-green font-semibold px-6 py-3 rounded-sqs-pill hover:bg-sqs-green/15 transition-all duration-200 whitespace-nowrap inline-flex items-center min-h-[44px]"
               >
                 Explore services
               </Link>
             </div>
           </div>
         </div>
+
+        {/* Green accent bottom strip */}
+        <div className="relative z-10 h-2 bg-sqs-green" />
       </section>
     </>
   );

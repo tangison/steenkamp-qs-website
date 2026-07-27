@@ -42,6 +42,8 @@
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
   --color-sqs-green: #86C832;
+  --color-sqs-green-deep: #4B8B3F;
+  --color-sqs-green-vivid: #7BB52A;
   --color-sqs-ink: #111310;
   --color-sqs-ink-soft: #1B1E1A;
   --color-sqs-paper: #F2EFE7;
@@ -73,6 +75,8 @@
   --input: rgb(17 19 16 / 14%);
   --ring: #86C832;
   --sqs-green: #86c832;
+  --sqs-green-deep: #4b8b3f;
+  --sqs-green-vivid: #7bb52a;
   --sqs-ink: #111310;
   --sqs-ink-soft: #1b1e1a;
   --sqs-paper: #f2efe7;
@@ -92,7 +96,7 @@
   --step-2: clamp(1.75rem, 1.35rem + 1.6vw, 2.75rem);
   --step-3: clamp(2.5rem, 1.65rem + 3.4vw, 5rem);
   --step-4: clamp(3.5rem, 2rem + 6vw, 8rem);
-  /* Motion - NOTE: Do NOT reference these in Tailwind utility classes */
+  /* Motion */
   --ease-measured: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   /* Charts */
@@ -139,14 +143,15 @@
   h3 {
     font-size: var(--step-1);
   }
-  /* Labels */
+  /* Labels — now green dominant */
   .sqs-label {
     font-size: var(--step--1);
-    letter-spacing: 0.08em;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
-    font-weight: 600;
+    font-weight: 700;
+    color: var(--sqs-green);
   }
-  /* Green datum line */
+  /* Green datum line — now bolder */
   .datum-line {
     position: relative;
   }
@@ -155,15 +160,16 @@
     position: absolute;
     left: 0;
     top: 0;
-    width: 2px;
+    width: 3px;
     height: 100%;
     background: var(--sqs-green);
-    opacity: 0.6;
+    opacity: 1;
+    border-radius: 2px;
   }
-  /* Measurement line */
+  /* Measurement line — now vivid green */
   .measurement-line {
-    height: 1px;
-    background: linear-gradient(90deg, var(--sqs-green) 0%, transparent 100%);
+    height: 2px;
+    background: linear-gradient(90deg, var(--sqs-green) 0%, var(--sqs-green-deep) 40%, transparent 100%);
   }
   /* Section spacing */
   .section-space {
@@ -171,7 +177,7 @@
   }
 }
 
-/* Focus states */
+/* Focus states — green ring */
 :focus-visible {
   outline: 2px solid var(--sqs-green);
   outline-offset: 2px;
@@ -182,4 +188,104 @@
   overflow: hidden;
   position: fixed;
   width: 100%;
+}
+
+/* Ultra-premium animation keyframes */
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.3s ease-out forwards;
+}
+
+/* Premium green glow for buttons */
+.sqs-green-glow {
+  box-shadow: 0 4px 14px rgba(134, 200, 50, 0.25), 0 2px 6px rgba(134, 200, 50, 0.15);
+}
+
+/* Premium card treatment */
+.sqs-card {
+  background: white;
+  border: 1px solid rgb(17 19 16 / 8%);
+  border-radius: var(--radius-sqs-content);
+  box-shadow: 0 1px 3px rgba(17 19 16 / 4%), 0 8px 24px rgba(17 19 16 / 6%);
+}
+
+/* Green accent card */
+.sqs-card-green {
+  background: var(--sqs-green);
+  color: var(--sqs-ink);
+  border-radius: var(--radius-sqs-content);
+  box-shadow: 0 4px 14px rgba(134, 200, 50, 0.25);
+}
+
+/* Dark premium card */
+.sqs-card-dark {
+  background: var(--sqs-ink);
+  color: var(--sqs-white);
+  border-radius: var(--radius-sqs-content);
+  border: 1px solid rgb(134 200 50 / 10%);
+  box-shadow: 0 8px 32px rgba(17 19 16 / 40%);
+}
+
+/* Premium gradient backgrounds */
+.sqs-gradient-green {
+  background: linear-gradient(135deg, var(--sqs-green) 0%, var(--sqs-green-deep) 100%);
+}
+
+.sqs-gradient-hero {
+  background: linear-gradient(180deg, var(--sqs-ink) 0%, rgb(27 30 26) 100%);
+}
+
+/* Green strip decoration */
+.sqs-green-strip {
+  position: relative;
+}
+.sqs-green-strip::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--sqs-green);
+  border-radius: 0 0 var(--radius-sqs-content) var(--radius-sqs-content);
+}
+
+/* Premium section divider */
+.sqs-divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--sqs-green) 15%,
+    var(--sqs-green) 50%,
+    var(--sqs-green-deep) 85%,
+    transparent 100%
+  );
+  opacity: 0.6;
+}
+
+/* Typographic accent — green number badge */
+.sqs-number-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  background: var(--sqs-green);
+  color: var(--sqs-ink);
+  font-weight: 800;
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+  border-radius: 50%;
+  box-shadow: 0 4px 12px rgba(134, 200, 50, 0.3);
 }
