@@ -11,7 +11,7 @@ export default function PrivacyPage() {
   return (
     <section className="min-h-[100dvh] flex flex-col">
       <div className="flex-1 px-5 md:px-8 lg:px-12 xl:px-20 py-18 md:py-24 lg:py-36">
-        <div className="max-max-w-[43rem] mx-auto">
+        <div className="max-w-[43rem] mx-auto">
           {/* Page header */}
           <div className="measurement-line mb-8" />
           <p className="sqs-label text-sqs-green mb-4">Privacy</p>

@@ -4,9 +4,9 @@ import { SITE, FOOTER_LINKS } from '@/lib/site-data';
 /* ── Monumental Footer ─────────────────────────────────────
    Full SQS logo lockup at 86-92% viewport width.
    Charcoal surface for correct logo contrast.
-   Concise links above/below the logo row.
+   Minimalistic on mobile: compact, small menus, tight spacing.
+   Desktop: monumental with generous spacing.
    Made by Tangison Studio credit.
-   Slow datum reveal on motion-enabled.
 */
 
 export function Footer() {
@@ -15,9 +15,56 @@ export function Footer() {
       {/* ── 3px datum accent ── */}
       <div className="h-[3px] bg-sqs-green/80 motion-safe:animate-datum-travel" />
 
-      {/* ── Links above the monumental logo ── */}
-      <div className="max-w-[var(--content-max)] mx-auto px-[var(--gutter)] pt-12 pb-8">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+      {/* ── Links section ── */}
+      {/* Mobile: ultra-compact single column with small menus */}
+      <div className="max-w-[var(--content-max)] mx-auto px-[var(--gutter)] pt-8 pb-6 md:pt-12 md:pb-8">
+        {/* Mobile: compact stacked layout */}
+        <div className="grid grid-cols-1 gap-4 md:hidden">
+          {/* Explore — compact */}
+          <div>
+            <h3 className="sqs-label mb-2 text-[0.6rem]">Explore</h3>
+            <ul className="flex flex-wrap gap-x-4 gap-y-1">
+              {FOOTER_LINKS.explore.map((link) => (
+                <li key={link.href}>
+                  <Link href={link.href} className="text-sqs-concrete/70 text-[0.7rem] hover:text-sqs-green transition-colors duration-200">
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Services — compact */}
+          <div>
+            <h3 className="sqs-label mb-2 text-[0.6rem]">Services</h3>
+            <ul className="flex flex-wrap gap-x-3 gap-y-1">
+              {FOOTER_LINKS.services.map((link) => (
+                <li key={link.href}>
+                  <Link href={link.href} className="text-sqs-concrete/70 text-[0.7rem] hover:text-sqs-green transition-colors duration-200">
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Contact — compact */}
+          <div>
+            <h3 className="sqs-label mb-2 text-[0.6rem]">Contact</h3>
+            <div className="space-y-1">
+              <p className="text-sqs-concrete/50 text-[0.7rem]">Windhoek, Namibia</p>
+              <a href={`tel:${SITE.contact.phone}`} className="text-sqs-mineral/70 text-[0.7rem] font-medium hover:text-sqs-green transition-colors duration-200 block">
+                {SITE.contact.phone}
+              </a>
+              <a href={`mailto:${SITE.contact.email}`} className="text-sqs-mineral/70 text-[0.7rem] font-medium hover:text-sqs-green transition-colors duration-200 block">
+                {SITE.contact.email}
+              </a>
+            </div>
+          </div>
+        </div>
+
+        {/* Desktop: 3-column grid with generous spacing */}
+        <div className="hidden md:grid md:grid-cols-3 gap-8">
           {/* Explore */}
           <div>
             <h3 className="sqs-label mb-4">Explore</h3>
@@ -63,7 +110,7 @@ export function Footer() {
       </div>
 
       {/* ── Monumental logo row ── */}
-      <div className="py-16 md:py-24 motion-safe:animate-masked-reveal-up" style={{ animationDelay: '200ms' }}>
+      <div className="py-12 md:py-24 motion-safe:animate-masked-reveal-up" style={{ animationDelay: '200ms' }}>
         <div className="flex justify-center items-center px-[var(--gutter)]">
           <Link href="/" aria-label="Steenkamp Quantity Surveyors — Home" className="block w-[86%] md:w-[90%] max-w-[var(--content-max)]">
             {/* Authentic full SQS logo lockup — light variant for charcoal surface */}
@@ -80,11 +127,12 @@ export function Footer() {
       </div>
 
       {/* ── Baseline ── */}
-      <div className="max-w-[var(--content-max)] mx-auto px-[var(--gutter)] pb-8">
-        <div className="measurement-line mb-4" />
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 text-[var(--step--2)] text-sqs-concrete/50">
+      {/* Mobile: tighter spacing, smaller text */}
+      <div className="max-w-[var(--content-max)] mx-auto px-[var(--gutter)] pb-6 md:pb-8">
+        <div className="measurement-line mb-3 md:mb-4" />
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 md:gap-4 text-[0.55rem] md:text-[var(--step--2)] text-sqs-concrete/50">
           <p>&copy; {new Date().getFullYear()} {SITE.legalName}. Client demo.</p>
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-3 md:gap-4">
             <Link href="/privacy" className="hover:text-sqs-concrete transition-colors">Privacy</Link>
             <Link href="/sitemap" className="hover:text-sqs-concrete transition-colors">Sitemap</Link>
             <a href="https://studio.tangison.com" className="hover:text-sqs-concrete transition-colors">Made by Tangison Studio</a>

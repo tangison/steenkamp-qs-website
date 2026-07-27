@@ -142,22 +142,12 @@ function WindhoekArtifact() {
 function LogoDisplay() {
   return (
     <div className="animate-masked-reveal-up stagger-1" aria-label={SITE.legalName}>
-      {/* Desktop: full lockup */}
-      <div className="hidden lg:block">
-        <img
-          src="/brand/logo-lockup-light.svg"
-          alt={SITE.legalName}
-          className="h-10 w-auto"
-        />
-      </div>
-      {/* Mobile: mark only */}
-      <div className="block lg:hidden">
-        <img
-          src="/brand/mark-light.svg"
-          alt={`${SITE.shortName} mark`}
-          className="h-8 w-auto"
-        />
-      </div>
+      {/* Full logo lockup on all screen sizes — per client override */}
+      <img
+        src="/brand/logo-lockup-light.svg"
+        alt={SITE.legalName}
+        className="h-[1.6rem] md:h-10 w-auto"
+      />
     </div>
   );
 }

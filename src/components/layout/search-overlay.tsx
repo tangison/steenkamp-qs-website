@@ -64,7 +64,7 @@ export function SearchOverlay({ open, onClose }: SearchOverlayProps) {
             onClick={(e) => e.stopPropagation()}
           >
             {/* Input */}
-            <div className="bg-sqs-paper rounded-sqs-content border border-sqs-ink/14 shadow-xl overflow-hidden">
+            <div className="bg-sqs-mineral rounded-sqs-content border border-sqs-ink/14 shadow-xl overflow-hidden">
               <div className="flex items-center px-4 h-14 border-b border-sqs-ink/14">
                 <svg className="w-5 h-5 text-sqs-concrete" viewBox="0 0 256 256" fill="currentColor">
                   <path d="M232.49 215.51L185 168a92.12 92.12 0 10-17 17l47.51 47.51a12 12 0 0017-17zM148 156a68 68 0 1168-68 68.07 68.07 0 01-68 68z" />

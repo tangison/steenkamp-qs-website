@@ -5,8 +5,8 @@ import Link from 'next/link';
 import { SITE, NAV_LINKS, SERVICES } from '@/lib/site-data';
 
 /* ── Editorial Off-Canvas Mobile Menu ─────────────────────────────
+   Full logo lockup at top (per client override).
    Oversized route typography. Expandable Services accordion.
-   Authentic compact SQS mark centred.
    Transform + opacity. Focus trap. Escape. Scroll lock.
    Staggered route reveal. Designed page, not default drawer.
 */
@@ -46,10 +46,10 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
 
   return (
     <div className="fixed inset-0 z-[100] lg:hidden" role="dialog" aria-modal="true" aria-label="Navigation menu">
-      {/* Backdrop — inert */}
-      <div className="absolute inset-0 bg-sqs-charcoal/85 backdrop-blur-md animate-overlay-enter" onClick={onClose} aria-hidden="true" style={{ inert: true }} />
+      {/* Backdrop */}
+      <div className="absolute inset-0 bg-sqs-charcoal/85 backdrop-blur-md animate-overlay-enter" onClick={onClose} aria-hidden="true" />
 
-      {/* Panel — editorial, designed */}
+      {/* Panel */}
       <div
         ref={menuRef}
         className="absolute right-0 top-0 bottom-0 w-[88vw] max-w-md bg-sqs-ink flex flex-col overflow-y-auto animate-slide-from-right"
@@ -58,12 +58,17 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
         {/* 3px datum accent */}
         <div className="h-[3px] bg-sqs-green/80" />
 
-        {/* Close row with authentic SQS mark */}
+        {/* Close row with full logo lockup */}
         <div className="flex items-center justify-between px-6 h-16 border-b border-white/8">
-          {/* Authentic compact SQS mark — must appear on mobile */}
-          <Link href="/" onClick={onClose} aria-label="Steenkamp Quantity Surveyors — Home" className="flex items-center gap-3">
-            <img src="/brand/mark-light.svg" alt="SQS" width={32} height={32} className="h-8 w-8" />
-            <span className="text-sqs-mineral font-semibold text-sm tracking-tight">SQS</span>
+          {/* Full logo lockup — must appear on mobile per client override */}
+          <Link href="/" onClick={onClose} aria-label="Steenkamp Quantity Surveyors — Home" className="flex items-center">
+            <img
+              src="/brand/logo-lockup-light.svg"
+              alt="Steenkamp Quantity Surveyors"
+              width={120}
+              height={34}
+              className="h-[1.6rem] w-auto"
+            />
           </Link>
           <button
             ref={closeButtonRef}
@@ -82,7 +87,7 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
           <ul className="space-y-6">
             {NAV_LINKS.map((link, i) => (
               <li key={link.href} className={`animate-masked-reveal-down stagger-${i + 1}`}>
-                {link.hasDropdown ? (
+                {'hasDropdown' in link && link.hasDropdown ? (
                   <div>
                     <button
                       onClick={() => setServicesExpanded(!servicesExpanded)}

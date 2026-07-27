@@ -14,12 +14,12 @@ const PALETTE = [
   { name: 'SQS Green',    hex: '#86C832', css: '--sqs-green',    role: 'Environmental colour. Single-precision accent — CTA, active state, fine line annotation, one focal detail per composition.', textOn: '#10130F', surface: 'sqs-surface-green' },
   { name: 'SQS Charcoal',  hex: '#10130F', css: '--sqs-charcoal',  role: 'Primary dark surface and text. Hero overlays, dark panels, headers.', textOn: '#F5F7F2', surface: 'sqs-surface-charcoal' },
   { name: 'SQS Ink',       hex: '#171A17', css: '--sqs-ink',       role: 'Deep text on light surfaces. Long-form body copy, headline text.', textOn: '#F5F7F2', surface: 'sqs-surface-ink' },
-  { name: 'SQS Ink Soft',  hex: '#1B1E1A', css: '--sqs-ink-soft',  role: 'Layered dark surfaces. Hover states, card backgrounds, secondary panels.', textOn: '#F5F7F2' },
+  { name: 'SQS Ink Soft',  hex: '#1B1E1A', css: '--sqs-ink-soft',  role: 'Layered dark surfaces. Hover states, card backgrounds, secondary panels.', textOn: '#F5F7F2', surface: '' },
   { name: 'SQS Mineral',   hex: '#F5F7F2', css: '--sqs-mineral',   role: 'Primary light surface. Page background, form fields, resting canvas.', textOn: '#10130F', surface: 'sqs-surface-mineral' },
-  { name: 'SQS Concrete',  hex: '#D8DDD3', css: '--sqs-concrete',  role: 'Supporting neutral. Borders, inactive states, muted secondary text.', textOn: '#10130F' },
-  { name: 'SQS Sand',      hex: '#C7B59A', css: '--sqs-sand',      role: 'Warm accent. Dividers on light sections, secondary surface borders.', textOn: '#10130F' },
-  { name: 'White',         hex: '#FFFFFF', css: '--sqs-white',     role: 'High-contrast text on dark surfaces. Maximum clarity pairing.', textOn: '#10130F' },
-] as const;
+  { name: 'SQS Concrete',  hex: '#D8DDD3', css: '--sqs-concrete',  role: 'Supporting neutral. Borders, inactive states, muted secondary text.', textOn: '#10130F', surface: '' },
+  { name: 'SQS Sand',      hex: '#C7B59A', css: '--sqs-sand',      role: 'Warm accent. Dividers on light sections, secondary surface borders.', textOn: '#10130F', surface: '' },
+  { name: 'White',         hex: '#FFFFFF', css: '--sqs-white',     role: 'High-contrast text on dark surfaces. Maximum clarity pairing.', textOn: '#10130F', surface: '' },
+];
 
 const TYPE_SCALE = [
   { step: '--step-5', label: 'Display XL',   range: '4.5 → 10rem',   weight: 700, tracking: '-0.02em', case: 'Sentence' },
@@ -271,7 +271,7 @@ export default function BrandPage() {
                 <div
                   className={[
                     'rounded-[var(--radius-sqs-content)] h-[120px] md:h-[140px] flex flex-col justify-end p-5 relative overflow-hidden',
-                    colour.surface ? colour.surface : '',
+                    colour.surface || '',
                   ].filter(Boolean).join(' ')}
                   style={!colour.surface ? { backgroundColor: colour.hex } : undefined}
                 >
