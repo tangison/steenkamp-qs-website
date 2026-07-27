@@ -106,7 +106,7 @@ function WindhoekArtifact() {
         <div className="measurement-line mb-4" />
 
         <div className="datum-line pl-4">
-          <p className="sqs-label text-sqs-green mb-1">Telephone</p>
+          <p className="sqs-label-light text-sqs-green mb-1">Telephone</p>
           <a
             href={`tel:${SITE.contact.phone}`}
             className="text-sqs-white text-left hover:text-sqs-green transition-colors duration-200 inline-block min-h-[44px] flex items-center"
@@ -116,7 +116,7 @@ function WindhoekArtifact() {
         </div>
 
         <div className="datum-line pl-4">
-          <p className="sqs-label text-sqs-green mb-1">Email</p>
+          <p className="sqs-label-light text-sqs-green mb-1">Email</p>
           <a
             href={`mailto:${SITE.contact.email}`}
             className="text-sqs-white text-left hover:text-sqs-green transition-colors duration-200 inline-block min-h-[44px] flex items-center"
@@ -278,7 +278,7 @@ export default function ContactPage() {
             </div>
 
             {/* Section coordinate */}
-            <p className="sqs-coordinate mb-2 animate-masked-reveal-up">Section C‑01</p>
+            <p className="sqs-coordinate-light mb-2 animate-masked-reveal-up">Section C‑01</p>
 
             {/* Eyebrow */}
             <p className="sqs-label text-sqs-green mb-4 animate-masked-reveal-up stagger-1">
@@ -322,7 +322,7 @@ export default function ContactPage() {
         <div className="sqs-surface-green flex flex-col">
           <div className="px-5 md:px-8 lg:px-12 xl:px-20 py-8 md:py-12 lg:py-18 flex-1">
             {/* Section coordinate */}
-            <p className="sqs-coordinate mb-2 animate-masked-reveal-down">
+            <p className="sqs-coordinate-light mb-2 animate-masked-reveal-down">
               Section C‑02
             </p>
 

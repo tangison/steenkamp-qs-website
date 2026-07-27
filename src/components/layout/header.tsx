@@ -72,7 +72,7 @@ export function Header() {
   // Determine nav surface style based on page context
   const navBg = isTransparentNav
     ? 'bg-transparent'
-    : 'bg-sqs-charcoal/95 backdrop-blur-xl shadow-lg shadow-black/20';
+    : 'bg-sqs-charcoal backdrop-blur-xl shadow-lg shadow-black/20 border-b border-sqs-green/20';
 
   // Text colour logic: transparent = light text, solid = light text on charcoal
   const textColor = isTransparentNav ? 'light' : 'light';

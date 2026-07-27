@@ -38,13 +38,12 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_NA",
   },
+  alternates: {
+    canonical: "https://steenkampqs.com",
+  },
   robots: {
     index: false,
     follow: false,
-  },
-  other: {
-    "X-Frame-Options": "DENY",
-    "X-Content-Type-Options": "nosniff",
   },
 };
 

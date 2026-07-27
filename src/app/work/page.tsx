@@ -451,7 +451,7 @@ export default function WorkPage() {
         >
           {/* Section coordinate */}
           <div className="flex items-center gap-3 mb-8">
-            <span className="sqs-coordinate !text-sqs-charcoal/60">S-04 — Statement</span>
+            <span className="sqs-coordinate-green">S-04 — Statement</span>
             <div className="scale-ticks" aria-hidden="true">
               <div className="tick tick-major !bg-sqs-charcoal/40" />
               <div className="tick tick-minor !bg-sqs-charcoal/20" />
@@ -653,7 +653,7 @@ export default function WorkPage() {
         >
           {/* Section coordinate */}
           <div className="flex items-center gap-3 mb-8">
-            <span className="sqs-coordinate !text-sqs-concrete/40">S-06 — Contact</span>
+            <span className="sqs-coordinate-light">S-06 — Contact</span>
             <div className="scale-ticks" aria-hidden="true">
               <div className="tick tick-major !bg-sqs-concrete/30" />
               <div className="tick tick-minor !bg-sqs-concrete/15" />
@@ -690,7 +690,7 @@ export default function WorkPage() {
                 href="/contact"
                 className="bg-sqs-green text-sqs-ink font-semibold text-sm px-6 py-3 rounded-[var(--radius-sqs-pill)] hover:bg-sqs-green-dark sqs-btn-press sqs-green-glow whitespace-nowrap inline-flex items-center min-h-[44px]"
               >
-                Book a consultation
+                Get a cost assessment
               </Link>
             </div>
 

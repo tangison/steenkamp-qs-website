@@ -19,7 +19,7 @@ interface ServicesDropdownProps {
 export function ServicesDropdown({ onClose }: ServicesDropdownProps) {
   return (
     <div
-      className="absolute top-full left-1/2 -translate-x-1/2 mt-3 w-[560px] bg-sqs-charcoal border border-white/8 rounded-sqs-content shadow-2xl shadow-black/40 z-[60] animate-dropdown-reveal overflow-hidden"
+      className="absolute top-full left-1/2 -translate-x-1/2 mt-3 w-[560px] max-w-[calc(100vw-2rem)] bg-sqs-charcoal border border-white/8 rounded-sqs-content shadow-2xl shadow-black/40 z-[60] animate-dropdown-reveal overflow-hidden"
       role="menu"
       aria-label="Services menu"
     >

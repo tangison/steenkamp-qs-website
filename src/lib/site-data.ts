@@ -22,7 +22,7 @@ export const SITE = {
   positioning: {
     eyebrow: 'INTEGRITY \u00b7 TRUST \u00b7 STEWARDSHIP',
     headline: 'Clarity in construction.',
-    lead: 'Independent quantity surveying that protects your investment, controls costs and brings structure to complex projects.',
+    lead: 'Independent quantity surveying that protects your investment, controls costs and brings structure to complex projects in Namibia.',
   },
   values: ['Integrity', 'Trust', 'Stewardship'],
   registrationClaim: 'Registered with and regulated by the Namibia Council of Architects and Quantity Surveyors and the Institute of Namibian Quantity Surveyors.',
@@ -32,7 +32,7 @@ export const SERVICES = [
   {
     slug: 'quantity-surveying',
     name: 'Quantity Surveying',
-    description: 'End-to-end cost management for successful construction projects.',
+    description: 'Cost management for Namibian construction projects, from first estimate to final account.',
     icon: '/icons/quantity-surveying.svg',
     heroImage: '/images/generated/service-quantity-surveying.webp',
     heroImageAlt: 'Architectural plans, scale ruler and material samples arranged for cost planning',
@@ -57,7 +57,7 @@ export const SERVICES = [
   {
     slug: 'project-management',
     name: 'Project Management',
-    description: 'Expert coordination to keep projects on time and on budget.',
+    description: 'Coordination that keeps Namibian construction projects on time and accountable.',
     icon: '/icons/project-management.svg',
     heroImage: '/images/generated/service-project-management.webp',
     heroImageAlt: 'Two construction professionals reviewing drawings on a Windhoek site',
@@ -82,7 +82,7 @@ export const SERVICES = [
   {
     slug: 'contractor-assistance',
     name: 'Contractor Assistance',
-    description: 'Professional commercial support throughout the construction process.',
+    description: 'Commercial and measurement support for contractors delivering in Namibia.',
     icon: '/icons/contractor-assistance.svg',
     heroImage: '/images/generated/service-project-management.webp',
     heroImageAlt: 'Two construction professionals reviewing drawings on a Windhoek site',
@@ -107,7 +107,7 @@ export const SERVICES = [
   {
     slug: 'dispute-resolution',
     name: 'Dispute Resolution',
-    description: 'Independent guidance for claims, contracts and dispute resolution.',
+    description: 'Independent guidance for claims and disputes in Namibian construction.',
     icon: '/icons/dispute-resolution.svg',
     heroImage: '/images/generated/service-dispute-resolution.webp',
     heroImageAlt: 'Construction documents arranged for an independent dispute review',

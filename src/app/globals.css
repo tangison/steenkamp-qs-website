@@ -78,7 +78,7 @@
   --secondary: #F5F7F2;
   --secondary-foreground: #171A17;
   --muted: #D8DDD3;
-  --muted-foreground: #6B6E67;
+  --muted-foreground: #555850;
   --accent: #C7B59A;
   --accent-foreground: #10130F;
   --destructive: #DC2626;
@@ -202,6 +202,16 @@
     letter-spacing: 0.1em;
     text-transform: uppercase;
     font-weight: 600;
+    color: var(--sqs-green-dark);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Label on dark surfaces — uses bright green for contrast */
+  .sqs-label-light {
+    font-size: var(--step--2);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 600;
     color: var(--sqs-green);
     font-variant-numeric: tabular-nums;
   }
@@ -250,8 +260,21 @@
     letter-spacing: 0.12em;
     text-transform: uppercase;
     font-weight: 500;
-    color: var(--sqs-concrete);
+    color: var(--sqs-charcoal);
+    opacity: 0.4;
     font-variant-numeric: tabular-nums;
+  }
+
+  /* Coordinate on dark surfaces — uses light text */
+  .sqs-coordinate-light {
+    color: var(--sqs-concrete);
+    opacity: 0.5;
+  }
+
+  /* Coordinate on green surface — uses charcoal */
+  .sqs-coordinate-green {
+    color: var(--sqs-charcoal);
+    opacity: 0.5;
   }
 
   /* Section spacing */

@@ -22,8 +22,8 @@ export default function HomePage() {
 
   const heroSlides = [
     { image: IMAGES.hero.src, alt: IMAGES.hero.alt, w: IMAGES.hero.width, h: IMAGES.hero.height, crop: 'landscape', headline: SITE.positioning.headline, sub: SITE.positioning.lead },
-    { image: SERVICES[0].heroImage, alt: SERVICES[0].heroImageAlt, w: SERVICES[0].heroImageWidth, h: SERVICES[0].heroImageHeight, crop: 'detail', headline: 'Cost control', sub: 'Independent measurement that protects your investment from first estimate to final account.' },
-    { image: IMAGES.contactCta.src, alt: IMAGES.contactCta.alt, w: IMAGES.contactCta.width, h: IMAGES.contactCta.height, crop: 'portrait', headline: 'Project oversight', sub: 'Structured coordination that keeps complex projects accountable.' },
+    { image: SERVICES[0].heroImage, alt: SERVICES[0].heroImageAlt, w: SERVICES[0].heroImageWidth, h: SERVICES[0].heroImageHeight, crop: 'detail', headline: 'Cost control', sub: 'Independent measurement that protects your investment from first estimate to final account in Namibia.' },
+    { image: IMAGES.contactCta.src, alt: IMAGES.contactCta.alt, w: IMAGES.contactCta.width, h: IMAGES.contactCta.height, crop: 'portrait', headline: 'Project oversight', sub: 'Structured coordination that keeps complex projects accountable across Namibia.' },
   ];
 
   // Hero auto-advance
@@ -74,8 +74,7 @@ export default function HomePage() {
           Floating nav sits clearly above.
       ═══════════════════════════════════════════════════════ */}
       <section
-        className="relative overflow-hidden"
-        style={{ minHeight: '100dvh' }}
+        className="relative overflow-hidden h-[100dvh]"
         aria-label="Hero carousel"
         aria-roledescription="carousel"
       >
@@ -110,7 +109,7 @@ export default function HomePage() {
               <div className="max-w-[var(--content-max)] mx-auto w-full px-[var(--gutter)]">
                 <div className="max-w-[var(--measure)]">
                   {/* Coordinate label */}
-                  <span className="sqs-coordinate block mb-4">Section 01 — Slide {i + 1}</span>
+                  <span className="sqs-coordinate-light block mb-4">Section 01 — Slide {i + 1}</span>
                   {/* Headline — masked reveal */}
                   <h1 className="text-sqs-mineral mb-4 motion-safe:animate-masked-reveal-up">
                     {slide.headline}
@@ -124,7 +123,7 @@ export default function HomePage() {
                     href="/contact"
                     className="bg-sqs-green text-sqs-charcoal font-semibold px-6 py-3 rounded-sqs-pill inline-flex items-center gap-2 sqs-btn-press sqs-green-glow motion-safe:animate-masked-reveal-up stagger-3"
                   >
-                    Book a consultation
+                    Get a cost assessment
                     <svg className="w-4 h-4" viewBox="0 0 256 256" fill="currentColor"><path d="M221.66 133.66l-80 80a8 8 0 01-11.32-11.32L196.69 136H40a8 8 0 010-16h156.69l-66.35-66.34a8 8 0 0111.32-11.32l80 80a8 8 0 010 11.32z"/></svg>
                   </Link>
                 </div>
@@ -273,10 +272,10 @@ export default function HomePage() {
       <section className="section-space sqs-surface-green" aria-label="Services">
         <div className="max-w-[var(--content-max)] mx-auto px-[var(--gutter)]">
           {/* Coordinate */}
-          <span className="sqs-coordinate block mb-8" style={{ color: 'var(--sqs-charcoal)' }}>Section 04 — Services</span>
+          <span className="sqs-coordinate-green block mb-8">Section 04 — Services</span>
 
           <h2 className="text-sqs-charcoal mb-12">
-            Where quantity surveying creates clarity.
+            Where quantity surveying protects your investment.
           </h2>
 
           {/* Service index */}
@@ -353,7 +352,7 @@ export default function HomePage() {
             Where clarity enters the project.
           </h2>
           <p className="text-sqs-charcoal/60 text-[var(--step-0)] leading-relaxed mb-8 max-w-lg">
-            Quantity surveying creates measurable clarity at every stage of a construction project.
+            Quantity surveying brings measurable clarity at every stage of a construction project in Namibia.
           </p>
 
           {/* Tab navigation with ruler */}
@@ -393,7 +392,7 @@ export default function HomePage() {
               className="datum-line pl-6 animate-masked-reveal-down"
               style={{ animationDuration: '280ms' }}
             >
-              <h3 className="text-sqs-green font-bold mb-2" style={{ fontSize: 'var(--step-1)' }}>
+              <h3 className="text-sqs-charcoal font-bold mb-2" style={{ fontSize: 'var(--step-1)' }}>
                 {stages[projectStage]}
               </h3>
               <p className="text-sqs-charcoal/70 text-[var(--step-0)] leading-relaxed max-w-lg">
@@ -412,7 +411,7 @@ export default function HomePage() {
       <section className="section-space sqs-surface-ink" aria-label="Gallery">
         <div className="max-w-[var(--content-max)] mx-auto px-[var(--gutter)]">
           {/* Coordinate */}
-          <span className="sqs-coordinate block mb-6" style={{ color: 'var(--sqs-concrete)' }}>Section 06 — Visual archive</span>
+          <span className="sqs-coordinate-light block mb-6">Section 06 — Visual archive</span>
 
           <h2 className="text-sqs-mineral mb-3">
             Work and context.
@@ -435,7 +434,7 @@ export default function HomePage() {
                   <img src={item.src} alt={item.alt} width={item.w} height={item.h} className="w-full h-full object-cover transition-transform duration-500 ease-[var(--ease-premium)] group-hover:scale-[1.02]" />
                   {/* Caption */}
                   <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-sqs-ink/80 to-transparent p-4">
-                    <span className="sqs-coordinate">{item.caption}</span>
+                    <span className="sqs-coordinate-light">{item.caption}</span>
                   </div>
                 </div>
               </div>
@@ -540,20 +539,20 @@ export default function HomePage() {
 
         {/* Content */}
         <div className="relative max-w-[var(--content-max)] mx-auto px-[var(--gutter)] py-[clamp(6rem,12vw,14rem)]">
-          <span className="sqs-coordinate block mb-6" style={{ color: 'var(--sqs-charcoal)' }}>Section 08 — Contact</span>
+          <span className="sqs-coordinate-green block mb-6">Section 08 — Contact</span>
 
           <h2 className="text-sqs-charcoal mb-4" style={{ fontSize: 'var(--step-3)' }}>
             Start with clarity.
           </h2>
           <p className="text-sqs-charcoal/70 text-[var(--step-0)] leading-relaxed mb-8 max-w-md">
-            Independent quantity surveying that protects your investment and brings structure to complex projects.
+            Independent quantity surveying that protects your investment and brings structure to complex projects in Namibia.
           </p>
 
           <Link
             href="/contact"
             className="bg-sqs-charcoal text-sqs-green font-semibold px-8 py-4 rounded-sqs-pill inline-flex items-center gap-3 sqs-btn-press hover:bg-sqs-ink transition-colors duration-200"
           >
-            Book a consultation
+            Get a cost assessment
             <svg className="w-5 h-5" viewBox="0 0 256 256" fill="currentColor"><path d="M221.66 133.66l-80 80a8 8 0 01-11.32-11.32L196.69 136H40a8 8 0 010-16h156.69l-66.35-66.34a8 8 0 0111.32-11.32l80 80a8 8 0 010 11.32z"/></svg>
           </Link>
         </div>

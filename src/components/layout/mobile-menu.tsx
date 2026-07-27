@@ -159,7 +159,7 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
             onClick={onClose}
             className="bg-sqs-green text-sqs-charcoal font-semibold text-sm px-7 py-3.5 rounded-sqs-pill block text-center hover:bg-sqs-green-dark transition-all duration-200 min-h-[44px] sqs-btn-press"
           >
-            Book a consultation
+            Get a cost assessment
           </Link>
         </div>
       </div>

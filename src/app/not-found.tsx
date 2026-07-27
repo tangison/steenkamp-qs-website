@@ -10,7 +10,7 @@ export default function NotFound() {
         {/* Measurement line */}
         <div className="measurement-line mb-6 mx-auto max-w-[120px]" />
         {/* Coordinate */}
-        <span className="sqs-coordinate block mb-4" style={{ color: 'var(--sqs-concrete)' }}>404</span>
+        <span className="sqs-coordinate-light block mb-4">404</span>
         <h1 className="text-sqs-mineral mb-4" style={{ fontSize: 'var(--step-2)' }}>Page not found</h1>
         <p className="text-sqs-concrete mb-8 text-[var(--step-0)] leading-relaxed">
           The page you requested does not exist or has been moved.

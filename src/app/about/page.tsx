@@ -96,7 +96,7 @@ export default function AboutPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
             {/* ── Text column ── */}
             <div className="lg:col-span-5 motion-safe:animate-masked-reveal-up stagger-2">
-              <p className="sqs-label text-sqs-green mb-4">
+              <p className="sqs-label mb-4">
                 {SITE.positioning.eyebrow}
               </p>
               <h1
@@ -116,7 +116,7 @@ export default function AboutPage() {
                 href="/contact"
                 className="bg-sqs-green text-sqs-ink font-semibold text-sm px-5 py-3 rounded-[var(--radius-sqs-pill)] hover:bg-sqs-green-dark sqs-btn-press sqs-green-glow whitespace-nowrap inline-flex items-center min-h-[44px]"
               >
-                Book a consultation
+                Get a cost assessment
               </Link>
             </div>
 
@@ -211,7 +211,7 @@ export default function AboutPage() {
         >
           {/* ── Section coordinate ── */}
           <div className="flex items-center gap-3 mb-8">
-            <span className="sqs-coordinate !text-sqs-charcoal/60">S-03 — Registration</span>
+            <span className="sqs-coordinate-green">S-03 — Registration</span>
             <div className="scale-ticks" aria-hidden="true">
               <div className="tick tick-major !bg-sqs-charcoal/40" />
               <div className="tick tick-minor !bg-sqs-charcoal/20" />
@@ -232,7 +232,7 @@ export default function AboutPage() {
                   className="absolute left-0 top-0 bottom-0 w-[3px] bg-sqs-charcoal/40 z-10 motion-safe:animate-datum-travel"
                   style={{ animationDuration: 'var(--dur-slow)' }}
                 />
-                <p className="sqs-label !text-sqs-charcoal/70 mb-4">
+                <p className="sqs-label text-sqs-charcoal/70 mb-4">
                   Registration
                 </p>
                 <h2
@@ -298,7 +298,7 @@ export default function AboutPage() {
         >
           {/* ── Section coordinate ── */}
           <div className="flex items-center gap-3 mb-8">
-            <span className="sqs-coordinate !text-sqs-concrete/40">S-04 — Contact</span>
+            <span className="sqs-coordinate-light">S-04 — Contact</span>
             <div className="scale-ticks" aria-hidden="true">
               <div className="tick tick-major !bg-sqs-concrete/30" />
               <div className="tick tick-minor !bg-sqs-concrete/15" />
@@ -320,7 +320,7 @@ export default function AboutPage() {
                 id="cta-heading"
                 className="text-sqs-mineral mb-4"
               >
-                Need principled cost oversight?
+                Need principled cost oversight in Namibia?
               </h2>
               <p className="text-sqs-concrete/80 leading-snug mb-8" style={{ maxWidth: 'var(--measure)' }}>
                 Whether your project is at feasibility, mid-construction or facing
@@ -331,7 +331,7 @@ export default function AboutPage() {
                 href="/contact"
                 className="bg-sqs-green text-sqs-ink font-semibold text-sm px-6 py-3 rounded-[var(--radius-sqs-pill)] hover:bg-sqs-green-dark sqs-btn-press sqs-green-glow whitespace-nowrap inline-flex items-center min-h-[44px]"
               >
-                Book a consultation
+                Get a cost assessment
               </Link>
             </div>
 
