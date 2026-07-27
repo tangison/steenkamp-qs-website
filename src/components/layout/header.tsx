@@ -64,46 +64,41 @@ export function Header() {
 
   return (
     <>
-      {/* ── Row 1: Utility / accent line ── */}
+      {/* ── Row 1: Utility line ── */}
       <div
-        className={`hidden lg:block transition-all duration-300 ease-out ${
-          scrolled ? 'h-0 overflow-hidden opacity-0' : 'h-10 opacity-100'
+        className={`hidden lg:block transition-all duration-300 ${
+          scrolled ? 'h-0 overflow-hidden opacity-0' : 'h-9 opacity-100'
         }`}
       >
-        <div className="bg-sqs-green h-10 flex items-center justify-between max-w-[90rem] mx-auto px-5 md:px-8 lg:px-12 xl:px-20">
-          <span className="tracking-[0.08em] uppercase font-bold text-sqs-ink text-xs">
-            {SITE.positioning.eyebrow}
-          </span>
-          <div className="flex items-center gap-4 text-sqs-ink text-xs font-medium">
-            <a href={`tel:${SITE.contact.phone}`} className="hover:text-sqs-ink/70 transition-colors">
-              {SITE.contact.phone}
-            </a>
-            <span className="text-sqs-ink/40">|</span>
-            <span>Windhoek, Namibia</span>
-          </div>
+        <div className="max-w-[90rem] mx-auto px-5 md:px-8 lg:px-12 xl:px-20 h-9 flex items-center justify-between text-[0.68rem] text-sqs-concrete tracking-[0.08em] uppercase font-semibold border-b border-sqs-ink/8">
+          <span>{SITE.positioning.eyebrow}</span>
+          <span>Windhoek, Namibia</span>
         </div>
       </div>
 
       {/* ── Row 2: Floating translucent navigation capsule ── */}
       <header
-        className={`sticky top-0 z-50 w-full transition-all duration-300 ease-out ${
+        className={`sticky top-0 z-50 w-full transition-all duration-300 ${
           scrolled
-            ? 'bg-sqs-ink/95 backdrop-blur-xl shadow-lg shadow-black/20 border-b border-sqs-green/20'
-            : 'bg-sqs-ink/80 backdrop-blur-md border-b border-white/8'
+            ? 'bg-sqs-ink/92 backdrop-blur-xl shadow-sm shadow-black/10'
+            : 'bg-sqs-ink/70 backdrop-blur-md'
         }`}
       >
+        {/* Thin green accent line at very top of nav capsule */}
+        <div className={`transition-all duration-300 ${scrolled ? 'h-[2px] bg-sqs-green' : 'h-0'}`} />
+
         <nav
           className="max-w-[90rem] mx-auto px-5 md:px-8 lg:px-12 xl:px-20"
           aria-label="Primary navigation"
         >
-          {/* Desktop navigation: 3-column grid with two-line logo centred */}
-          <div className="hidden lg:grid lg:grid-cols-3 items-center h-16 lg:h-[5.5rem]">
+          {/* Desktop navigation: 3-column grid with logo centred */}
+          <div className="hidden lg:grid lg:grid-cols-3 items-center h-[4.5rem]">
             {/* Left group */}
-            <div className="flex items-center gap-8">
-              <Link href="/" className="text-sqs-white font-semibold text-sm tracking-tight hover:text-sqs-green transition-colors duration-200">
+            <div className="flex items-center gap-7">
+              <Link href="/" className="text-sqs-white font-medium text-[0.82rem] tracking-tight hover:text-sqs-green transition-colors duration-200">
                 Home
               </Link>
-              <Link href="/about" className="text-sqs-white font-semibold text-sm tracking-tight hover:text-sqs-green transition-colors duration-200">
+              <Link href="/about" className="text-sqs-white font-medium text-[0.82rem] tracking-tight hover:text-sqs-green transition-colors duration-200">
                 About
               </Link>
               <div ref={dropdownRef} className="relative">
@@ -113,10 +108,10 @@ export function Header() {
                   onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setDropdownOpen(!dropdownOpen); } }}
                   aria-expanded={dropdownOpen}
                   aria-haspopup="true"
-                  className="text-sqs-white font-semibold text-sm tracking-tight hover:text-sqs-green transition-colors duration-200 flex items-center gap-1.5"
+                  className="text-sqs-white font-medium text-[0.82rem] tracking-tight hover:text-sqs-green transition-colors duration-200 flex items-center gap-1.5"
                 >
                   Services
-                  <svg className="w-3.5 h-3.5 transition-transform duration-200" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ transform: dropdownOpen ? 'rotate(180deg)' : 'rotate(0deg)' }}>
+                  <svg className="w-3 h-3 transition-transform duration-200" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ transform: dropdownOpen ? 'rotate(180deg)' : 'rotate(0deg)' }}>
                     <path d="M3 3L6 6L9 9" />
                   </svg>
                 </button>
@@ -129,41 +124,39 @@ export function Header() {
               </div>
             </div>
 
-            {/* Center: Two-line logo (Collins style) — name stacked above tagline */}
+            {/* Center: Actual SVG logo lockup (light variant for dark nav) */}
             <div className="flex justify-center">
-              <Link href="/" aria-label="Steenkamp Quantity Surveyors — Home" className="block group">
-                {/* Two-line typographic logo */}
-                <div className="flex flex-col items-center leading-none">
-                  <span className="text-sqs-white font-bold text-[1.1rem] tracking-[0.06em] uppercase group-hover:text-sqs-green transition-colors duration-200">
-                    STEENKAMP
-                  </span>
-                  <span className="text-sqs-green font-semibold text-[0.65rem] tracking-[0.14em] uppercase mt-1">
-                    Quantity Surveyors
-                  </span>
-                </div>
+              <Link href="/" aria-label="Steenkamp Quantity Surveyors — Home" className="block">
+                <img
+                  src="/brand/logo-lockup-light.svg"
+                  alt="Steenkamp Quantity Surveyors"
+                  width={180}
+                  height={52}
+                  className="h-[2.8rem] w-auto"
+                />
               </Link>
             </div>
 
             {/* Right group */}
-            <div className="flex items-center justify-end gap-8">
-              <Link href="/work" className="text-sqs-white font-semibold text-sm tracking-tight hover:text-sqs-green transition-colors duration-200">
+            <div className="flex items-center justify-end gap-7">
+              <Link href="/work" className="text-sqs-white font-medium text-[0.82rem] tracking-tight hover:text-sqs-green transition-colors duration-200">
                 Work
               </Link>
-              <Link href="/contact" className="text-sqs-white font-semibold text-sm tracking-tight hover:text-sqs-green transition-colors duration-200">
+              <Link href="/contact" className="text-sqs-white font-medium text-[0.82rem] tracking-tight hover:text-sqs-green transition-colors duration-200">
                 Contact
               </Link>
               <button
                 onClick={() => setSearchOpen(true)}
                 aria-label="Search site"
-                className="text-sqs-white hover:text-sqs-green transition-colors duration-200 p-1"
+                className="text-sqs-white/70 hover:text-sqs-green transition-colors duration-200 p-1"
               >
-                <svg className="w-[1.15rem] h-[1.15rem]" viewBox="0 0 256 256" fill="currentColor">
+                <svg className="w-[1.1rem] h-[1.1rem]" viewBox="0 0 256 256" fill="currentColor">
                   <path d="M232.49 215.51L185 168a92.12 92.12 0 10-17 17l47.51 47.51a12 12 0 0017-17zM148 156a68 68 0 1168-68 68.07 68.07 0 01-68 68z" />
                 </svg>
               </button>
               <Link
                 href="/contact"
-                className="bg-sqs-green text-sqs-ink font-bold text-sm px-6 py-2.5 rounded-sqs-pill hover:bg-[#7BB52A] transition-all duration-200 whitespace-nowrap shadow-sm shadow-sqs-green/40"
+                className="bg-sqs-green text-sqs-ink font-semibold text-[0.75rem] px-5 py-2 rounded-sqs-pill hover:bg-[#7BB52A] transition-all duration-200 whitespace-nowrap tracking-[0.04em]"
               >
                 Book a consultation
               </Link>
@@ -172,31 +165,36 @@ export function Header() {
 
           {/* Mobile floating header */}
           <div className="flex items-center justify-between h-14 lg:hidden">
+            {/* Collins-style two-line hamburger */}
             <button
               onClick={() => setMobileOpen(true)}
               aria-label="Open menu"
               aria-expanded={mobileOpen}
               className="text-sqs-white p-2 min-w-[44px] min-h-[44px] flex items-center justify-center hover:text-sqs-green transition-colors duration-200"
             >
-              {/* Two-line hamburger (Collins style) */}
               <div className="flex flex-col gap-[5px]">
-                <span className="block w-[22px] h-[2.5px] bg-sqs-green rounded-full" />
-                <span className="block w-[22px] h-[2.5px] bg-sqs-white rounded-full" />
+                <span className="block w-[22px] h-[2px] bg-sqs-green rounded-full" />
+                <span className="block w-[22px] h-[2px] bg-sqs-white/80 rounded-full" />
               </div>
             </button>
 
-            {/* Two-line mobile logo */}
-            <Link href="/" aria-label="Steenkamp Quantity Surveyors — Home" className="flex flex-col items-center leading-none">
-              <span className="text-sqs-white font-bold text-[0.85rem] tracking-[0.06em] uppercase">STEENKAMP</span>
-              <span className="text-sqs-green font-semibold text-[0.5rem] tracking-[0.14em] uppercase mt-[2px]">Quantity Surveyors</span>
+            {/* Actual SVG mark logo (light variant) */}
+            <Link href="/" aria-label="Steenkamp Quantity Surveyors — Home" className="flex items-center">
+              <img
+                src="/brand/mark-light.svg"
+                alt="SQS"
+                width={36}
+                height={36}
+                className="h-9 w-9"
+              />
             </Link>
 
             <button
               onClick={() => setSearchOpen(true)}
               aria-label="Search site"
-              className="text-sqs-white p-2 min-w-[44px] min-h-[44px] flex items-center justify-center hover:text-sqs-green transition-colors duration-200"
+              className="text-sqs-white/70 p-2 min-w-[44px] min-h-[44px] flex items-center justify-center hover:text-sqs-green transition-colors duration-200"
             >
-              <svg className="w-5 h-5" viewBox="0 0 256 256" fill="currentColor">
+              <svg className="w-[1.1rem] h-[1.1rem]" viewBox="0 0 256 256" fill="currentColor">
                 <path d="M232.49 215.51L185 168a92.12 92.12 0 10-17 17l47.51 47.51a12 12 0 0017-17zM148 156a68 68 0 1168-68 68.07 68.07 0 01-68 68z" />
               </svg>
             </button>

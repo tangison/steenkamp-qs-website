@@ -42,8 +42,6 @@
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
   --color-sqs-green: #86C832;
-  --color-sqs-green-deep: #4B8B3F;
-  --color-sqs-green-vivid: #7BB52A;
   --color-sqs-ink: #111310;
   --color-sqs-ink-soft: #1B1E1A;
   --color-sqs-paper: #F2EFE7;
@@ -75,8 +73,6 @@
   --input: rgb(17 19 16 / 14%);
   --ring: #86C832;
   --sqs-green: #86c832;
-  --sqs-green-deep: #4b8b3f;
-  --sqs-green-vivid: #7bb52a;
   --sqs-ink: #111310;
   --sqs-ink-soft: #1b1e1a;
   --sqs-paper: #f2efe7;
@@ -143,15 +139,15 @@
   h3 {
     font-size: var(--step-1);
   }
-  /* Labels — now green dominant */
+  /* Labels — green accent, per brand guidelines */
   .sqs-label {
     font-size: var(--step--1);
-    letter-spacing: 0.1em;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
-    font-weight: 700;
+    font-weight: 600;
     color: var(--sqs-green);
   }
-  /* Green datum line — now bolder */
+  /* Green datum line — subtle 2px accent */
   .datum-line {
     position: relative;
   }
@@ -160,16 +156,15 @@
     position: absolute;
     left: 0;
     top: 0;
-    width: 3px;
+    width: 2px;
     height: 100%;
     background: var(--sqs-green);
-    opacity: 1;
-    border-radius: 2px;
+    opacity: 0.6;
   }
-  /* Measurement line — now vivid green */
+  /* Measurement line — thin green-to-transparent */
   .measurement-line {
-    height: 2px;
-    background: linear-gradient(90deg, var(--sqs-green) 0%, var(--sqs-green-deep) 40%, transparent 100%);
+    height: 1px;
+    background: linear-gradient(90deg, var(--sqs-green) 0%, transparent 100%);
   }
   /* Section spacing */
   .section-space {
@@ -177,7 +172,7 @@
   }
 }
 
-/* Focus states — green ring */
+/* Focus states */
 :focus-visible {
   outline: 2px solid var(--sqs-green);
   outline-offset: 2px;
@@ -190,11 +185,11 @@
   width: 100%;
 }
 
-/* Ultra-premium animation keyframes */
+/* Scroll-to-top animation */
 @keyframes fade-in-up {
   from {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(8px);
   }
   to {
     opacity: 1;
@@ -203,89 +198,5 @@
 }
 
 .animate-fade-in-up {
-  animation: fade-in-up 0.3s ease-out forwards;
-}
-
-/* Premium green glow for buttons */
-.sqs-green-glow {
-  box-shadow: 0 4px 14px rgba(134, 200, 50, 0.25), 0 2px 6px rgba(134, 200, 50, 0.15);
-}
-
-/* Premium card treatment */
-.sqs-card {
-  background: white;
-  border: 1px solid rgb(17 19 16 / 8%);
-  border-radius: var(--radius-sqs-content);
-  box-shadow: 0 1px 3px rgba(17 19 16 / 4%), 0 8px 24px rgba(17 19 16 / 6%);
-}
-
-/* Green accent card */
-.sqs-card-green {
-  background: var(--sqs-green);
-  color: var(--sqs-ink);
-  border-radius: var(--radius-sqs-content);
-  box-shadow: 0 4px 14px rgba(134, 200, 50, 0.25);
-}
-
-/* Dark premium card */
-.sqs-card-dark {
-  background: var(--sqs-ink);
-  color: var(--sqs-white);
-  border-radius: var(--radius-sqs-content);
-  border: 1px solid rgb(134 200 50 / 10%);
-  box-shadow: 0 8px 32px rgba(17 19 16 / 40%);
-}
-
-/* Premium gradient backgrounds */
-.sqs-gradient-green {
-  background: linear-gradient(135deg, var(--sqs-green) 0%, var(--sqs-green-deep) 100%);
-}
-
-.sqs-gradient-hero {
-  background: linear-gradient(180deg, var(--sqs-ink) 0%, rgb(27 30 26) 100%);
-}
-
-/* Green strip decoration */
-.sqs-green-strip {
-  position: relative;
-}
-.sqs-green-strip::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 4px;
-  background: var(--sqs-green);
-  border-radius: 0 0 var(--radius-sqs-content) var(--radius-sqs-content);
-}
-
-/* Premium section divider */
-.sqs-divider {
-  height: 1px;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    var(--sqs-green) 15%,
-    var(--sqs-green) 50%,
-    var(--sqs-green-deep) 85%,
-    transparent 100%
-  );
-  opacity: 0.6;
-}
-
-/* Typographic accent — green number badge */
-.sqs-number-badge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 3.5rem;
-  height: 3.5rem;
-  background: var(--sqs-green);
-  color: var(--sqs-ink);
-  font-weight: 800;
-  font-size: 0.85rem;
-  letter-spacing: 0.06em;
-  border-radius: 50%;
-  box-shadow: 0 4px 12px rgba(134, 200, 50, 0.3);
+  animation: fade-in-up 0.2s ease-out forwards;
 }
