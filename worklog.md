@@ -34,3 +34,31 @@ Stage Summary:
 - Mobile deliberately composed with authentic compact mark centred
 - All 18 routes verified in build
 - Deployed live at https://steenkamp-qs.vercel.app and https://steenkamp.tangison.com
+
+---
+Task ID: 2
+Agent: Super Z (main)
+Task: Fix footer minimalistic on mobile, color issues, transparent nav homepage-only, full logo lockup on mobile, audit
+
+Work Log:
+- Modified header.tsx: transparent nav now only active on homepage (isHome check), all other pages use solid charcoal background with backdrop-blur. Removed isDarkSurface conditional color logic, simplified NavLink to always use light text on charcoal.
+- Modified mobile nav bar: replaced compact mark-light.svg with full logo-lockup-light.svg per client override ("the core t word mark must appear on mobile as well"). Logo height set to h-[2rem] for mobile balance.
+- Modified mobile-menu.tsx: replaced mark-light.svg + SQS text with full logo-lockup-light.svg. Fixed TypeScript error: removed `inert` CSS property (not valid), used `'hasDropdown' in link` check instead of direct property access on discriminated union.
+- Modified footer.tsx: split into mobile (md:hidden) and desktop layouts. Mobile: ultra-compact single column, flex-wrap inline links with text-[0.7rem], tighter padding (pt-8 pb-6), smaller baseline text. Desktop: original 3-column grid with 44px touch targets. Monumental logo row reduced mobile padding (py-12 vs md:py-24).
+- Fixed contact page LogoDisplay: replaced dual desktop/mobile approach (mark on mobile, lockup on desktop) with single full logo-lockup-light.svg at h-[1.6rem] mobile / md:h-10 desktop.
+- Fixed search-overlay.tsx: replaced undefined `bg-sqs-paper` with `bg-sqs-mineral` (sqs-paper not in design tokens).
+- Fixed privacy page: corrected double `max-` prefix typo from `max-max-w-[43rem]` to `max-w-[43rem]`.
+- Fixed brand/page.tsx: added `surface: ''` property to all PALETTE entries to resolve TypeScript discriminated union error. Changed `colour.surface ?` to `colour.surface ||` for consistent property access.
+- All source TypeScript errors cleared (npx tsc --noEmit shows no src/ errors).
+- Build passes successfully (18 routes).
+- Lint passes with zero errors.
+- Pushed to GitHub main branch.
+- Deployed to Vercel production at https://steenkamp.tangison.com.
+
+Stage Summary:
+- Transparent navigation system now homepage-only; all other pages have solid charcoal nav
+- Full logo lockup (logo-lockup-light.svg) used on mobile nav bar, mobile menu, and contact page
+- Footer minimalistic on mobile: compact layout, small menus, tight spacing
+- Color fixes: sqs-paper → sqs-mineral, double max- class corrected
+- TypeScript errors in brand page, mobile menu resolved
+- Build, lint, deploy all passing
