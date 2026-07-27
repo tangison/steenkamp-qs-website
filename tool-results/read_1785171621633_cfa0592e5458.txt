@@ -1,0 +1,730 @@
+     1→import { SITE, SERVICES, IMAGES } from '@/lib/site-data';
+     2→import Link from 'next/link';
+     3→import Image from 'next/image';
+     4→
+     5→/* ─── Phosphor-style inline SVG icons (server-compatible) ─── */
+     6→
+     7→function IconRuler({ className }: { className?: string }) {
+     8→  return (
+     9→    <svg
+    10→      xmlns="http://www.w3.org/2000/svg"
+    11→      viewBox="0 0 256 256"
+    12→      fill="none"
+    13→      stroke="currentColor"
+    14→      strokeWidth="16"
+    15→      strokeLinecap="round"
+    16→      strokeLinejoin="round"
+    17→      className={className}
+    18→      aria-hidden="true"
+    19→    >
+    20→      <rect x="32" y="88" width="192" height="80" rx="8" />
+    21→      <line x1="80" y1="88" x2="80" y2="128" />
+    22→      <line x1="120" y1="88" x2="120" y2="108" />
+    23→      <line x1="152" y1="88" x2="152" y2="128" />
+    24→      <line x1="192" y1="88" x2="192" y2="108" />
+    25→    </svg>
+    26→  );
+    27→}
+    28→
+    29→function IconClipboard({ className }: { className?: string }) {
+    30→  return (
+    31→    <svg
+    32→      xmlns="http://www.w3.org/2000/svg"
+    33→      viewBox="0 0 256 256"
+    34→      fill="none"
+    35→      stroke="currentColor"
+    36→      strokeWidth="16"
+    37→      strokeLinecap="round"
+    38→      strokeLinejoin="round"
+    39→      className={className}
+    40→      aria-hidden="true"
+    41→    >
+    42→      <rect x="40" y="56" width="176" height="168" rx="8" />
+    43→      <path d="M96 56V40a16 16 0 0116-16h32a16 16 0 0116 16v16" />
+    44→      <line x1="80" y1="120" x2="176" y2="120" />
+    45→      <line x1="80" y1="152" x2="176" y2="152" />
+    46→      <line x1="80" y1="184" x2="128" y2="184" />
+    47→    </svg>
+    48→  );
+    49→}
+    50→
+    51→function IconHardHat({ className }: { className?: string }) {
+    52→  return (
+    53→    <svg
+    54→      xmlns="http://www.w3.org/2000/svg"
+    55→      viewBox="0 0 256 256"
+    56→      fill="none"
+    57→      stroke="currentColor"
+    58→      strokeWidth="16"
+    59→      strokeLinecap="round"
+    60→      strokeLinejoin="round"
+    61→      className={className}
+    62→      aria-hidden="true"
+    63→    >
+    64→      <path d="M96 88v-8L128 32l32 48v8a32 32 0 01-64 0z" />
+    65→      <rect x="80" y="88" width="96" height="8" rx="2" />
+    66→      <path d="M80 96v120a16 16 0 0016 16h80a16 16 0 0016-16V96" />
+    67→      <circle cx="128" cy="132" r="4" fill="currentColor" />
+    68→      <circle cx="128" cy="164" r="4" fill="currentColor" />
+    69→    </svg>
+    70→  );
+    71→}
+    72→
+    73→function IconScale({ className }: { className?: string }) {
+    74→  return (
+    75→    <svg
+    76→      xmlns="http://www.w3.org/2000/svg"
+    77→      viewBox="0 0 256 256"
+    78→      fill="none"
+    79→      stroke="currentColor"
+    80→      strokeWidth="16"
+    81→      strokeLinecap="round"
+    82→      strokeLinejoin="round"
+    83→      className={className}
+    84→      aria-hidden="true"
+    85→    >
+    86→      <line x1="128" y1="24" x2="128" y2="200" />
+    87→      <line x1="48" y1="80" x2="208" y2="80" />
+    88→      <path d="M24 80L48 144L72 80" />
+    89→      <path d="M184 80L208 144L232 80" />
+    90→      <line x1="96" y1="200" x2="160" y2="200" />
+    91→      <line x1="64" y1="232" x2="192" y2="232" />
+    92→    </svg>
+    93→  );
+    94→}
+    95→
+    96→const ICON_MAP: Record<string, ({ className }: { className?: string }) => React.JSX.Element> = {
+    97→  'quantity-surveying': IconRuler,
+    98→  'project-management': IconClipboard,
+    99→  'contractor-assistance': IconHardHat,
+   100→  'dispute-resolution': IconScale,
+   101→};
+   102→
+   103→/* ─── Process step data ─── */
+   104→
+   105→const PROCESS_STEPS = [
+   106→  {
+   107→    number: '01',
+   108→    title: 'Consultation',
+   109→    description:
+   110→      'Every engagement begins with a direct conversation about your project, its scope, its risks and what you need from independent professional oversight. We listen before we measure, so our advice is grounded in your actual circumstances rather than assumptions.',
+   111→  },
+   112→  {
+   113→    number: '02',
+   114→    title: 'Cost clarity',
+   115→    description:
+   116→      'From feasibility estimates through detailed bills of quantities, we build a transparent cost picture that gives you decision-making confidence. Every figure is traced to a source, every assumption is documented and every variation is tracked as it occurs.',
+   117→  },
+   118→  {
+   119→    number: '03',
+   120→    title: 'Oversight',
+   121→    description:
+   122→      'Through the construction phase, we monitor progress against budget, evaluate payment claims against completed work and verify that contractual obligations are met on both sides. Our oversight is systematic, independent and ongoing.',
+   123→  },
+   124→  {
+   125→    number: '04',
+   126→    title: 'Confidence',
+   127→    description:
+   128→      'The result is a project where costs are controlled, payments are verified and the final account reflects agreed fact rather than contested opinion. You complete the project with financial clarity and the confidence that your investment was properly protected.',
+   129→  },
+   130→] as const;
+   131→
+   132→/* ═══════════════════════════════════════════════════════════════
+   133→   HOME PAGE — Server Component
+   134→   ═══════════════════════════════════════════════════════════════ */
+   135→
+   136→export default function Home() {
+   137→  const featuredService = SERVICES[0]; // Quantity Surveying
+   138→  const supportingServices = SERVICES.slice(1);
+   139→
+   140→  return (
+   141→    <>
+   142→      {/* ───────────────────────────────────────────────────────
+   143→          SECTION 1: HERO — Asymmetric split
+   144→          Dark (sqs-ink) background, white text, green datum line
+   145→         ─────────────────────────────────────────────────────── */}
+   146→      <section aria-labelledby="hero-heading" className="relative bg-sqs-ink overflow-hidden">
+   147→        <div className="max-w-full max-w-[90rem] mx-auto px-5 md:px-8 lg:px-12 xl:px-20">
+   148→          <div className="grid lg:grid-cols-[58fr_42fr] min-h-[100dvh] lg:min-h-0 items-center">
+   149→            {/* Left: Text with vertical datum line */}
+   150→            <div className="relative datum-line pl-6 lg:pl-8 py-8 lg:py-0 order-2 lg:order-1">
+   151→              <p className="sqs-label text-sqs-green mb-4">{SITE.positioning.eyebrow}</p>
+   152→              <h1
+   153→                id="hero-heading"
+   154→                className="text-sqs-white font-bold leading-[1.08] mb-6"
+   155→              >
+   156→                {SITE.positioning.headline}
+   157→              </h1>
+   158→              <p className="text-sqs-concrete leading-[1.6] mb-8 max-max-w-[43rem]">
+   159→                {SITE.positioning.lead}
+   160→              </p>
+   161→              <div className="flex flex-wrap gap-4">
+   162→                <Link
+   163→                  href="/contact"
+   164→                  className="bg-sqs-green text-sqs-ink font-semibold px-6 py-3 rounded-sqs-pill hover:bg-sqs-green/90 transition-all duration-200 whitespace-nowrap inline-flex items-center min-h-[44px]"
+   165→                >
+   166→                  Book a consultation
+   167→                </Link>
+   168→                <Link
+   169→                  href="/services"
+   170→                  className="border border-sqs-white/20 text-sqs-white font-semibold px-6 py-3 rounded-sqs-pill hover:bg-sqs-white/10 transition-all duration-200 whitespace-nowrap inline-flex items-center min-h-[44px]"
+   171→                >
+   172→                  Explore services
+   173→                </Link>
+   174→              </div>
+   175→            </div>
+   176→
+   177→            {/* Right: Hero image (LCP, preloaded via priority) */}
+   178→            <div className="relative h-[50vh] lg:h-[min(100dvh,820px)] order-1 lg:order-2">
+   179→              <Image
+   180→                src={IMAGES.hero.src}
+   181→                alt={IMAGES.hero.alt}
+   182→                width={IMAGES.hero.width}
+   183→                height={IMAGES.hero.height}
+   184→                priority
+   185→                className="object-cover w-full h-full"
+   186→                sizes="(max-width: 1024px) 100vw, 42vw"
+   187→              />
+   188→            </div>
+   189→          </div>
+   190→        </div>
+   191→        {/* Horizontal measurement line */}
+   192→        <div className="measurement-line max-w-full max-w-[90rem] mx-auto" aria-hidden="true" />
+   193→      </section>
+   194→
+   195→
+   196→      {/* ───────────────────────────────────────────────────────
+   197→          SECTION 2: PROBLEM FRAMING
+   198→          Editorial statements about cost uncertainty, complexity
+   199→          and lack of oversight. NOT three equal cards.
+   200→         ─────────────────────────────────────────────────────── */}
+   201→      <section aria-labelledby="problem-heading" className="bg-sqs-paper section-space">
+   202→        <div className="max-w-full max-w-[90rem] mx-auto px-5 md:px-8 lg:px-12 xl:px-20">
+   203→          <div className="measurement-line mb-12" aria-hidden="true" />
+   204→
+   205→          <h2
+   206→            id="problem-heading"
+   207→            className="text-sqs-ink font-bold leading-[1.1] mb-16"
+   208→          >
+   209→            What goes wrong without proper oversight
+   210→          </h2>
+   211→
+   212→          <div className="space-y-12 lg:space-y-16">
+   213→            {/* Cost uncertainty */}
+   214→            <article className="relative pl-8 lg:pl-10 datum-line">
+   215→              <h3 className="text-sqs-ink-soft font-semibold mb-4" style={{ fontSize: 'var(--step-1)' }}>
+   216→                Cost uncertainty
+   217→              </h3>
+   218→              <p className="text-sqs-ink-soft leading-[1.6] max-max-w-[43rem]">
+   219→                Construction projects carry inherent financial uncertainty. Without systematic
+   220→                cost management, budgets become estimates that drift rather than targets that
+   221→                hold. Material prices shift, scopes evolve and site conditions reveal surprises
+   222→                that compound into overspend. The absence of independent measurement and
+   223→                valuation leaves stakeholders relying on contractor-reported figures with no
+   224→                verification mechanism. When financial control is reactive rather than
+   225→                preventive, overspend is discovered after it has already occurred, and the
+   226→                options for correction are limited and expensive. Budget confidence requires
+   227→                proactive, independent measurement from the earliest planning stages through
+   228→                to final account agreement.
+   229→              </p>
+   230→            </article>
+   231→
+   232→            {/* Project complexity */}
+   233→            <article className="relative pl-8 lg:pl-10 datum-line">
+   234→              <h3 className="text-sqs-ink-soft font-semibold mb-4" style={{ fontSize: 'var(--step-1)' }}>
+   235→                Project complexity
+   236→              </h3>
+   237→              <p className="text-sqs-ink-soft leading-[1.6] max-max-w-[43rem]">
+   238→                Complexity grows with every participant on a project. Architects, engineers,
+   239→                multiple contractors, regulatory requirements and financing conditions all
+   240→                create interdependencies that demand coordination. Without a single point of
+   241→                financial oversight, decisions fragment across parties with different priorities
+   242→                and different information. Scope changes, contractual ambiguities and
+   243→                communication gaps compound into delays, disputed costs and eroded trust
+   244→                between stakeholders who should be working toward the same outcome. The larger
+   245→                the project, the greater the cost of fragmentation. Coordinated, independent
+   246→                oversight provides the connective structure that keeps a complex project on
+   247→                track and accountable.
+   248→              </p>
+   249→            </article>
+   250→
+   251→            {/* Lack of oversight */}
+   252→            <article className="relative pl-8 lg:pl-10 datum-line">
+   253→              <h3 className="text-sqs-ink-soft font-semibold mb-4" style={{ fontSize: 'var(--step-1)' }}>
+   254→                Lack of oversight
+   255→              </h3>
+   256→              <p className="text-sqs-ink-soft leading-[1.6] max-max-w-[43rem]">
+   257→                When no independent professional holds the financial and contractual thread
+   258→                through a project, accountability diffuses. Payment claims go unchecked,
+   259→                variations accumulate without proper assessment and final accounts become
+   260→                contested territory rather than agreed fact. This gap in oversight is where
+   261→                budgets erode, timelines extend and professional relationships deteriorate.
+   262→                The damage is not only financial: it delays completion, undermines confidence
+   263→                in the project and creates disputes that can take months or years to resolve.
+   264→                Independent oversight from a registered quantity surveyor provides the
+   265→                measurement discipline, contractual clarity and financial structure that
+   266→                prevents these compounding failures.
+   267→              </p>
+   268→            </article>
+   269→          </div>
+   270→
+   271→          <div className="measurement-line mt-12" aria-hidden="true" />
+   272→        </div>
+   273→      </section>
+   274→
+   275→
+   276→      {/* ───────────────────────────────────────────────────────
+   277→          SECTION 3: FOUR SERVICE PATHWAYS
+   278→          Varied hierarchy: featured QS + three supporting services.
+   279→          NOT four identical cards.
+   280→         ─────────────────────────────────────────────────────── */}
+   281→      <section aria-labelledby="services-heading" className="bg-sqs-ink section-space">
+   282→        <div className="max-w-full max-w-[90rem] mx-auto px-5 md:px-8 lg:px-12 xl:px-20">
+   283→          <div className="measurement-line mb-12" aria-hidden="true" />
+   284→
+   285→          <h2
+   286→            id="services-heading"
+   287→            className="text-sqs-white font-bold leading-[1.1] mb-4"
+   288→          >
+   289→            Services
+   290→          </h2>
+   291→          <p className="text-sqs-concrete leading-[1.6] mb-16 max-max-w-[43rem]">
+   292→            SQS provides four complementary service pathways, each grounded in independent
+   293→            professional judgement and systematic measurement discipline. Whether you need
+   294→            end-to-end cost management, structured project coordination, commercial support
+   295→            as a contractor, or independent guidance through a dispute, the approach is the
+   296→            same: rigorous, transparent and accountable.
+   297→          </p>
+   298→
+   299→          {/* Featured service: Quantity Surveying */}
+   300→          <article className="relative datum-line pl-8 lg:pl-10 mb-16 lg:mb-24">
+   301→            <div className="grid lg:grid-cols-[1fr_1fr] gap-8 lg:gap-12 items-start">
+   302→              <div>
+   303→                <p className="sqs-label text-sqs-green mb-3">Core service</p>
+   304→                <h3 className="text-sqs-white font-bold leading-[1.1] mb-4" style={{ fontSize: 'var(--step-2)' }}>
+   305→                  {featuredService.name}
+   306→                </h3>
+   307→                <p className="text-sqs-concrete leading-[1.6] max-max-w-[43rem] mb-6">
+   308→                  {featuredService.detail.lead}
+   309→                </p>
+   310→                <p className="text-sqs-concrete/80 leading-[1.6] max-max-w-[43rem] mb-8">
+   311→                  {featuredService.detail.role}
+   312→                </p>
+   313→                <Link
+   314→                  href={`/services/${featuredService.slug}`}
+   315→                  className="bg-sqs-green text-sqs-ink font-semibold px-6 py-3 rounded-sqs-pill hover:bg-sqs-green/90 transition-all duration-200 whitespace-nowrap inline-flex items-center min-h-[44px]"
+   316→                >
+   317→                  View quantity surveying
+   318→                </Link>
+   319→              </div>
+   320→              <div className="relative aspect-[16/10] rounded-sqs-content overflow-hidden">
+   321→                <Image
+   322→                  src={featuredService.heroImage}
+   323→                  alt={featuredService.heroImageAlt}
+   324→                  width={featuredService.heroImageWidth}
+   325→                  height={featuredService.heroImageHeight}
+   326→                  className="object-cover w-full h-full"
+   327→                  sizes="(max-width: 1024px) 100vw, 50vw"
+   328→                />
+   329→              </div>
+   330→            </div>
+   331→          </article>
+   332→
+   333→          {/* Supporting services: varied treatments */}
+   334→          <div className="grid md:grid-cols-3 gap-8 lg:gap-12">
+   335→            {supportingServices.map((service, index) => {
+   336→              const IconComponent = ICON_MAP[service.slug];
+   337→              return (
+   338→                <article
+   339→                  key={service.slug}
+   340→                  className={`relative datum-line pl-8 lg:pl-10 ${
+   341→                    index === 0 ? 'md:col-span-1' : ''
+   342→                  }`}
+   343→                >
+   344→                  {IconComponent && (
+   345→                    <IconComponent className="w-10 h-10 text-sqs-green mb-4" />
+   346→                  )}
+   347→                  <h3 className="text-sqs-white font-semibold leading-[1.1] mb-3" style={{ fontSize: 'var(--step-1)' }}>
+   348→                    {service.name}
+   349→                  </h3>
+   350→                  <p className="text-sqs-concrete leading-[1.6] mb-6">
+   351→                    {service.description}
+   352→                  </p>
+   353→                  <p className="text-sqs-concrete/70 leading-[1.6] mb-6">
+   354→                    {service.detail.problem}
+   355→                  </p>
+   356→                  <Link
+   357→                    href={`/services/${service.slug}`}
+   358→                    className="text-sqs-green font-semibold hover:text-sqs-green/80 transition-colors duration-200 inline-flex items-center gap-2 min-h-[44px]"
+   359→                  >
+   360→                    View {service.name.toLowerCase()}
+   361→                    <svg
+   362→                      className="w-4 h-4"
+   363→                      viewBox="0 0 256 256"
+   364→                      fill="none"
+   365→                      stroke="currentColor"
+   366→                      strokeWidth="24"
+   367→                      strokeLinecap="round"
+   368→                      strokeLinejoin="round"
+   369→                      aria-hidden="true"
+   370→                    >
+   371→                      <path d="M96 48l64 64-64 64" />
+   372→                    </svg>
+   373→                  </Link>
+   374→                </article>
+   375→              );
+   376→            })}
+   377→          </div>
+   378→
+   379→          <div className="measurement-line mt-16" aria-hidden="true" />
+   380→        </div>
+   381→      </section>
+   382→
+   383→
+   384→      {/* ───────────────────────────────────────────────────────
+   385→          SECTION 4: WHY SQS
+   386→          Integrity, stewardship and trust. Editorial, not three cards.
+   387→         ─────────────────────────────────────────────────────── */}
+   388→      <section aria-labelledby="why-heading" className="bg-sqs-paper section-space">
+   389→        <div className="max-w-full max-w-[90rem] mx-auto px-5 md:px-8 lg:px-12 xl:px-20">
+   390→          <div className="measurement-line mb-12" aria-hidden="true" />
+   391→
+   392→          <h2
+   393→            id="why-heading"
+   394→            className="text-sqs-ink font-bold leading-[1.1] mb-6"
+   395→          >
+   396→            Why SQS
+   397→          </h2>
+   398→          <p className="text-sqs-ink-soft leading-[1.6] max-max-w-[43rem] mb-16">
+   399→            The construction industry depends on trust between parties who often have
+   400→            competing financial interests. A quantity surveyor stands between those
+   401→            interests not as an advocate for either side, but as an independent
+   402→            professional whose obligation is to measurement, fairness and factual clarity.
+   403→            SQS was established to provide exactly that kind of principled oversight in
+   404→            Namibia.
+   405→          </p>
+   406→
+   407→          <div className="grid lg:grid-cols-3 gap-8 lg:gap-16">
+   408→            {/* Integrity */}
+   409→            <article className="relative datum-line pl-8 lg:pl-10">
+   410→              <h3 className="text-sqs-ink font-semibold mb-4" style={{ fontSize: 'var(--step-1)' }}>
+   411→                Integrity
+   412→              </h3>
+   413→              <p className="text-sqs-ink-soft leading-[1.6]">
+   414→                Integrity means reporting what the measurements show, even when the result
+   415→                is inconvenient. It means refusing to adjust a valuation to favour one party
+   416→                over another. It means presenting cost data honestly, with assumptions
+   417→                documented and limitations acknowledged, so that decisions are made on
+   418→                reliable information rather than optimistic projections. In a profession
+   419→                where financial interests are complex and sometimes conflicting, integrity
+   420→                is the foundation that makes independent advice credible. SQS holds this
+   421→                standard as non-negotiable in every engagement.
+   422→              </p>
+   423→            </article>
+   424→
+   425→            {/* Stewardship */}
+   426→            <article className="relative datum-line pl-8 lg:pl-10">
+   427→              <h3 className="text-sqs-ink font-semibold mb-4" style={{ fontSize: 'var(--step-1)' }}>
+   428→                Stewardship
+   429→              </h3>
+   430→              <p className="text-sqs-ink-soft leading-[1.6]">
+   431→                Construction investment represents significant financial commitment, often
+   432→                sustained over years. Stewardship means treating that investment as a
+   433→                responsibility, not merely a project to be administered. It means proactive
+   434→                cost control that anticipates risk rather than reacting to overspend. It
+   435→                means systematic monitoring that catches deviations early, when correction
+   436→                is still affordable. It means ensuring that every payment is earned, every
+   437→                variation is justified and every claim is assessed against the contract and
+   438→                the completed work. SQS practices stewardship by maintaining disciplined
+   439→                financial oversight from first estimate through final account.
+   440→              </p>
+   441→            </article>
+   442→
+   443→            {/* Trust */}
+   444→            <article className="relative datum-line pl-8 lg:pl-10">
+   445→              <h3 className="text-sqs-ink font-semibold mb-4" style={{ fontSize: 'var(--step-1)' }}>
+   446→                Trust
+   447→              </h3>
+   448→              <p className="text-sqs-ink-soft leading-[1.6]">
+   449→                Trust in construction is earned through consistent, transparent behaviour
+   450→                over the duration of a project. When cost reports are delivered on schedule,
+   451→                when valuations reflect actual progress, when contractual interpretation is
+   452→                grounded in the document rather than preference and when disputes are
+   453→                addressed with evidence-based analysis, trust builds between all parties.
+   454→                Trust reduces the friction that slows decisions, the suspicion that
+   455→                escalates disputes and the cost of managing conflict. SQS builds trust by
+   456→                doing the work correctly, communicating clearly and remaining independent
+   457→                throughout.
+   458→              </p>
+   459→            </article>
+   460→          </div>
+   461→
+   462→          <div className="measurement-line mt-12" aria-hidden="true" />
+   463→        </div>
+   464→      </section>
+   465→
+   466→
+   467→      {/* ───────────────────────────────────────────────────────
+   468→          SECTION 5: FOUR-STEP PROCESS
+   469→          Consultation → Cost clarity → Oversight → Confidence
+   470→          Process flow, not numbered cards.
+   471→         ─────────────────────────────────────────────────────── */}
+   472→      <section aria-labelledby="process-heading" className="bg-sqs-ink-soft section-space">
+   473→        <div className="max-w-full max-w-[90rem] mx-auto px-5 md:px-8 lg:px-12 xl:px-20">
+   474→          <div className="measurement-line mb-12" aria-hidden="true" />
+   475→
+   476→          <h2
+   477→            id="process-heading"
+   478→            className="text-sqs-white font-bold leading-[1.1] mb-4"
+   479→          >
+   480→            How we work
+   481→          </h2>
+   482→          <p className="text-sqs-concrete leading-[1.6] max-max-w-[43rem] mb-16">
+   483→            Every SQS engagement follows a structured progression from initial
+   484→            consultation through to completed confidence. This is not a rigid formula
+   485→            applied regardless of context, but a proven sequence that adapts to the scale,
+   486→            complexity and stage of each project. The discipline of this process is what
+   487→            transforms uncertain budgets into controlled outcomes.
+   488→          </p>
+   489→
+   490→          {/* Process flow: connected steps with datum lines */}
+   491→          <div className="relative">
+   492→            {/* Vertical connecting datum line (desktop) */}
+   493→            <div
+   494→              className="hidden lg:block absolute left-[calc(2rem+1px)] top-0 bottom-0 w-[2px] bg-sqs-green/40"
+   495→              aria-hidden="true"
+   496→            />
+   497→
+   498→            <div className="space-y-12 lg:space-y-16">
+   499→              {PROCESS_STEPS.map((step, index) => (
+   500→                <article
+   501→                  key={step.number}
+   502→                  className="relative datum-line pl-8 lg:pl-10"
+   503→                >
+   504→                  {/* Step number badge */}
+   505→                  <div className="flex items-center gap-4 mb-4">
+   506→                    <span
+   507→                      className="sqs-label text-sqs-green font-bold"
+   508→                      style={{ fontSize: 'var(--step--1)' }}
+   509→                    >
+   510→                      {step.number}
+   511→                    </span>
+   512→                    <div
+   513→                      className="hidden lg:block flex-1 h-[1px] bg-sqs-green/20"
+   514→                      aria-hidden="true"
+   515→                    />
+   516→                  </div>
+   517→
+   518→                  <h3 className="text-sqs-white font-semibold leading-[1.1] mb-4" style={{ fontSize: 'var(--step-1)' }}>
+   519→                    {step.title}
+   520→                  </h3>
+   521→                  <p className="text-sqs-concrete leading-[1.6] max-max-w-[43rem]">
+   522→                    {step.description}
+   523→                  </p>
+   524→
+   525→                  {/* Arrow connector between steps (desktop) */}
+   526→                  {index < PROCESS_STEPS.length - 1 && (
+   527→                    <div
+   528→                      className="hidden lg:flex items-center justify-center mt-8"
+   529→                      aria-hidden="true"
+   530→                    >
+   531→                      <svg
+   532→                        className="w-5 h-5 text-sqs-green/60"
+   533→                        viewBox="0 0 256 256"
+   534→                        fill="none"
+   535→                        stroke="currentColor"
+   536→                        strokeWidth="24"
+   537→                        strokeLinecap="round"
+   538→                        strokeLinejoin="round"
+   539→                      >
+   540→                        <path d="M96 48l64 64-64 64" />
+   541→                      </svg>
+   542→                    </div>
+   543→                  )}
+   544→                </article>
+   545→              ))}
+   546→            </div>
+   547→          </div>
+   548→
+   549→          {/* CTA to close the process section */}
+   550→          <div className="mt-16 flex items-center gap-6">
+   551→            <Link
+   552→              href="/contact"
+   553→              className="bg-sqs-green text-sqs-ink font-semibold px-6 py-3 rounded-sqs-pill hover:bg-sqs-green/90 transition-all duration-200 whitespace-nowrap inline-flex items-center min-h-[44px]"
+   554→            >
+   555→              Start with a consultation
+   556→            </Link>
+   557→            <Link
+   558→              href="/services"
+   559→              className="text-sqs-white font-semibold hover:text-sqs-green transition-colors duration-200 inline-flex items-center min-h-[44px]"
+   560→            >
+   561→              Explore all services
+   562→            </Link>
+   563→          </div>
+   564→
+   565→          <div className="measurement-line mt-12" aria-hidden="true" />
+   566→        </div>
+   567→      </section>
+   568→
+   569→
+   570→      {/* ───────────────────────────────────────────────────────
+   571→          SECTION 6: WORK PREVIEW
+   572→          Honest empty state. No fake projects.
+   573→         ─────────────────────────────────────────────────────── */}
+   574→      <section aria-labelledby="work-heading" className="bg-sqs-paper section-space">
+   575→        <div className="max-w-full max-w-[90rem] mx-auto px-5 md:px-8 lg:px-12 xl:px-20">
+   576→          <div className="measurement-line mb-12" aria-hidden="true" />
+   577→
+   578→          <h2
+   579→            id="work-heading"
+   580→            className="text-sqs-ink font-bold leading-[1.1] mb-6"
+   581→          >
+   582→            Selected work
+   583→          </h2>
+   584→          <p className="text-sqs-ink-soft leading-[1.6] max-max-w-[43rem] mb-12">
+   585→            SQS has contributed quantity surveying and project management expertise to
+   586→            construction projects across Windhoek and Namibia. Case studies and project
+   587→            details will be published here once client approval is received. The absence
+   588→            of published projects reflects a deliberate editorial standard: SQS will not
+   589→            display unverified project claims, placeholder entries or information that
+   590→            has not been confirmed by the project client.
+   591→          </p>
+   592→
+   593→          {/* Empty state panel */}
+   594→          <div className="relative border border-sqs-ink/10 rounded-sqs-content p-8 lg:p-12 bg-sqs-white datum-line pl-8 lg:pl-10">
+   595→            <div className="flex flex-col items-start">
+   596→              <IconRuler className="w-12 h-12 text-sqs-concrete mb-6" />
+   597→              <p className="text-sqs-ink-soft font-semibold mb-2" style={{ fontSize: 'var(--step-1)' }}>
+   598→                Work awaiting publication
+   599→              </p>
+   600→              <p className="text-sqs-concrete leading-[1.6] max-max-w-[43rem]">
+   601→                Selected work will be published after client approval. Each project entry
+   602→                will include the verified project name, SQS scope of services, location,
+   603→                year, building type and the client&apos;s permission to publish. This
+   604→                approach ensures that every published case study is accurate, authorised
+   605→                and genuinely representative of SQS capability.
+   606→              </p>
+   607→            </div>
+   608→          </div>
+   609→
+   610→          <div className="measurement-line mt-12" aria-hidden="true" />
+   611→        </div>
+   612→      </section>
+   613→
+   614→
+   615→      {/* ───────────────────────────────────────────────────────
+   616→          SECTION 7: REGULATORY TRUST STRIP
+   617→          Registration claim with regulatory body images.
+   618→         ─────────────────────────────────────────────────────── */}
+   619→      <section aria-labelledby="regulatory-heading" className="bg-sqs-ink py-16 lg:py-24">
+   620→        <div className="max-w-full max-w-[90rem] mx-auto px-5 md:px-8 lg:px-12 xl:px-20">
+   621→          <div className="measurement-line mb-8" aria-hidden="true" />
+   622→
+   623→          <div className="grid lg:grid-cols-[1fr_auto] gap-8 lg:gap-16 items-center">
+   624→            {/* Registration claim text */}
+   625→            <div className="relative datum-line pl-8 lg:pl-10">
+   626→              <p className="sqs-label text-sqs-green mb-4" id="regulatory-heading">
+   627→                Registered practice
+   628→              </p>
+   629→              <p className="text-sqs-concrete leading-[1.6] max-max-w-[43rem]">
+   630→                {SITE.registrationClaim}
+   631→              </p>
+   632→              <p className="text-sqs-concrete/60 leading-[1.6] mt-4 text-sm">
+   633→                Regulatory body logos displayed below are sourced from publicly available
+   634→                materials and require verification with each organisation before final
+   635→                publication.
+   636→              </p>
+   637→            </div>
+   638→
+   639→            {/* Regulatory body images */}
+   640→            <div className="flex flex-col sm:flex-row lg:flex-col gap-6 items-center lg:items-end">
+   641→              <div className="relative w-40 h-20 flex items-center justify-center bg-sqs-ink-soft rounded-sqs-content p-4">
+   642→                <img
+   643→                  src="/images/regulatory/ncaqs-source.webp"
+   644→                  alt="Namibia Council of Architects and Quantity Surveyors"
+   645→                  width={160}
+   646→                  height={80}
+   647→                  loading="lazy"
+   648→                  className="max-w-full max-h-full object-contain"
+   649→                />
+   650→              </div>
+   651→              <div className="relative w-40 h-20 flex items-center justify-center bg-sqs-ink-soft rounded-sqs-content p-4">
+   652→                <img
+   653→                  src="/images/regulatory/inqs-source.webp"
+   654→                  alt="Institute of Namibian Quantity Surveyors"
+   655→                  width={160}
+   656→                  height={80}
+   657→                  loading="lazy"
+   658→                  className="max-w-full max-h-full object-contain"
+   659→                />
+   660→              </div>
+   661→            </div>
+   662→          </div>
+   663→
+   664→          <div className="measurement-line mt-8" aria-hidden="true" />
+   665→        </div>
+   666→      </section>
+   667→
+   668→
+   669→      {/* ───────────────────────────────────────────────────────
+   670→          SECTION 8: CLOSING CTA
+   671→          Using contact-cta-dusk.webp with overlay.
+   672→         ─────────────────────────────────────────────────────── */}
+   673→      <section aria-labelledby="cta-heading" className="relative bg-sqs-ink overflow-hidden">
+   674→        {/* Background image */}
+   675→        <div className="absolute inset-0" aria-hidden="true">
+   676→          <Image
+   677→            src={IMAGES.contactCta.src}
+   678→            alt=""
+   679→            fill
+   680→            className="object-cover"
+   681→            sizes="100vw"
+   682→            aria-hidden="true"
+   683→          />
+   684→          {/* Dark overlay for text legibility */}
+   685→          <div className="absolute inset-0 bg-sqs-ink/70" />
+   686→        </div>
+   687→
+   688→        {/* Content overlay */}
+   689→        <div className="relative z-10 max-w-full max-w-[90rem] mx-auto px-5 md:px-8 lg:px-12 xl:px-20 py-18 md:py-24 lg:py-36">
+   690→          <div className="measurement-line mb-12" aria-hidden="true" />
+   691→
+   692→          <div className="relative datum-line pl-8 lg:pl-10 max-max-w-[43rem]">
+   693→            <p className="sqs-label text-sqs-green mb-4">
+   694→              {SITE.positioning.eyebrow}
+   695→            </p>
+   696→            <h2
+   697→              id="cta-heading"
+   698→              className="text-sqs-white font-bold leading-[1.08] mb-6"
+   699→              style={{ fontSize: 'var(--step-2)' }}
+   700→            >
+   701→              Ready for clarity in your next project?
+   702→            </h2>
+   703→            <p className="text-sqs-concrete leading-[1.6] mb-8">
+   704→              Whether you are planning a new development, managing an active construction
+   705→              project, resolving a contractual dispute or seeking commercial support as a
+   706→              contractor, SQS provides the independent professional oversight that protects
+   707→              your investment and brings structure to complexity. Start with a direct
+   708→              conversation about your project and its requirements.
+   709→            </p>
+   710→            <div className="flex flex-wrap gap-4">
+   711→              <Link
+   712→                href="/contact"
+   713→                className="bg-sqs-green text-sqs-ink font-semibold px-6 py-3 rounded-sqs-pill hover:bg-sqs-green/90 transition-all duration-200 whitespace-nowrap inline-flex items-center min-h-[44px]"
+   714→              >
+   715→                Book a consultation
+   716→              </Link>
+   717→              <Link
+   718→                href="/services"
+   719→                className="border border-sqs-white/20 text-sqs-white font-semibold px-6 py-3 rounded-sqs-pill hover:bg-sqs-white/10 transition-all duration-200 whitespace-nowrap inline-flex items-center min-h-[44px]"
+   720→              >
+   721→                Explore services
+   722→              </Link>
+   723→            </div>
+   724→          </div>
+   725→        </div>
+   726→      </section>
+   727→    </>
+   728→  );
+   729→}
+   730→
