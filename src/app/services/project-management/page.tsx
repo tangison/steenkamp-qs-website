@@ -137,7 +137,7 @@ export default function ProjectManagementPage() {
           <div className="grid grid-cols-4 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
             {/* Image — left 5 cols */}
             <div className="col-span-4 lg:col-span-5 order-2 lg:order-1 animate-slide-from-left">
-              <div className="datum-line--white pl-5 lg:pl-6">
+              <div className="datum-line--white rounded-none">
                 <Image
                   src={service.heroImage}
                   alt={service.heroImageAlt}
@@ -178,7 +178,7 @@ export default function ProjectManagementPage() {
               <p className="sqs-coordinate mb-1">02:01</p>
               <p className="sqs-label text-sqs-green">The challenge</p>
             </div>
-            <div className="col-span-4 lg:col-span-9 datum-line pl-5 lg:pl-6">
+            <div className="col-span-4 lg:col-span-9 datum-line rounded-none">
               <h2 className="text-sqs-ink mb-4">Without coordination, delays compound</h2>
               <p className="text-sqs-ink-soft leading-relaxed max-w-[var(--measure)]">
                 Complex projects involve multiple contractors, shifting scopes and time pressures. Without coordinated oversight, delays compound and costs escalate unpredictably.
@@ -211,7 +211,7 @@ export default function ProjectManagementPage() {
               <p className="sqs-coordinate mb-1">02:02</p>
               <p className="sqs-label text-sqs-green">Our method</p>
             </div>
-            <div className="col-span-4 lg:col-span-9 datum-line pl-5 lg:pl-6">
+            <div className="col-span-4 lg:col-span-9 datum-line rounded-none">
               <h2 className="text-sqs-ink mb-4">Aligning scope, schedule, cost and accountability</h2>
               <p className="text-sqs-ink-soft leading-relaxed max-w-[var(--measure)]">
                 SQS provides structured project management that aligns scope, schedule, cost and accountability through coordinated oversight.
@@ -297,7 +297,7 @@ export default function ProjectManagementPage() {
             {service.capabilities.map((cap, i) => (
               <div
                 key={cap}
-                className={`datum-line--white pl-5 py-3 animate-masked-reveal-up stagger-${i + 1}`}
+                className={`datum-line--white rounded-none pb-3 mb-4 animate-masked-reveal-up stagger-${i + 1}`}
               >
                 <span className="sqs-coordinate text-[10px] block mb-2 text-sqs-concrete">{String(i + 1).padStart(2, '0')}</span>
                 <p className="text-sqs-white font-medium text-sm leading-snug">{cap}</p>
@@ -331,7 +331,7 @@ export default function ProjectManagementPage() {
             </TabsList>
             {detail.outcomes.map((outcome) => (
               <TabsContent key={outcome} value={outcome} className="pt-6">
-                <div className="datum-line pl-5 lg:pl-6 max-w-[var(--measure)]">
+                <div className="datum-line rounded-none max-w-[var(--measure)]">
                   <h3 className="text-sqs-ink font-semibold mb-2">{outcome}</h3>
                   <p className="text-sqs-ink-soft/80 leading-relaxed text-sm">{outcomeDetail[outcome]}</p>
                 </div>

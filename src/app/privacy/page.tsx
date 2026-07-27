@@ -51,7 +51,7 @@ export default function PrivacyPage() {
             <p className="sqs-label text-sqs-green mb-2">01</p>
             <h2 className="mb-4">Data collection</h2>
 
-            <div className="datum-line pl-6 mb-8">
+            <div className="datum-line rounded-none pb-3 mb-8">
               <h3 className="text-lg text-sqs-ink mb-3">What we collect</h3>
               <p className="text-sqs-ink-soft mb-4">
                 This demo website does not collect, store or process any
@@ -64,7 +64,7 @@ export default function PrivacyPage() {
               </ul>
             </div>
 
-            <div className="datum-line pl-6">
+            <div className="datum-line rounded-none pb-3 mb-4">
               <h3 className="text-lg text-sqs-ink mb-3">What we do not collect</h3>
               <ul className="space-y-2 text-sqs-ink-soft">
                 <li>No analytics scripts (Google Analytics, Meta Pixel, or similar) are loaded on any page.</li>
@@ -81,7 +81,7 @@ export default function PrivacyPage() {
             <p className="sqs-label text-sqs-green mb-2">02</p>
             <h2 className="mb-4">Cookies</h2>
 
-            <div className="datum-line pl-6">
+            <div className="datum-line rounded-none pb-3 mb-4">
               <p className="text-sqs-ink-soft mb-4">
                 This demo website uses no cookies beyond those required for
                 basic web functionality. Specifically:
@@ -91,7 +91,7 @@ export default function PrivacyPage() {
                 <li>Session cookies may be used by the hosting infrastructure for load balancing or security, and are deleted when the browser session ends.</li>
                 <li>No third-party cookies from advertising networks, social media platforms or analytics providers are present.</li>
               </ul>
-              <p className="text-sqs-concrete text-xs">
+              <p className="text-sqs-ink-soft text-xs">
                 Because no non-essential cookies are used, no cookie consent
                 banner is displayed.
               </p>
@@ -104,7 +104,7 @@ export default function PrivacyPage() {
             <p className="sqs-label text-sqs-green mb-2">03</p>
             <h2 className="mb-4">Data usage</h2>
 
-            <div className="datum-line pl-6">
+            <div className="datum-line rounded-none pb-3 mb-4">
               <p className="text-sqs-ink-soft mb-4">
                 Because no personal data is collected in production, there is
                 no data to use, share, sell or transfer. The demo enquiry form
@@ -129,7 +129,7 @@ export default function PrivacyPage() {
             <p className="sqs-label text-sqs-green mb-2">04</p>
             <h2 className="mb-4">Your rights</h2>
 
-            <div className="datum-line pl-6">
+            <div className="datum-line rounded-none pb-3 mb-4">
               <p className="text-sqs-ink-soft mb-4">
                 Because no personal data is collected by this demo website,
                 the following rights apply to the future production service
@@ -142,7 +142,7 @@ export default function PrivacyPage() {
                 <li>Right to object: You may object to the processing of your personal data for specific purposes.</li>
                 <li>Right to portability: You may request that your personal data be provided in a structured, machine-readable format.</li>
               </ul>
-              <p className="text-sqs-concrete text-xs">
+              <p className="text-sqs-ink-soft text-xs">
                 These rights will be fully supported once the website transitions
                 from demo to production status.
               </p>
@@ -155,7 +155,7 @@ export default function PrivacyPage() {
             <p className="sqs-label text-sqs-green mb-2">05</p>
             <h2 className="mb-4">Third parties</h2>
 
-            <div className="datum-line pl-6">
+            <div className="datum-line rounded-none pb-3 mb-4">
               <p className="text-sqs-ink-soft mb-4">
                 This demo website does not integrate with, send data to, or
                 load scripts from any third-party service that tracks or
@@ -176,7 +176,7 @@ export default function PrivacyPage() {
             <p className="sqs-label text-sqs-green mb-2">06</p>
             <h2 className="mb-4">Security</h2>
 
-            <div className="datum-line pl-6">
+            <div className="datum-line rounded-none pb-3 mb-4">
               <p className="text-sqs-ink-soft">
                 The demo website is served over HTTPS. No database stores
                 personal data. The enquiry form includes a honeypot field to
@@ -193,7 +193,7 @@ export default function PrivacyPage() {
             <p className="sqs-label text-sqs-green mb-2">07</p>
             <h2 className="mb-4">Contact</h2>
 
-            <div className="datum-line pl-6">
+            <div className="datum-line rounded-none pb-3 mb-4">
               <p className="text-sqs-ink-soft mb-4">
                 For questions about this privacy notice or the data practices
                 of {SITE.legalName}, contact:
@@ -217,7 +217,7 @@ export default function PrivacyPage() {
 
           {/* Demo disclaimer */}
           <div className="mt-12 pt-8 border-t border-border">
-            <p className="text-sqs-concrete text-xs">
+            <p className="text-sqs-ink-soft text-xs">
               This privacy notice applies to the client demo website only.
               It will be updated and expanded before the production deployment
               to reflect actual data handling practices. {SITE.legalName} is

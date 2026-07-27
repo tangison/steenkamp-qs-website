@@ -149,7 +149,7 @@ export default function ContractorAssistancePage() {
             </div>
             {/* Image — narrow right: col 10–12 (3 cols) with caption */}
             <div className="col-span-4 lg:col-span-4 lg:col-start-10 animate-slide-from-right stagger-2">
-              <div className="datum-line pl-5">
+              <div className="datum-line rounded-none">
                 <Image
                   src={service.heroImage}
                   alt={service.heroImageAlt}
@@ -160,7 +160,7 @@ export default function ContractorAssistancePage() {
                 />
               </div>
               {/* Caption below image */}
-              <p className="text-xs text-sqs-concrete mt-3 italic pl-5 leading-relaxed">
+              <p className="text-xs text-sqs-ink-soft mt-3 italic leading-relaxed">
                 Commercial support for contractors working on construction projects in Namibia.
               </p>
             </div>
@@ -218,7 +218,7 @@ export default function ContractorAssistancePage() {
               <p className="sqs-coordinate mb-1">3.2</p>
               <p className="sqs-label text-sqs-green">Our support</p>
             </div>
-            <div className="col-span-4 lg:col-span-9 datum-line pl-5 lg:pl-6">
+            <div className="col-span-4 lg:col-span-9 datum-line rounded-none">
               <h2 className="text-sqs-ink mb-4">Professional commercial support throughout construction</h2>
               <p className="text-sqs-ink-soft leading-relaxed max-w-[var(--measure)]">
                 From accurate measurement for tender submissions through progress valuation to final account negotiation, SQS ensures commercial matters are handled with precision.
@@ -366,7 +366,7 @@ export default function ContractorAssistancePage() {
             <div className="col-span-4 lg:col-span-3">
               <p className="sqs-coordinate mb-1">3.6</p>
             </div>
-            <div className="col-span-4 lg:col-span-9 datum-line pl-5 lg:pl-6">
+            <div className="col-span-4 lg:col-span-9 datum-line rounded-none">
               <h2 className="text-sqs-ink mb-4">Need commercial support for your contract?</h2>
               <p className="text-sqs-ink-soft leading-relaxed mb-8 max-w-[var(--measure)]">
                 From tender measurement to final account preparation, SQS provides professional commercial assistance that helps contractors deliver with confidence.

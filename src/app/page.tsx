@@ -74,7 +74,7 @@ export default function HomePage() {
           Floating nav sits clearly above.
       ═══════════════════════════════════════════════════════ */}
       <section
-        className="relative overflow-hidden h-[100dvh]"
+        className="relative overflow-hidden min-h-[100dvh] h-[100dvh] w-full"
         aria-label="Hero carousel"
         aria-roledescription="carousel"
       >
@@ -91,7 +91,7 @@ export default function HomePage() {
             aria-hidden={i !== heroSlide}
           >
             {/* Image — full-bleed */}
-            <div className="absolute inset-0">
+            <div className="absolute inset-0 bg-sqs-charcoal">
               <img
                 src={slide.image}
                 alt={slide.alt}
@@ -217,7 +217,7 @@ export default function HomePage() {
           {/* Asymmetric grid: 7-col text / 5-col image */}
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12">
             {/* Left: large statement + accordion */}
-            <div className="md:col-span-7 datum-line pl-6">
+            <div className="md:col-span-7 datum-line rounded-none">
               <h2 className="text-sqs-charcoal mb-6">
                 Construction projects face cost uncertainty, complexity and disputed outcomes.
               </h2>
@@ -228,7 +228,7 @@ export default function HomePage() {
               {/* Accordion */}
               <div className="space-y-3">
                 {problemAccordion.map((item, i) => (
-                  <div key={i} className="border-l-[3px] border-sqs-green/60 pl-4">
+                  <div key={i} className="border-b border-sqs-green/60 rounded-none pb-3 mb-4">
                     <button
                       onClick={() => setAccordionOpen(accordionOpen === i ? null : i)}
                       aria-expanded={accordionOpen === i}
@@ -389,7 +389,7 @@ export default function HomePage() {
             <div
               id={`stage-panel-${projectStage}`}
               role="tabpanel"
-              className="datum-line pl-6 animate-masked-reveal-down"
+              className="datum-line rounded-none animate-masked-reveal-down"
               style={{ animationDuration: '280ms' }}
             >
               <h3 className="text-sqs-charcoal font-bold mb-2" style={{ fontSize: 'var(--step-1)' }}>

@@ -102,7 +102,7 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
                     {servicesExpanded && (
                       <div className="mt-4 animate-masked-reveal-down">
                         {/* 3px green border-left on accordion */}
-                        <ul className="space-y-4 pl-5 border-l-[3px] border-sqs-green/40">
+                        <ul className="space-y-4 border-b border-sqs-green/40 rounded-none pb-3">
                           <li>
                             <Link href="/services" onClick={onClose} className="text-sqs-concrete text-sm hover:text-sqs-green transition-colors duration-200 min-h-[44px] flex items-center">
                               All services overview

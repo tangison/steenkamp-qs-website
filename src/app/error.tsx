@@ -9,7 +9,7 @@ export default function Error() {
       <div className="max-w-md text-center">
         <p className="sqs-label text-sqs-green mb-4">500</p>
         <h1 className="text-2xl text-sqs-ink mb-4">Something went wrong</h1>
-        <p className="text-sqs-concrete mb-8">
+        <p className="text-sqs-ink-soft mb-8">
           An unexpected error occurred. This is a client demo site and no production data is affected. Please try again or return to the home page.
         </p>
         <div className="flex flex-col sm:flex-row gap-3 justify-center">

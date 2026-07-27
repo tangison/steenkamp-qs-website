@@ -29,7 +29,7 @@ export default function MaintenancePage() {
           {SITE.legalName} is performing planned updates. The website will return shortly. No data has been lost and no enquiries have been affected.
         </p>
 
-        <p className="text-sqs-concrete text-xs mb-8">
+        <p className="text-sqs-ink-soft text-xs mb-8">
           Expected return: within 2 hours. If the site remains unavailable beyond this window, contact the practice directly.
         </p>
 

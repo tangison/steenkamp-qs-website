@@ -225,27 +225,16 @@
     font-variant-numeric: tabular-nums;
   }
 
-  /* Datum line — vertical green measurement marker */
+  /* Datum line — structural bottom separator (brutalist underline) */
   .datum-line {
-    position: relative;
+    border-bottom: 1px solid rgb(134 200 50 / 60%);
+    border-radius: 0;
   }
-  .datum-line::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 3px;
-    height: 100%;
-    background: var(--sqs-green);
-    opacity: 0.8;
+  .datum-line--white {
+    border-bottom-color: rgb(255 255 255 / 50%);
   }
-  .datum-line--white::before {
-    background: var(--sqs-white);
-    opacity: 0.5;
-  }
-  .datum-line--ink::before {
-    background: var(--sqs-ink);
-    opacity: 0.9;
+  .datum-line--ink {
+    border-bottom-color: rgb(17 26 17 / 90%);
   }
 
   /* Measurement line — horizontal green-to-transparent */
@@ -261,20 +250,31 @@
     text-transform: uppercase;
     font-weight: 500;
     color: var(--sqs-charcoal);
-    opacity: 0.4;
+    opacity: 0.7;
     font-variant-numeric: tabular-nums;
   }
 
   /* Coordinate on dark surfaces — uses light text */
   .sqs-coordinate-light {
     color: var(--sqs-concrete);
-    opacity: 0.5;
+    opacity: 0.65;
   }
 
   /* Coordinate on green surface — uses charcoal */
   .sqs-coordinate-green {
     color: var(--sqs-charcoal);
-    opacity: 0.5;
+    opacity: 0.8;
+  }
+
+  /* Coordinate on light surfaces — ensure dark text remains readable */
+  .sqs-surface-mineral .sqs-coordinate,
+  .sqs-surface-green .sqs-coordinate,
+  body .sqs-coordinate {
+    opacity: 0.7;
+  }
+  .sqs-surface-charcoal .sqs-coordinate,
+  .sqs-surface-ink .sqs-coordinate {
+    opacity: 0.4;
   }
 
   /* Section spacing */

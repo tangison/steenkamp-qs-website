@@ -120,7 +120,7 @@ export default function QuantitySurveyingPage() {
                   onClick={() => scrollTo(ch.id)}
                   className={`sqs-btn-press flex items-center gap-2 px-3 py-2 rounded-md text-xs font-medium whitespace-nowrap transition-colors min-h-[44px] ${
                     activeChapter === ch.id
-                      ? 'bg-sqs-green/15 text-sqs-green-dark datum-line pl-4'
+                      ? 'bg-sqs-green/15 text-sqs-green-dark datum-line rounded-none'
                       : 'text-sqs-ink/60 hover:text-sqs-ink hover:bg-sqs-ink/5'
                   }`}
                   aria-current={activeChapter === ch.id ? 'true' : undefined}
@@ -152,7 +152,7 @@ export default function QuantitySurveyingPage() {
             </div>
             {/* Image — right 7 cols (wide) */}
             <div className="col-span-4 lg:col-span-7 lg:col-start-6 animate-slide-from-right stagger-2">
-              <div className="datum-line--ink pl-5 lg:pl-6">
+              <div className="datum-line--ink rounded-none">
                 <Image
                   src={service.heroImage}
                   alt={service.heroImageAlt}
@@ -181,7 +181,7 @@ export default function QuantitySurveyingPage() {
               <p className="sqs-coordinate mb-1">§ 01</p>
               <p className="sqs-label text-sqs-green">The problem</p>
             </div>
-            <div className="col-span-4 lg:col-span-9 datum-line pl-5 lg:pl-6">
+            <div className="col-span-4 lg:col-span-9 datum-line rounded-none">
               <h2 className="text-sqs-ink mb-4">Construction costs are inherently uncertain</h2>
               <p className="text-sqs-ink-soft leading-relaxed max-w-[var(--measure)]">
                 Without rigorous cost management, projects face budget overruns, payment disputes and financial risk that erode trust between stakeholders.
@@ -211,7 +211,7 @@ export default function QuantitySurveyingPage() {
               <p className="sqs-coordinate mb-1">§ 02</p>
               <p className="sqs-label text-sqs-green">Our approach</p>
             </div>
-            <div className="col-span-4 lg:col-span-9 datum-line pl-5 lg:pl-6">
+            <div className="col-span-4 lg:col-span-9 datum-line rounded-none">
               <h2 className="text-sqs-ink mb-4">Independent, systematic cost control</h2>
               <p className="text-sqs-ink-soft leading-relaxed max-w-[var(--measure)]">
                 SQS provides independent cost control throughout the entire construction lifecycle—from first estimate to final account.
@@ -299,7 +299,7 @@ export default function QuantitySurveyingPage() {
             {service.capabilities.map((cap, i) => (
               <div
                 key={cap}
-                className={`datum-line pl-5 py-3 animate-masked-reveal-up stagger-${i + 1}`}
+                className={`datum-line rounded-none pb-3 mb-4 animate-masked-reveal-up stagger-${i + 1}`}
               >
                 <span className="sqs-coordinate text-[10px] block mb-2">{String(i + 1).padStart(2, '0')}</span>
                 <p className="text-sqs-ink font-medium text-sm leading-snug">{cap}</p>
@@ -333,7 +333,7 @@ export default function QuantitySurveyingPage() {
                 {detail.outcomes.map((outcome, i) => (
                   <div
                     key={outcome}
-                    className={`border-b border-sqs-ink/10 last:border-b-0 datum-line pl-5 lg:pl-6 py-5 animate-masked-reveal-up stagger-${i + 1}`}
+                    className={`border-b border-sqs-ink/10 last:border-b-0 datum-line rounded-none py-5 animate-masked-reveal-up stagger-${i + 1}`}
                   >
                     <div className="flex items-start gap-4">
                       <span className="sqs-coordinate text-[10px] pt-1 shrink-0">{String(i + 1).padStart(2, '0')}</span>

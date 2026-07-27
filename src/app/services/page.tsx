@@ -148,7 +148,7 @@ function RoleBadge({ role }: { role: 'primary' | 'secondary' }) {
   }
   return (
     <span
-      className="inline-block bg-sqs-concrete/30 text-sqs-concrete font-medium text-[var(--step--2)] tracking-[0.06em] uppercase px-3 py-1 rounded-sqs-pill border border-sqs-concrete/20"
+      className="inline-block bg-sqs-concrete/30 text-sqs-ink-soft font-medium text-[var(--step--2)] tracking-[0.06em] uppercase px-3 py-1 rounded-sqs-pill border border-sqs-ink-soft/20"
     >
       Supporting
     </span>
@@ -632,7 +632,7 @@ export default function ServicesPage() {
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
                 {/* Stage description */}
                 <div className="lg:col-span-4">
-                  <div className="datum-line pl-6">
+                  <div className="datum-line rounded-none">
                     <p className="sqs-label text-sqs-green mb-2">
                       {stage.label}
                     </p>
@@ -825,7 +825,7 @@ export default function ServicesPage() {
                 </AccordionTrigger>
                 <AccordionContent>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div className="datum-line datum-line--white pl-6">
+                    <div className="datum-line datum-line--white rounded-none">
                       <p className="text-sqs-concrete leading-relaxed mb-4 text-sm">
                         A client who engages SQS for quantity surveying at
                         inception gains the benefit of a practice that
@@ -838,7 +838,7 @@ export default function ServicesPage() {
                         into the methodology of each individual service.
                       </p>
                     </div>
-                    <div className="datum-line datum-line--white pl-6">
+                    <div className="datum-line datum-line--white rounded-none">
                       <p className="text-sqs-concrete leading-relaxed mb-4 text-sm">
                         Similarly, a contractor seeking commercial assistance can
                         rely on the same measurement standards and contractual

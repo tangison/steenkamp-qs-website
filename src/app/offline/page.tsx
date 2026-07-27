@@ -27,14 +27,14 @@ export default function OfflinePage() {
           Check your connection and try again. This page was saved for offline access, but the rest of the {SITE.shortName} website requires an active internet connection.
         </p>
 
-        <p className="text-sqs-concrete text-xs mb-8">
+        <p className="text-sqs-ink-soft text-xs mb-8">
           If your connection is restored, navigate to any page to continue browsing. No data has been lost.
         </p>
 
         {/* Contact fallback */}
         <div className="measurement-line mb-6 mx-auto max-w-[200px]" />
         <span className="sqs-label block mb-3">Direct contact</span>
-        <p className="text-sqs-concrete text-xs mb-2">
+        <p className="text-sqs-ink-soft text-xs mb-2">
           Available without an internet connection:
         </p>
         <div className="space-y-2">
@@ -44,7 +44,7 @@ export default function OfflinePage() {
           <br />
           <span className="text-sqs-charcoal font-medium">{SITE.contact.email}</span>
           <br />
-          <span className="text-sqs-concrete">{SITE.location.city}, {SITE.location.country}</span>
+          <span className="text-sqs-ink-soft">{SITE.location.city}, {SITE.location.country}</span>
         </div>
       </div>
     </section>

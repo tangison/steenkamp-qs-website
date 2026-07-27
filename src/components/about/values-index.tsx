@@ -113,23 +113,16 @@ export function ValuesIndex() {
                 {/* ── Datum tick for active state ── */}
                 <div
                   className={`
-                    relative pl-6 py-5 min-h-[44px] flex items-start gap-4
+                    relative py-5 min-h-[44px] flex items-start gap-4
                     datum-line
+                    rounded-none
                     transition-opacity duration-420
                   `}
                   style={{
                     // Only show datum line green for active
                   }}
                 >
-                  {/* Active green datum overlay */}
-                  <div
-                    className={`
-                      absolute left-0 top-0 w-[3px] h-full
-                      transition-opacity duration-420 ease-[var(--ease-premium)]
-                      ${active === key ? 'opacity-100' : 'opacity-0'}
-                    `}
-                    style={{ background: 'var(--sqs-green)' }}
-                  />
+                  {/* No left accent — datum-line now uses bottom border */}
 
                   {/* Index number */}
                   <span
@@ -179,7 +172,7 @@ export function ValuesIndex() {
                 {/* ── Accordion for extended explanation ── */}
                 {active === key && (
                   <div
-                    className="motion-safe:animate-masked-reveal-down pl-6 pb-4"
+                    className="motion-safe:animate-masked-reveal-down pb-4"
                     style={{
                       animationDuration: 'var(--dur-standard)',
                       animationTimingFunction: 'var(--ease-decelerate)',
@@ -214,11 +207,7 @@ export function ValuesIndex() {
             transition: 'clip-path var(--dur-slow) var(--ease-measured)',
           }}
         >
-          {/* Green datum line on left edge */}
-          <div
-            className="absolute left-0 top-0 bottom-0 w-[3px] bg-sqs-green/80 z-10 motion-safe:animate-datum-travel"
-            style={{ animationDuration: 'var(--dur-slow)' }}
-          />
+          {/* No left accent on image */}
 
           <Image
             src={IMAGES.about.src}

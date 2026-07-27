@@ -67,10 +67,10 @@ function WindhoekArtifact() {
 
       {/* Typographic city layout with datum lines */}
       <div className="space-y-0">
-        <div className="datum-line pl-4 py-3">
+        <div className="datum-line rounded-none py-3">
           <h2 className="text-sqs-white text-left">{SITE.location.city}</h2>
         </div>
-        <div className="datum-line pl-4 py-3">
+        <div className="datum-line rounded-none py-3">
           <p className="text-sqs-concrete/80 text-left tracking-[0.06em] text-base font-medium">
             {SITE.location.country}
           </p>
@@ -105,7 +105,7 @@ function WindhoekArtifact() {
       <div className="mt-6 space-y-3">
         <div className="measurement-line mb-4" />
 
-        <div className="datum-line pl-4">
+        <div className="datum-line rounded-none pb-3 mb-4">
           <p className="sqs-label-light text-sqs-green mb-1">Telephone</p>
           <a
             href={`tel:${SITE.contact.phone}`}
@@ -115,7 +115,7 @@ function WindhoekArtifact() {
           </a>
         </div>
 
-        <div className="datum-line pl-4">
+        <div className="datum-line rounded-none pb-3 mb-4">
           <p className="sqs-label-light text-sqs-green mb-1">Email</p>
           <a
             href={`mailto:${SITE.contact.email}`}
@@ -126,7 +126,7 @@ function WindhoekArtifact() {
         </div>
 
         {/* Address notice — truthful */}
-        <div className="datum-line pl-4">
+        <div className="datum-line rounded-none pb-3 mb-4">
           <p className="sqs-label text-sqs-concrete/60 mb-1">Street address</p>
           <p className="text-sqs-concrete/60 text-xs text-left">
             Pending client confirmation — not yet published
@@ -302,7 +302,7 @@ export default function ContactPage() {
             {/* Professional registration */}
             <div className="mt-6 animate-masked-reveal-up stagger-4">
               <div className="measurement-line mb-4" />
-              <div className="datum-line pl-4">
+              <div className="datum-line rounded-none pb-3 mb-4">
                 <p className="sqs-label text-sqs-concrete/60 mb-1">Registration</p>
                 <p className="text-sqs-concrete/60 text-xs text-left">
                   {SITE.registrationClaim}
@@ -322,7 +322,7 @@ export default function ContactPage() {
         <div className="sqs-surface-green flex flex-col">
           <div className="px-5 md:px-8 lg:px-12 xl:px-20 py-8 md:py-12 lg:py-18 flex-1">
             {/* Section coordinate */}
-            <p className="sqs-coordinate-light mb-2 animate-masked-reveal-down">
+            <p className="sqs-coordinate-green mb-2 animate-masked-reveal-down">
               Section C‑02
             </p>
 

@@ -144,7 +144,7 @@ export default function DisputeResolutionPage() {
             </div>
             {/* Image — offset right with green overlay */}
             <div className="col-span-4 lg:col-span-5 lg:col-start-8 lg:mt-8 animate-slide-from-right stagger-2">
-              <div className="relative datum-line--white pl-5 lg:pl-6">
+              <div className="relative datum-line--white rounded-none">
                 {/* Green overlay gradient */}
                 <div className="absolute inset-0 bg-gradient-to-br from-sqs-green/30 via-sqs-green/15 to-transparent rounded-[var(--radius-sqs-content)] z-10 pointer-events-none" />
                 <Image
@@ -173,7 +173,7 @@ export default function DisputeResolutionPage() {
               <p className="sqs-coordinate mb-1 text-sqs-concrete">DR-01</p>
               <p className="sqs-label text-sqs-green">The conflict</p>
             </div>
-            <div className="col-span-4 lg:col-span-9 datum-line--white pl-5 lg:pl-6">
+            <div className="col-span-4 lg:col-span-9 datum-line--white rounded-none">
               <h2 className="text-sqs-white mb-4">Disputes that escalate without independent analysis</h2>
               <p className="text-sqs-concrete/80 leading-relaxed max-w-[var(--measure)]">
                 When contractual disagreements lack independent analysis, positions widen and resolution becomes protracted. The financial and relational costs compound.
@@ -215,7 +215,7 @@ export default function DisputeResolutionPage() {
               <p className="sqs-coordinate mb-1 text-sqs-concrete">DR-02</p>
               <p className="sqs-label text-sqs-green">Our position</p>
             </div>
-            <div className="col-span-4 lg:col-span-9 datum-line--white pl-5 lg:pl-6">
+            <div className="col-span-4 lg:col-span-9 datum-line--white rounded-none">
               <h2 className="text-sqs-white mb-4">Independent, evidence-based analysis</h2>
               <p className="text-sqs-concrete/80 leading-relaxed max-w-[var(--measure)]">
                 SQS assesses the factual position—what was measured, contracted, delivered and claimed—without advocating for either party.
@@ -259,7 +259,7 @@ export default function DisputeResolutionPage() {
               {lifecycleStages.map((ls, i) => (
                 <div
                   key={ls.label}
-                  className={`flex-1 min-w-[100px] border-l-3 pl-3 py-2 ${
+                  className={`flex-1 min-w-[100px] border-b border-sqs-green/40 rounded-none pb-3 mb-4 ${
                     ls.relevant
                       ? 'border-sqs-green'
                       : 'border-sqs-concrete/30 opacity-40'
@@ -325,7 +325,7 @@ export default function DisputeResolutionPage() {
             {service.capabilities.map((cap, i) => (
               <div
                 key={cap}
-                className={`border-l-3 border-sqs-green pl-4 py-3 animate-masked-reveal-up stagger-${i + 1}`}
+                className={`border-b border-sqs-green rounded-none pb-3 mb-4 animate-masked-reveal-up stagger-${i + 1}`}
               >
                 <span className="sqs-coordinate text-[10px] block mb-2 text-sqs-concrete/60">
                   {`DR-04.${String(i + 1).padStart(2, '0')}`}

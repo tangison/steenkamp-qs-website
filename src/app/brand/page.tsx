@@ -231,7 +231,7 @@ export default function BrandPage() {
             </div>
 
             {/* Usage rules */}
-            <div className="datum-line pl-6 py-4">
+            <div className="datum-line rounded-none py-4">
               <h3 className="text-left mb-6">Usage rules</h3>
               <ul className="space-y-3 text-sqs-ink-soft text-[var(--step-0)] max-w-[var(--measure)]">
                 <li>Static, never animated. The logo renders as a static <code className="text-sqs-ink font-mono text-xs bg-sqs-concrete/40 px-1.5 py-0.5 rounded">&lt;img&gt;</code> element.</li>
@@ -321,7 +321,7 @@ export default function BrandPage() {
           </div>
 
           {/* Accessibility constraints */}
-          <div className="datum-line pl-6 py-4 max-w-[var(--measure)]">
+          <div className="datum-line rounded-none py-4 max-w-[var(--measure)]">
             <h3 className="text-left mb-6">Accessibility constraints</h3>
             <ul className="space-y-3 text-sqs-ink-soft text-[var(--step-0)]">
               <li>Never use SQS Green for body text on Mineral or White. Insufficient contrast.</li>
@@ -453,7 +453,7 @@ export default function BrandPage() {
           </div>
 
           {/* Typography rules */}
-          <div className="datum-line pl-6 py-4 max-w-[var(--measure)]">
+          <div className="datum-line rounded-none py-4 max-w-[var(--measure)]">
             <h3 className="text-left mb-6">Typographic behaviour</h3>
             <ul className="space-y-3 text-sqs-ink-soft text-[var(--step-0)]">
               <li>Headlines: tight tracking (-0.02em), short lines, sentence case.</li>
@@ -490,7 +490,7 @@ export default function BrandPage() {
             {/* Datum line on light */}
             <div className="rounded-[var(--radius-sqs-content)] p-8 border border-border relative overflow-hidden">
               <p className="sqs-label text-sqs-concrete mb-4">Datum line &middot; Light surface</p>
-              <div className="datum-line pl-6 py-4">
+              <div className="datum-line rounded-none py-4">
                 <h3 className="text-left text-[var(--step-1)] text-sqs-ink mb-2">Anchored content</h3>
                 <p className="text-sqs-ink-soft text-[var(--step-0)]">
                   Content flanked by a 3px vertical green rule at 60%
@@ -506,7 +506,7 @@ export default function BrandPage() {
             {/* Datum line on dark */}
             <div className="sqs-surface-charcoal rounded-[var(--radius-sqs-content)] p-8 relative overflow-hidden">
               <p className="sqs-label text-white/40 mb-4">Datum line &middot; Dark surface</p>
-              <div className="datum-line datum-line--white pl-6 py-4">
+              <div className="datum-line datum-line--white rounded-none py-4">
                 <h3 className="text-left text-[var(--step-1)] text-sqs-mineral mb-2">Anchored content</h3>
                 <p className="text-sqs-mineral/70 text-[var(--step-0)]">
                   On dark surfaces, the datum line shifts to translucent
@@ -554,7 +554,7 @@ export default function BrandPage() {
           </div>
 
           {/* Rules */}
-          <div className="datum-line pl-6 py-4 max-w-[var(--measure)]">
+          <div className="datum-line rounded-none py-4 max-w-[var(--measure)]">
             <h3 className="text-left mb-6">Application rules</h3>
             <ul className="space-y-3 text-sqs-ink-soft text-[var(--step-0)]">
               <li>One datum line per content block, positioned on the left edge.</li>
@@ -626,7 +626,7 @@ export default function BrandPage() {
           </div>
 
           {/* Icon rules */}
-          <div className="datum-line pl-6 py-4 max-w-[var(--measure)]">
+          <div className="datum-line rounded-none py-4 max-w-[var(--measure)]">
             <h3 className="text-left mb-6">Icon rules</h3>
             <ul className="space-y-3 text-sqs-ink-soft text-[var(--step-0)]">
               <li>Phosphor Regular weight exclusively for service icons.</li>
@@ -657,7 +657,7 @@ export default function BrandPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
             {/* Approved */}
-            <div className="datum-line pl-6 py-4">
+            <div className="datum-line rounded-none py-4">
               <h3 className="text-left mb-6">Approved approach</h3>
               <ul className="space-y-3 text-sqs-ink-soft text-[var(--step-0)]">
                 <li>Namibian light: warm, arid tones with soft shadows. The Khomas landscape is a subtle reference, never the subject.</li>
@@ -670,7 +670,7 @@ export default function BrandPage() {
             </div>
 
             {/* Prohibited */}
-            <div className="datum-line datum-line--ink pl-6 py-4">
+            <div className="datum-line datum-line--ink rounded-none py-4">
               <h3 className="text-left mb-6">Prohibited approach</h3>
               <ul className="space-y-3 text-sqs-ink-soft text-[var(--step-0)]">
                 <li>Generic corporate gradients or glassmorphism.</li>
@@ -772,7 +772,7 @@ export default function BrandPage() {
           </div>
 
           {/* Motion rules */}
-          <div className="datum-line pl-6 py-4 max-w-[var(--measure)]">
+          <div className="datum-line rounded-none py-4 max-w-[var(--measure)]">
             <h3 className="text-left mb-6">Motion rules</h3>
             <ul className="space-y-3 text-sqs-ink-soft text-[var(--step-0)]">
               <li>Motion explains hierarchy, never decorates.</li>
@@ -822,13 +822,13 @@ export default function BrandPage() {
             <div className="absolute left-0 top-0 bottom-0 w-[3px] bg-[var(--sqs-green)] opacity-60" aria-hidden="true" />
             <p className="sqs-label text-sqs-concrete mb-6">Grid system</p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              <div className="datum-line pl-6 py-3">
+              <div className="datum-line rounded-none py-3">
                 <p className="text-sqs-ink font-semibold text-[var(--step--1)] mb-2">Desktop</p>
                 <p className="text-sqs-ink-soft text-[var(--step-0)]">
                   12-column grid. Asymmetric splits preferred (7/5, 2/1/7/2) for editorial compositions.
                 </p>
               </div>
-              <div className="datum-line pl-6 py-3">
+              <div className="datum-line rounded-none py-3">
                 <p className="text-sqs-ink font-semibold text-[var(--step--1)] mb-2">Mobile</p>
                 <p className="text-sqs-ink-soft text-[var(--step-0)]">
                   4-column grid with implicit single-column stacking on small screens.
@@ -841,7 +841,7 @@ export default function BrandPage() {
           </div>
 
           {/* Layout principles */}
-          <div className="datum-line pl-6 py-4 max-w-[var(--measure)]">
+          <div className="datum-line rounded-none py-4 max-w-[var(--measure)]">
             <h3 className="text-left mb-6">Layout principles</h3>
             <ul className="space-y-3 text-sqs-ink-soft text-[var(--step-0)]">
               <li>One dominant image or idea per section. Cards secondary; editorial compositions primary.</li>

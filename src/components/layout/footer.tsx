@@ -52,7 +52,7 @@ export function Footer() {
           <div>
             <h3 className="sqs-label mb-2 text-[0.6rem]">Contact</h3>
             <div className="space-y-1">
-              <p className="text-sqs-concrete/50 text-[0.7rem]">Windhoek, Namibia</p>
+              <p className="text-sqs-concrete/70 text-[0.7rem]">Windhoek, Namibia</p>
               <a href={`tel:${SITE.contact.phone}`} className="text-sqs-mineral/70 text-[0.7rem] font-medium hover:text-sqs-green transition-colors duration-200 block">
                 {SITE.contact.phone}
               </a>
@@ -130,7 +130,7 @@ export function Footer() {
       {/* Mobile: tighter spacing, smaller text */}
       <div className="max-w-[var(--content-max)] mx-auto px-[var(--gutter)] pb-6 md:pb-8">
         <div className="measurement-line mb-3 md:mb-4" />
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 md:gap-4 text-[0.55rem] md:text-[var(--step--2)] text-sqs-concrete/50">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 md:gap-4 text-[0.55rem] md:text-[var(--step--2)] text-sqs-concrete/70">
           <p>&copy; {new Date().getFullYear()} {SITE.legalName}. Client demo.</p>
           <div className="flex items-center gap-3 md:gap-4">
             <Link href="/privacy" className="hover:text-sqs-concrete transition-colors">Privacy</Link>

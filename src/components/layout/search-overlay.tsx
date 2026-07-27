@@ -66,7 +66,7 @@ export function SearchOverlay({ open, onClose }: SearchOverlayProps) {
             {/* Input */}
             <div className="bg-sqs-mineral rounded-sqs-content border border-sqs-ink/14 shadow-xl overflow-hidden">
               <div className="flex items-center px-4 h-14 border-b border-sqs-ink/14">
-                <svg className="w-5 h-5 text-sqs-concrete" viewBox="0 0 256 256" fill="currentColor">
+                <svg className="w-5 h-5 text-sqs-ink-soft" viewBox="0 0 256 256" fill="currentColor">
                   <path d="M232.49 215.51L185 168a92.12 92.12 0 10-17 17l47.51 47.51a12 12 0 0017-17zM148 156a68 68 0 1168-68 68.07 68.07 0 01-68 68z" />
                 </svg>
                 <input
@@ -75,13 +75,13 @@ export function SearchOverlay({ open, onClose }: SearchOverlayProps) {
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="Search pages, services..."
-                  className="flex-1 ml-3 bg-transparent text-sqs-ink placeholder:text-sqs-concrete text-base outline-none"
+                  className="flex-1 ml-3 bg-transparent text-sqs-ink placeholder:text-sqs-ink-soft/50 text-base outline-none"
                   aria-label="Search query"
                 />
                 <button
                   onClick={onClose}
                   aria-label="Close search"
-                  className="text-sqs-concrete hover:text-sqs-ink p-2 min-w-[44px] min-h-[44px] flex items-center justify-center"
+                  className="text-sqs-ink-soft hover:text-sqs-ink p-2 min-w-[44px] min-h-[44px] flex items-center justify-center"
                 >
                   <svg className="w-5 h-5" viewBox="0 0 256 256" fill="currentColor">
                     <path d="M205.66 194.34a8 8 0 01-11.32 11.32L128 139.32l-66.34 66.34a8 8 0 01-11.32-11.32L116.68 128 50.34 61.66a8 8 0 0111.32-11.32L128 116.68l66.34-66.34a8 8 0 0111.32 11.32L139.32 128z" />
@@ -92,13 +92,13 @@ export function SearchOverlay({ open, onClose }: SearchOverlayProps) {
               {/* Results */}
               <div className="max-h-64 overflow-y-auto">
                 {query.trim().length === 0 && (
-                  <div className="px-4 py-6 text-sqs-concrete text-sm text-center">
+                  <div className="px-4 py-6 text-sqs-ink-soft text-sm text-center">
                     Type to search across all pages and services
                   </div>
                 )}
 
                 {noResults && (
-                  <div className="px-4 py-6 text-sqs-concrete text-sm text-center">
+                  <div className="px-4 py-6 text-sqs-ink-soft text-sm text-center">
                     No pages found for &ldquo;{query}&rdquo;
                   </div>
                 )}
@@ -112,7 +112,7 @@ export function SearchOverlay({ open, onClose }: SearchOverlayProps) {
                   >
                     <div>
                       <span className="block text-sqs-ink font-semibold text-sm">{page.title}</span>
-                      <span className="block text-sqs-concrete text-xs mt-0.5">{page.description}</span>
+                      <span className="block text-sqs-ink-soft text-xs mt-0.5">{page.description}</span>
                     </div>
                   </Link>
                 ))}

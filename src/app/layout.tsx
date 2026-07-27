@@ -59,7 +59,7 @@ export default function RootLayout({
       >
         <SkipNav />
         <Header />
-        <main id="main-content" className="min-h-[100dvh]">
+        <main id="main-content">
           {children}
         </main>
         <Footer />

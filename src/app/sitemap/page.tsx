@@ -56,13 +56,13 @@ export default function SitemapPage() {
                 <Link
                   key={page.href}
                   href={page.href}
-                  className="group block datum-line pl-6 py-4 hover:bg-white rounded-md transition-colors duration-200"
+                  className="group block datum-line rounded-none pb-3 mb-4 hover:bg-white transition-colors duration-200"
                 >
                   <div className="flex flex-col sm:flex-row sm:items-baseline gap-2 sm:gap-4">
                     <h3 className="text-lg text-sqs-ink group-hover:text-sqs-green transition-colors duration-200">
                       {page.label}
                     </h3>
-                    <span className="text-sqs-concrete text-xs font-mono">{page.href}</span>
+                    <span className="text-sqs-ink-soft/70 text-xs font-mono">{page.href}</span>
                   </div>
                   <p className="text-sqs-ink-soft text-xs mt-1">
                     {page.description}
@@ -83,13 +83,13 @@ export default function SitemapPage() {
                 <Link
                   key={page.href}
                   href={page.href}
-                  className="group block datum-line pl-6 py-4 hover:bg-white rounded-md transition-colors duration-200"
+                  className="group block datum-line rounded-none pb-3 mb-4 hover:bg-white transition-colors duration-200"
                 >
                   <div className="flex flex-col sm:flex-row sm:items-baseline gap-2 sm:gap-4">
                     <h3 className="text-lg text-sqs-ink group-hover:text-sqs-green transition-colors duration-200">
                       {page.label}
                     </h3>
-                    <span className="text-sqs-concrete text-xs font-mono">{page.href}</span>
+                    <span className="text-sqs-ink-soft/70 text-xs font-mono">{page.href}</span>
                   </div>
                   <p className="text-sqs-ink-soft text-xs mt-1">
                     {page.description}
@@ -110,13 +110,13 @@ export default function SitemapPage() {
                 <Link
                   key={page.href}
                   href={page.href}
-                  className="group block datum-line pl-6 py-4 hover:bg-white rounded-md transition-colors duration-200"
+                  className="group block datum-line rounded-none pb-3 mb-4 hover:bg-white transition-colors duration-200"
                 >
                   <div className="flex flex-col sm:flex-row sm:items-baseline gap-2 sm:gap-4">
                     <h3 className="text-lg text-sqs-ink group-hover:text-sqs-green transition-colors duration-200">
                       {page.label}
                     </h3>
-                    <span className="text-sqs-concrete text-xs font-mono">{page.href}</span>
+                    <span className="text-sqs-ink-soft/70 text-xs font-mono">{page.href}</span>
                   </div>
                   <p className="text-sqs-ink-soft text-xs mt-1">
                     {page.description}
@@ -129,8 +129,8 @@ export default function SitemapPage() {
           {/* Status pages */}
           <div className="section-space">
             <div className="measurement-line mb-6" />
-            <p className="sqs-label text-sqs-concrete mb-2">Status pages</p>
-            <h2 className="text-sqs-concrete mb-6">Intermittent</h2>
+            <p className="sqs-label text-sqs-ink-soft mb-2">Status pages</p>
+            <h2 className="text-sqs-ink-soft mb-6">Intermittent</h2>
             <p className="text-sqs-ink-soft text-xs mb-4">
               These pages are displayed automatically during maintenance or connectivity interruptions. They are not part of the primary navigation.
             </p>
@@ -140,15 +140,15 @@ export default function SitemapPage() {
                 <Link
                   key={page.href}
                   href={page.href}
-                  className="group block datum-line pl-6 py-4 hover:bg-white rounded-md transition-colors duration-200"
+                  className="group block datum-line rounded-none pb-3 mb-4 hover:bg-white transition-colors duration-200"
                 >
                   <div className="flex flex-col sm:flex-row sm:items-baseline gap-2 sm:gap-4">
-                    <h3 className="text-lg text-sqs-concrete group-hover:text-sqs-ink-soft transition-colors duration-200">
+                    <h3 className="text-lg text-sqs-ink-soft group-hover:text-sqs-ink transition-colors duration-200">
                       {page.label}
                     </h3>
-                    <span className="text-sqs-concrete/60 text-xs font-mono">{page.href}</span>
+                    <span className="text-sqs-ink-soft/50 text-xs font-mono">{page.href}</span>
                   </div>
-                  <p className="text-sqs-concrete text-xs mt-1">
+                  <p className="text-sqs-ink-soft text-xs mt-1">
                     {page.description}
                   </p>
                 </Link>
@@ -158,7 +158,7 @@ export default function SitemapPage() {
 
           {/* Footer note */}
           <div className="mt-12 pt-8 border-t border-border">
-            <p className="text-sqs-concrete text-xs">
+            <p className="text-sqs-ink-soft text-xs">
               This is a human-readable sitemap for the {SITE.shortName} client demo website.
               An XML sitemap for search engine crawlers will be generated before the production deployment.
             </p>

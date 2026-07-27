@@ -326,8 +326,8 @@ export default function WorkPage() {
           </p>
 
           {/* Honest note */}
-          <div className="datum-line pl-6 motion-safe:animate-masked-reveal-up stagger-4">
-            <p className="text-sqs-concrete text-xs leading-relaxed" style={{ maxWidth: 'var(--measure)' }}>
+          <div className="datum-line rounded-none pb-3 mb-4 motion-safe:animate-masked-reveal-up stagger-4">
+            <p className="text-sqs-ink-soft text-xs leading-relaxed" style={{ maxWidth: 'var(--measure)' }}>
               Project details will only appear here after explicit client
               approval. This practice protects confidentiality and ensures
               every published reference is accurate, authorised and current.
@@ -383,7 +383,7 @@ export default function WorkPage() {
             ))}
 
             {/* Note */}
-            <span className="sqs-coordinate text-sqs-concrete ml-2 hidden sm:inline">
+            <span className="sqs-coordinate text-sqs-ink-soft ml-2 hidden sm:inline">
               Filters active upon publication
             </span>
           </div>
@@ -621,7 +621,7 @@ export default function WorkPage() {
 
                 <div className="measurement-line mb-4" />
 
-                <p className="text-sqs-concrete text-xs leading-relaxed">
+                <p className="text-sqs-ink-soft text-xs leading-relaxed">
                   When project details are approved, this section will
                   include verified scope, service type, project stage
                   and outcome information. No data will be fabricated.
